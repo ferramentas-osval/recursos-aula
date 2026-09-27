@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pasaporte de lenguas</title>
+<title>Pasaporte lengua</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -205,6 +205,74 @@ ol.rules li{margin-bottom:.35rem}
   .famb li{margin-bottom:0}
   .card .cur{padding:4px 6px}
 }
+
+/* ---- Recuadros de respuesta ---- */
+.answer{max-width:820px;margin:1rem auto;background:#fff;border:2px dashed var(--ink);border-radius:10px;padding:.7rem 1rem .9rem}
+.answer label{display:block;font-family:var(--slab);font-weight:700;color:var(--ink);margin:.35rem 0 .25rem}
+.answer textarea{font:inherit;padding:.4rem .6rem;border:2px solid var(--line);border-radius:8px;background:#fff;width:100%;min-height:3.4em;resize:vertical}
+.answer input[type=text]{font-size:1.15rem}
+.answer input:disabled,.answer textarea:disabled{background:#F1F3EF;color:var(--text)}
+.answer .two{display:grid;grid-template-columns:1fr 2fr;gap:0 1rem}
+.result{border-style:solid;border-color:var(--line)}
+.result h3{margin:.1rem 0 .3rem;font-size:1.1rem}
+.check{list-style:none;padding:0;margin:.3rem 0}
+.check li{padding:.15rem 0}
+.check .y{color:var(--green);font-weight:700}
+.check .n{color:var(--red);font-weight:700}
+.check .d{color:var(--muted);font-weight:700}
+.answer .ptsline{font-family:var(--slab);font-weight:700;color:var(--wine);font-size:1.25rem;margin:.3rem 0 0}
+.given{background:#fff;border-left:4px solid var(--line);padding:.3rem .6rem;margin:.4rem 0;font-style:italic;white-space:pre-wrap}
+.opt.sel{border-color:var(--ink);background:#E8EDF6}
+.tf button.sel{background:var(--ink);color:#fff}
+.betcard textarea{font:inherit;padding:.4rem .6rem;border:2px solid var(--line);border-radius:8px;width:100%;min-height:3em;margin-top:.4rem;resize:vertical}
+.locked{color:var(--green);font-weight:700;margin:.5rem 0}
+.btn.sug{box-shadow:0 0 0 3px var(--gold)}
+@media (max-width:820px){.answer .two{grid-template-columns:1fr}}
+
+.orto{font-size:.9rem;color:var(--wine);margin:.5rem 0 0}
+/* ---- Teclado en pantalla (pizarra digital) ---- */
+.kbtoggle{background:transparent;color:#F6EBDD;border:2px solid #F6EBDD;border-radius:8px;padding:.25rem .7rem;font-weight:700;font-size:.9rem}
+.kbtoggle[hidden]{display:none}
+#endb{margin-left:auto}
+#endb + .kbtoggle{margin-left:.5rem}
+.kbtoggle.on{background:#F6EBDD;color:var(--wine)}
+#kb{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#2B1118;border-top:4px solid var(--gold);padding:.5rem .5rem .7rem;box-shadow:0 -6px 20px rgba(0,0,0,.25);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#kb[hidden]{display:none}
+#kb .kr{display:flex;gap:.3rem;justify-content:center;margin:.3rem auto;max-width:1150px}
+#kb button{flex:1 1 0;min-width:0;max-width:5.2rem;height:2.9rem;border:none;border-radius:8px;background:#F6EBDD;color:var(--text);font:700 1.45rem var(--sans);box-shadow:0 3px 0 #b9a98f}
+#kb button:active{transform:translateY(2px);box-shadow:0 1px 0 #b9a98f}
+#kb button.acc{background:#FBE7B8}
+#kb button.fn{background:#C9D4C6;font-size:1.05rem;max-width:8rem;flex-grow:1.6}
+#kb button.sp{max-width:none;flex-grow:6}
+#kb button.go{background:var(--green);color:#fff;box-shadow:0 3px 0 #1d4a2e;max-width:10rem;flex-grow:2.2;font-size:1.1rem}
+#kb button.on{background:var(--ink);color:#fff}
+body.kbopen{height:auto;padding-bottom:var(--kbh,0px)}
+body.kbmode .answer input[type=text],body.kbmode .answer textarea,body.kbmode .betcard textarea{font-size:1.35rem;padding:.55rem .7rem}
+
+/* ---- Registro del equipo ganador ---- */
+.winbox{max-width:860px;margin:1.6rem auto 0;text-align:left;background:#fff;border:2px dashed var(--gold);border-radius:12px;padding:1rem 1.2rem}
+.winbox h2{text-align:center;margin-bottom:.2rem}
+.winbox .grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:.2rem 1rem}
+.winbox label{display:block;font-family:var(--slab);font-weight:700;color:var(--ink);margin:.5rem 0 .25rem}
+.winbox input[type=date]{font:inherit;padding:.4rem .6rem;border:2px solid var(--line);border-radius:8px;background:#fff;width:100%}
+.winbox .ok{color:var(--green);font-weight:700;text-align:center;min-height:1.4em;margin:.3rem 0 0}
+.hist{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:.5rem}
+.hist th,.hist td{border-bottom:1px solid var(--line);padding:.35rem .4rem;text-align:left;vertical-align:top}
+.hist th{font-family:var(--slab);color:var(--wine)}
+.hist button{background:none;border:none;color:var(--red);font-weight:700}
+.histwrap{overflow-x:auto}
+.diploma{display:none}
+@media (max-width:820px){.winbox .grid{grid-template-columns:1fr}}
+@media print{
+  body.printwin .visa > *{display:none!important}
+  body.printwin .visa > .diploma{display:block!important}
+  .diploma{text-align:center;border:6px double var(--wine);border-radius:14px;padding:2.2cm 1.5cm;margin:1cm auto;max-width:17cm;font-size:14pt}
+  .diploma h1{font-size:30pt;margin:.3cm 0}
+  .diploma .stamp{animation:none;margin-bottom:.6cm}
+  .diploma .dteam{font-family:var(--slab);font-size:24pt;color:var(--ink);margin:.4cm 0}
+  .diploma .who{font-size:15pt;margin:.3cm 0 .6cm}
+}
+@media print{#kb,.kbtoggle{display:none!important}}
 @media (prefers-reduced-motion:reduce){.stamp{animation:none}}
 </style>
 </head>
@@ -216,8 +284,12 @@ ol.rules li{margin-bottom:.35rem}
   </div>
   <div id="info"></div>
   <div id="timer" class="timer" hidden>30</div>
+  <button id="endb" class="kbtoggle" onclick="endGame()" hidden title="Terminar la partida y ver la clasificación">⏹ Terminar partida</button>
+  <button id="kbt" class="kbtoggle" onclick="kbToggle()" title="Teclado en pantalla para la pizarra digital">⌨ Teclado</button>
 </header>
 <main id="stage"></main>
+<div id="kb" hidden aria-label="Teclado en pantalla"></div>
+
 <footer id="score"></footer>
 
 <script>
@@ -355,22 +427,70 @@ const BULOS = [
 ];
 
 const FINALES = [
-  {q:"¿Cuál es la única lengua oficial de Andorra?",a:"El catalán."},
-  {q:"Nombrad las cuatro lenguas nacionales de Suiza.",a:"Alemán, francés, italiano y romanche."},
-  {q:"¿Qué país africano tiene el español como lengua oficial?",a:"Guinea Ecuatorial."},
-  {q:"¿En qué lengua escribió José Rizal «Noli me tángere»?",a:"En español."},
-  {q:"¿Qué lengua indígena habla la mayoría de la población de Paraguay?",a:"El guaraní."},
-  {q:"¿Qué rey creó el alfabeto coreano y en qué siglo?",a:"El rey Sejong, en el siglo XV (1443)."},
-  {q:"¿Cuál es la única lengua semítica oficial de la Unión Europea?",a:"El maltés."},
-  {q:"¿De qué lengua vienen «chocolate» y «tomate»?",a:"Del náhuatl."}
+  {k:[["catalán"]],q:"¿Cuál es la única lengua oficial de Andorra?",a:"El catalán."},
+  {k:[["alemán"],["francés"],["italiano"],["romanche"]],q:"Nombrad las cuatro lenguas nacionales de Suiza.",a:"Alemán, francés, italiano y romanche."},
+  {k:[["guinea"],["ecuatorial"]],caps:["Guinea","Ecuatorial"],q:"¿Qué país africano tiene el español como lengua oficial?",a:"Guinea Ecuatorial."},
+  {k:[["español","castellano"]],q:"¿En qué lengua escribió José Rizal «Noli me tángere»?",a:"En español."},
+  {k:[["guaraní"]],q:"¿Qué lengua indígena habla la mayoría de la población de Paraguay?",a:"El guaraní."},
+  {k:[["sejong"],["xv","15","1443","quince"]],q:"¿Qué rey creó el alfabeto coreano y en qué siglo?",a:"El rey Sejong, en el siglo XV (1443)."},
+  {k:[["maltés"]],q:"¿Cuál es la única lengua semítica oficial de la Unión Europea?",a:"El maltés."},
+  {k:[["náhuatl","azteca","mexica"]],q:"¿De qué lengua vienen «chocolate» y «tomate»?",a:"Del náhuatl."}
 ];
 
+/* ======================= CORRECCIÓN AUTOMÁTICA ======================= */
+// Lenguas: [nombre visible, variantes aceptadas (sin tildes, en minúscula)...]
+const LG = {
+  espanol:["Español","español","castellano"], gallego:["Gallego","gallego","galego"], catalan:["Catalán","catalán","valenciano"],
+  euskera:["Euskera","euskera","vasco","euskara"], aranes:["Aranés","aranés","occitano"],
+  frances:["Francés","francés"], italiano:["Italiano","italiano"], portugues:["Portugués","portugués"], aleman:["Alemán","alemán"],
+  romanche:["Romanche","romanche"], ingles:["Inglés","inglés"], neerlandes:["Neerlandés","neerlandés","holandés","flamenco"],
+  frison:["Frisón","frisón"], irlandes:["Irlandés","irlandés","gaélico","gaélico irlandés"], gales:["Galés","galés"],
+  gaelesc:["Gaélico escocés","gaélico escocés","escocés","gaélico"], maltes:["Maltés","maltés"], islandes:["Islandés","islandés"],
+  fines:["Finés","finés","finlandés"], sueco:["Sueco","sueco"], griego:["Griego","griego"], ruso:["Ruso","ruso"], arabe:["Árabe","árabe"],
+  amazige:["Amazige","amazige","amazigh","bereber","beréber","tamazight"], suajili:["Suajili","suajili","swahili","suahili"],
+  zulu:["Zulú","zulú"], xhosa:["Xhosa","xhosa","xosa"], afrikaans:["Afrikáans","afrikáans","afrikaans"],
+  signos:["Lengua de signos","lengua de signos","signos","lengua de señas"], sotho:["Sesoto","sotho","sesotho","sesoto"],
+  sepedi:["Sepedi","sepedi","sotho del norte"], tswana:["Setsuana","tswana","setswana","setsuana"], swati:["Suazi","swati","suazi","siswati"],
+  venda:["Venda","venda"], tsonga:["Tsonga","tsonga"], ndebele:["Ndebele","ndebele"],
+  hindi:["Hindi","hindi","hindí"], bengali:["Bengalí","bengalí"], tamil:["Tamil","tamil"], telugu:["Telugu","telugu"], urdu:["Urdu","urdu"],
+  marati:["Maratí","maratí","marathi"], gujarati:["Guyaratí","guyaratí","gujarati"], panyabi:["Panyabí","panyabí","punjabi"],
+  sanscrito:["Sánscrito","sánscrito"], chino:["Chino mandarín","chino","mandarín","chino mandarín"], japones:["Japonés","japonés"],
+  coreano:["Coreano","coreano"], filipino:["Filipino","filipino","tagalo","tagalog"], guarani:["Guaraní","guaraní"],
+  quechua:["Quechua","quechua","quichua"], aimara:["Aimara","aimara","aimará","aymara"], nahuatl:["Náhuatl","náhuatl"], maya:["Maya","maya"],
+  mixteco:["Mixteco","mixteco"], zapoteco:["Zapoteco","zapoteco"], otomi:["Otomí","otomí"], tzeltal:["Tzeltal","tzeltal"], tzotzil:["Tzotzil","tzotzil"]
+};
+// Lenguas oficiales que puntúan en la ronda 1 (y valen como bandera correcta en el detective)
+const LANGS = {
+  francia:["frances"], italia:["italiano"], portugal:["portugues"], brasil:["portugues"],
+  espana:["espanol","gallego","catalan","euskera","aranes"],
+  mexico:["espanol","nahuatl","maya","mixteco","zapoteco","otomi","tzeltal","tzotzil"],
+  argentina:["espanol"], chile:["espanol"], paraguay:["espanol","guarani"], peru:["espanol","quechua","aimara"],
+  bolivia:["espanol","quechua","aimara","guarani"], guinea:["espanol","frances","portugues"], filipinas:["filipino","ingles"],
+  belgica:["neerlandes","frances","aleman"], paisesbajos:["neerlandes","frison"], alemania:["aleman"],
+  suiza:["aleman","frances","italiano","romanche"], irlanda:["irlandes","ingles"], reinounido:["ingles","gales","gaelesc"],
+  malta:["maltes","ingles"], islandia:["islandes"], finlandia:["fines","sueco"], grecia:["griego"], rusia:["ruso"],
+  marruecos:["arabe","amazige"], tanzania:["suajili","ingles"],
+  sudafrica:["zulu","xhosa","afrikaans","ingles","signos","sepedi","sotho","tswana","swati","venda","tsonga","ndebele"],
+  india:["hindi","ingles","bengali","tamil","telugu","urdu","marati","gujarati","panyabi","sanscrito"],
+  china:["chino"], japon:["japones"], corea:["coreano"], canada:["ingles","frances"], andorra:["catalan"]
+};
+// Lengua de la frase del detective
+const DETL = {francia:"frances",italia:"italiano",portugal:"portugues",brasil:"portugues",espana:"euskera",mexico:"nahuatl",
+  paraguay:"guarani",peru:"quechua",bolivia:"aimara",filipinas:"filipino",belgica:"neerlandes",paisesbajos:"neerlandes",
+  alemania:"aleman",suiza:"romanche",irlanda:"irlandes",reinounido:"ingles",malta:"maltes",islandia:"islandes",finlandia:"fines",
+  grecia:"griego",rusia:"ruso",marruecos:"arabe",tanzania:"suajili",sudafrica:"zulu",india:"hindi",china:"chino",japon:"japones",
+  corea:"coreano",andorra:"catalan"};
+// Otros nombres aceptados para el país
+const CN = {reinounido:["Gran Bretaña","UK"], paisesbajos:["Holanda"], corea:["Corea"], mexico:["Méjico"],
+  sudafrica:["República Sudafricana"], guinea:["Guinea Ecuatorial"]};
+
+
 const ROUNDS = [
-  {k:"flag",t:"¿Qué se habla aquí?",n:8,r:"Aparece una bandera. El equipo en turno dice el país y la lengua o lenguas oficiales. Vale 1 punto por el país y 1 por cada lengua acertada. Si falla, rebota al equipo siguiente."},
-  {k:"det",t:"Detective de oraciones",n:6,r:"Aparece una frase en otra lengua. El equipo dice qué lengua es y elige su bandera entre cuatro. Vale 3 puntos; cada pista que se pida resta 1."},
-  {k:"intr",t:"La bandera intrusa",n:5,r:"Tres banderas tienen algo en común en sus lenguas; una no. El equipo señala la intrusa y explica por qué. Vale 2 puntos."},
-  {k:"bulo",t:"¿Curiosidad o bulo?",n:6,r:"¿Es verdad o es un bulo? Vale 1 punto acertar y 1 más si el equipo lo justifica bien."},
-  {k:"final",t:"Apuesta final",n:1,r:"Cada equipo apuesta parte de sus puntos. Todos responden por escrito a la misma pregunta: si aciertan, suman lo apostado; si fallan, lo pierden."}
+  {k:"flag",t:"¿Qué se habla aquí?",n:8,r:"Aparece una bandera. El representante del equipo en turno escribe el país y la lengua o lenguas oficiales y pulsa «Comprobar». Vale 1 punto por el país y 1 por cada lengua acertada. El país debe ir con mayúscula inicial. Si falla, rebota al equipo siguiente."},
+  {k:"det",t:"Detective de oraciones",n:6,r:"Aparece una frase en otra lengua. El equipo escribe qué lengua es, elige su bandera entre cuatro y pulsa «Comprobar». Vale 3 puntos; cada pista que se pida resta 1."},
+  {k:"intr",t:"La bandera intrusa",n:5,r:"Tres banderas tienen algo en común en sus lenguas; una no. El equipo señala la intrusa, escribe por qué y pulsa «Comprobar». Vale 2 puntos."},
+  {k:"bulo",t:"¿Curiosidad o bulo?",n:6,r:"¿Es verdad o es un bulo? El equipo elige, escribe su justificación y pulsa «Comprobar». Vale 1 punto acertar y 1 más si la justificación es buena."},
+  {k:"final",t:"Apuesta final",n:1,r:"Cada equipo apuesta parte de sus puntos. Todos responden a la misma pregunta en su recuadro y la entregan: si aciertan, suman lo apostado; si fallan, lo pierden."}
 ];
 
 /* ======================= ESTADO ======================= */
@@ -417,11 +537,16 @@ function useWild(i) {
   if (v) v.insertAdjacentHTML("afterbegin", `<div class="wildmsg" id="wildmsg">${esc(t.name)} consulta sus fichas: 30 segundos</div>`);
 }
 function addPts(i, n) { S.teams[i].score += n; renderScore(); }
-function passTurn() { S.turn = (S.turn + 1) % S.teams.length; renderScore(); render(); }
+function passTurn() {
+  const q = cur();
+  if (q && q.t === "flag" && q.checked && !q.revealed) { const box = $("#stage [data-q]"); if (box) box.removeAttribute("data-q"); q.checked = false; q.awarded = false; q.pais = ""; q.lengs = ""; q.res = null; }
+  S.turn = (S.turn + 1) % S.teams.length; renderScore(); render();
+}
 function award(n) { const q = cur(); if (q.awarded) return; S.teams[S.turn].score += n; q.awarded = true; render(); }
 
 /* ======================= CONFIGURACIÓN ======================= */
 function setupScreen() {
+  $("#endb").hidden = true;
   S.teams = []; stopTimer(); $("#info").textContent = "";
   const sample = ["paraguay", "malta", "corea", "suiza", "sudafrica", "islandia", "filipinas", "peru"];
   const names = [];
@@ -448,6 +573,7 @@ function setupScreen() {
       <div>
         <h3>Cómo se juega</h3>
         <ol class="rules">${ROUNDS.map(r => `<li><b>${r.t}.</b> ${r.r}</li>`).join("")}</ol>
+        <p style="font-size:.95rem"><b>Ortografía.</b> En las respuestas escritas cuentan las tildes (también la ñ y la diéresis): una palabra mal acentuada no puntúa. Los nombres de países se escriben con mayúscula inicial (México, Países Bajos, Corea del Sur); si no, no puntúan. Las demás mayúsculas no cuentan.</p>
         <p style="font-size:.95rem"><b>Comodín de consulta.</b> En las rondas 1, 2 y 3, cada equipo puede consultar sus fichas impresas durante 30 segundos. Se activa con el botón «Consulta» de su casilla en el marcador.</p>
         <p class="muted" style="font-size:.9rem">El marcador de abajo permite sumar o restar puntos en cualquier momento. El equipo con el borde dorado tiene el turno.</p>
       </div>
@@ -526,45 +652,173 @@ function info(id) { const c = C[id];
     <h3>Lenguas oficiales</h3><p>${c.leng}</p>
     ${phrase(c)}
     <div class="cur"><b>Curiosidad.</b> ${c.cur}</div></div>`; }
-function footer(q, pts) {
+function footer(q, pts, chk) {
   const t = S.teams[S.turn].name;
   let b = "";
-  if (!q.revealed) b += `<button class="btn alt" onclick="startTimer(30)">Cronómetro 30 s</button><button class="btn" onclick="reveal()">Mostrar respuesta</button>`;
-  else {
+  if (!q.revealed) {
+    if (!q.checked) b += `<button class="btn alt" onclick="startTimer(30)">Cronómetro 30 s</button>`;
+    if (chk && !q.checked) b += `<button class="btn green" onclick="check()" ${chk === "off" ? "disabled" : ""}>Comprobar</button>`;
+    if (q.checked && pts) b += `<button class="btn green" onclick="award(${pts})" ${q.awarded ? "disabled" : ""}>${q.awarded ? "Puntos sumados" : `Sumar ${pts} a ${esc(t)}`}</button>`;
+    b += `<button class="btn ${q.checked ? "" : "alt"}" onclick="reveal()">Mostrar respuesta</button>`;
+  } else {
     if (pts) b += `<button class="btn green" onclick="award(${pts})" ${q.awarded ? "disabled" : ""}>${q.awarded ? "Puntos sumados" : `Sumar ${pts} a ${esc(t)}`}</button>`;
     b += `<button class="btn wine" onclick="nextQ()">Siguiente</button>`;
   }
   return `<div class="actions">${b}</div>`;
 }
-function reveal() { const q = cur(); q.revealed = true; stopTimer(); render(); }
+function reveal() { grab(); const q = cur(); q.revealed = true; stopTimer(); render(); }
+
+/* ---- Comprobación de respuestas escritas ---- */
+// low: minúsculas conservando tildes y ñ; base: sin tildes (para reconocer la palabra aunque tenga erratas)
+const low = s => String(s || "").toLowerCase().normalize("NFC").replace(/[^a-z0-9\u00e0-\u00ff]+/g, " ").trim();
+const base = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const norm = s => base(low(s));
+const marks = s => (s.match(/[^a-z0-9 ]/g) || []).join("");   // tildes, diéresis y ñ, en orden
+const STOP = new Set(["el", "la", "los", "las", "en", "es", "lengua", "idioma", "pais"]);
+function toks(s) { const t = low(s).split(" ").filter(Boolean); while (t.length > 1 && STOP.has(base(t[0]))) t.shift(); return t; }
+function lev(a, b) {
+  const d = Array.from({length: a.length + 1}, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+// Tolera erratas pequeñas de letras (1 en palabras de 5 a 7, 2 en las más largas), pero no de tildes
+function near(a, b) { if (a === b) return true; const L = Math.max(a.length, b.length), tol = L >= 8 ? 2 : L >= 5 ? 1 : 0; return tol > 0 && lev(a, b) <= tol; }
+// Devuelve la mejor coincidencia: {len, ok (tildes correctas), fix (forma correcta)}
+function hit(txt, aliases, whole) {
+  const t = toks(txt), tb = t.map(base); let best = null;
+  for (const a of aliases) {
+    const at = a.split(" "), ab = at.map(base); let seg = null;
+    if (near(tb.join(" "), ab.join(" "))) seg = t.join(" ");
+    else if (!whole) for (let i = 0; i + ab.length <= tb.length; i++)
+      if (ab.every((w, k) => near(tb[i + k], w))) { seg = t.slice(i, i + ab.length).join(" "); break; }
+    if (seg === null) continue;
+    const m = {len: a.length, ok: marks(seg) === marks(a), fix: a};
+    if (!best || m.ok && !best.ok || m.ok === best.ok && m.len > best.len) best = m;
+  }
+  return best;
+}
+function langCheck(key, txt) {
+  let r = null;
+  low(txt).split(/\s+(?:y|e|o)\s+/).forEach(p => { const h = hit(p, LG[key].slice(1)); if (h && (!r || h.ok)) r = h; });
+  return r ? {ok: r.ok, fix: r.ok ? "" : r.fix} : {ok: false, fix: ""};
+}
+function checkFlag(id, pais, lengs) {
+  const P = [C[id].n, ...(CN[id] || [])], ch = hit(pais, P.map(low), true);
+  let cOk = !!(ch && ch.ok), caps = true, proper = ch ? P[P.map(low).indexOf(ch.fix)] : C[id].n;
+  if (ch) { // Cada palabra que en el nombre oficial va con mayúscula debe empezar por mayúscula
+    const raw = String(pais).normalize("NFC").replace(/[^A-Za-z0-9\u00c0-\u00ff]+/g, " ").trim().split(" ").filter(Boolean);
+    while (raw.length > 1 && STOP.has(base(raw[0].toLowerCase()))) raw.shift();
+    const pw = proper.split(" ");
+    caps = pw.every((w, k) => w[0] === w[0].toLowerCase() || (raw[k] !== undefined && raw[k][0] === raw[k][0].toUpperCase() && raw[k][0] !== raw[k][0].toLowerCase()));
+    if (!caps) cOk = false;
+  }
+  const got = new Set(), rows = [];
+  String(lengs || "").split(/[,;\/\n+&.]|\s+y\s+|\s+e\s+|\s+and\s+/i).map(r => r.trim()).filter(r => norm(r)).forEach(raw => {
+    let best = null, key = null;
+    LANGS[id].forEach(k => { const h = hit(raw, LG[k].slice(1)); if (h && (!best || h.ok && !best.ok || h.ok === best.ok && h.len > best.len)) { best = h; key = k; } });
+    if (!best) rows.push({raw, ok: false});
+    else if (!best.ok) rows.push({raw, ok: false, fix: best.fix});
+    else if (got.has(key)) rows.push({raw, ok: false, dup: true});
+    else { got.add(key); rows.push({raw, ok: true}); }
+  });
+  return {country: cOk, cfix: ch && !cOk ? proper : "", caps, acc: !!(ch && ch.ok), rows, pts: (cOk ? 1 : 0) + got.size};
+}
+// Apuesta final: "ok", "tilde" (la palabra está, pero mal acentuada) o "no"
+function finCheck(item, txt) {
+  if (!norm(txt)) return {v: "no"};
+  const words = low(txt).split(" "), fixes = [];
+  const raw = String(txt).normalize("NFC").replace(/[^A-Za-z0-9\u00c0-\u00ff]+/g, " ").trim().split(" ");
+  item.k.forEach((g, gi) => {
+    if (fixes === null) return;
+    let r = null, at = -1;
+    words.forEach((w, wi) => { if (r && r.ok) return; const h = hit(w, g); if (h && (!r || h.ok)) { r = h; at = wi; } });
+    if (!r) { fixes.length = 0; fixes.push(null); return; }
+    const proper = item.caps ? item.caps[gi] : null;   // nombres de país: mayúscula inicial
+    const capOk = !proper || (raw[at] && raw[at][0] !== raw[at][0].toLowerCase());
+    if (!r.ok || !capOk) fixes.push(proper || r.fix);
+  });
+  if (fixes[0] === null) return {v: "no"};
+  return fixes.length ? {v: "tilde", fix: item.caps ? item.caps.join(" ") : fixes.join(", ")} : {v: "ok"};
+}
+const finOk = (item, txt) => finCheck(item, txt).v === "ok";
+
+const qkey = () => `${S.round}-${S.qi}`;
+// Guarda lo escrito antes de volver a dibujar la pantalla
+function grab() {
+  const q = cur(), box = $("#stage [data-q]");
+  if (!q || !box || box.dataset.q !== qkey()) return;
+  box.querySelectorAll("[data-k]").forEach(el => { const k = el.dataset.k;
+    if (k.startsWith("fin")) { (q.draft = q.draft || [])[+k.slice(3)] = el.value; } else q[k] = el.value; });
+}
+function field(k, label, q, ph, area, off) {
+  const v = esc(q[k] || ""), dis = off ? "disabled" : "";
+  return `<div><label for="f_${k}">${label}</label>` + (area
+    ? `<textarea id="f_${k}" data-k="${k}" placeholder="${ph}" ${dis}>${v}</textarea>`
+    : `<input type="text" id="f_${k}" data-k="${k}" value="${v}" placeholder="${ph}" autocomplete="off" spellcheck="false" ${dis} onkeydown="if(event.key==='Enter')check()">`) + `</div>`;
+}
+const ansBox = (inner, cls = "") => `<div class="answer ${cls}" data-q="${qkey()}">${inner}</div>`;
+const Y = t => `<span class="y">✓</span> ${t}`, N = t => `<span class="n">✗</span> ${t}`;
+const given = t => `<div class="given">${esc(t && t.trim() ? t : "(en blanco)")}</div>`;
+function check() {
+  grab(); const q = cur(); if (!q) return;
+  if (q.t === "flag") { q.res = checkFlag(q.id, q.pais, q.lengs); q.checked = true; render(); return; }
+  if (q.t === "det") { if (!q.pick) return; const L = DETL[q.id];
+    const lc = langCheck(L, q.lang); q.res = {lang: lc.ok, lfix: lc.fix, flag: q.pick === q.id || LANGS[q.pick].includes(L)}; }
+  if ((q.t === "intr" || q.t === "bulo") && q.pick === null) return;
+  q.checked = true; q.revealed = true; stopTimer(); render();
+}
+function flagResult(q) {
+  const r = q.res;
+  return `<div class="answer result"><h3>Corrección</h3><ul class="check">
+    <li>${r.country ? Y(`País: <b>${esc(q.pais)}</b>`) : N(`País: <b>${esc(q.pais || "(en blanco)")}</b>${r.cfix ? ` · Ortografía: ${!r.caps && r.acc ? "va con mayúscula inicial" : !r.caps ? "va con mayúscula inicial y tilde" : "revisad la tilde"}, <b>${r.cfix}</b>` : ""}`)}</li>
+    ${r.rows.length ? r.rows.map(x => `<li>${x.ok ? Y(`<b>${esc(x.raw)}</b>`) : x.dup ? `<span class="d">=</span> <b>${esc(x.raw)}</b>: repetida, no suma` : x.fix ? N(`<b>${esc(x.raw)}</b> · Ortografía: se escribe <b>${x.fix}</b>`) : N(`<b>${esc(x.raw)}</b>: no es lengua oficial de este país`)}</li>`).join("") : `<li>${N("Lenguas: (en blanco)")}</li>`}
+  </ul><p class="ptsline">${r.pts} ${r.pts === 1 ? "punto" : "puntos"}</p></div>`;
+}
 
 function render() {
+  $("#endb").hidden = false;
+  grab();
   const q = cur(); if (!q) return;
   let h = "";
   if (q.t === "flag") {
     h = head() + (!q.revealed
       ? `<div class="flag bigflag">${flag(q.id)}</div><p class="prompt">¿Qué país es y qué lengua o lenguas oficiales tiene?</p>`
-      : `<div class="reveal"><div class="flag">${flag(q.id)}</div>${info(q.id)}</div>
-         <p class="muted" style="text-align:center;margin-top:1rem">1 punto por el país y 1 por cada lengua acertada: súmalos en el marcador.</p>`)
-      + footer(q, 0);
+        + ansBox(`<div class="two">${field("pais", "País", q, "Escribid el país", false, q.checked)}${field("lengs", "Lengua o lenguas oficiales", q, "Separadlas con comas: francés, alemán…", false, q.checked)}</div>
+          <p class="orto">✎ Ortografía: el país, con mayúscula inicial. Las tildes cuentan: una palabra sin su tilde no puntúa.</p>`)
+        + (q.checked ? flagResult(q) + `<p class="muted" style="text-align:center">Si hay fallos, podéis usar el rebote antes de mostrar la respuesta.</p>` : "")
+      : `<div class="reveal"><div class="flag">${flag(q.id)}</div>${info(q.id)}</div>`
+        + (q.checked ? flagResult(q) : `<p class="muted" style="text-align:center;margin-top:1rem">1 punto por el país y 1 por cada lengua acertada: súmalos en el marcador.</p>`))
+      + footer(q, q.checked ? q.res.pts : 0, true);
   }
   if (q.t === "det") {
     const c = C[q.id], val = Math.max(1, 3 - q.hints);
     const hints = [];
     if (q.hints >= 1) hints.push(`<span class="hint"><b>Escritura:</b> ${c.esc}</span>`);
     if (q.hints >= 2) hints.push(`<span class="hint"><b>Familia:</b> ${c.fam}</span>`);
+    const okPick = q.checked && q.res.flag;
     h = head() + phrase(c, true)
       + `<p class="prompt" style="margin:.4rem auto">¿Qué lengua es? ¿De qué país es la bandera?</p>`
       + (hints.length ? `<div class="hints">${hints.join("")}</div>` : "")
       + (!q.revealed ? `<p class="value">Vale ${val} ${val === 1 ? "punto" : "puntos"}</p>
           <div class="hints">${q.hints < 2 ? `<button class="btn alt" onclick="hint()">Pedir pista (−1)</button>` : ""}</div>` : "")
+      + (!q.revealed ? ansBox(field("lang", "¿Qué lengua es?", q, "Escribid el nombre de la lengua") + `<p class="orto">✎ Ortografía: las tildes cuentan. Sin su tilde, la respuesta no puntúa.</p>`) : "")
       + `<div class="opts">${q.opts.map((id, k) => {
           let cls = "", mark = "";
           if (q.revealed) { if (id === q.id) { cls = "ok"; mark = `<span class="mark stamp green">Correcta</span>`; }
+            else if (id === q.pick && okPick) { cls = "ok"; mark = `<span class="mark stamp green">Válida</span>`; }
             else if (id === q.pick) { cls = "bad"; mark = `<span class="mark stamp">Fallo</span>`; } else cls = "dim"; }
+          else if (id === q.pick) cls = "sel";
           return `<button class="opt ${cls}" onclick="pickDet('${id}')" ${q.revealed ? "disabled" : ""} aria-label="Opción ${"ABCD"[k]}">${mark}<span class="let">${"ABCD"[k]}</span><span class="flag">${flag(id)}</span>${q.revealed ? `<span class="lab"><b>${C[id].n}</b></span>` : ""}</button>`; }).join("")}</div>`
-      + (q.revealed ? `<p style="text-align:center"><b>Lengua:</b> ${LF[q.id]}. <b>País:</b> ${c.n}. <b>Traducción:</b> ${c.tr}</p><div class="cur" style="max-width:760px;margin:0 auto"><b>Curiosidad.</b> ${c.cur}</div>` : `<p class="muted" style="text-align:center">El equipo dice la letra; pulsa su bandera.</p>`)
-      + footer(q, q.revealed && q.pick === q.id ? val : 0);
+      + (q.revealed
+        ? (q.checked ? `<div class="answer result"><h3>Corrección</h3><ul class="check">
+            <li>${(q.res.lang ? Y : N)(`Lengua: <b>${esc(q.lang || "(en blanco)")}</b>${q.res.lfix ? ` · Ortografía: se escribe <b>${q.res.lfix}</b>` : ""}`)}</li>
+            <li>${(q.res.flag ? Y : N)(`Bandera: <b>${C[q.pick].n}</b>${q.res.flag && q.pick !== q.id ? " (también vale: allí esa lengua es oficial)" : ""}`)}</li>
+            </ul><p class="ptsline">${q.res.lang && q.res.flag ? `${val} ${val === 1 ? "punto" : "puntos"}` : "0 puntos: hay que acertar la lengua y la bandera"}</p></div>` : "")
+          + `<p style="text-align:center"><b>Lengua:</b> ${LF[q.id]}. <b>País:</b> ${c.n}. <b>Traducción:</b> ${c.tr}</p><div class="cur" style="max-width:760px;margin:0 auto"><b>Curiosidad.</b> ${c.cur}</div>`
+        : `<p class="muted" style="text-align:center">Escribid la lengua, pulsad su bandera y después «Comprobar».</p>`)
+      + footer(q, q.checked && q.res.lang && q.res.flag ? val : 0, q.pick ? true : "off");
   }
   if (q.t === "intr") {
     h = head() + `<p class="prompt">Tres de estas banderas tienen algo en común en sus lenguas. ¿Cuál es la intrusa y por qué?</p>`
@@ -572,17 +826,28 @@ function render() {
           let cls = "", mark = "";
           if (q.revealed) { if (id === q.s.odd) { cls = "ok"; mark = `<span class="mark stamp green">Intrusa</span>`; }
             else if (id === q.pick) { cls = "bad"; mark = `<span class="mark stamp">Fallo</span>`; } }
+          else if (id === q.pick) cls = "sel";
           return `<button class="opt ${cls}" onclick="pickIntr('${id}')" ${q.revealed ? "disabled" : ""} aria-label="Opción ${"ABCD"[k]}">${mark}<span class="let">${"ABCD"[k]}</span><span class="flag">${flag(id)}</span>${q.revealed ? `<span class="lab"><b>${C[id].n}</b><br>${C[id].leng}</span>` : ""}</button>`; }).join("")}</div>`
-      + (q.revealed ? `<div class="cur" style="max-width:760px;margin:0 auto"><b>Por qué.</b> ${q.s.why}</div>` : `<p class="muted" style="text-align:center">El equipo dice la letra; pulsa su bandera.</p>`)
-      + footer(q, q.revealed && q.pick === q.s.odd ? 2 : 0);
+      + (q.revealed
+        ? (q.checked ? `<div class="answer result"><h3>Vuestra explicación</h3>${given(q.why)}</div>` : "")
+          + `<div class="cur" style="max-width:760px;margin:0 auto"><b>Por qué.</b> ${q.s.why}</div>`
+          + (q.checked && q.pick === q.s.odd ? `<p class="muted" style="text-align:center">Si la explicación no es correcta, no sumes los puntos.</p>` : "")
+        : ansBox(field("why", "¿Por qué es la intrusa?", q, "Explicadlo en una frase", true))
+          + `<p class="muted" style="text-align:center">Pulsad la bandera intrusa, escribid por qué y después «Comprobar».</p>`)
+      + footer(q, q.checked && q.pick === q.s.odd ? 2 : 0, q.pick ? true : "off");
   }
   if (q.t === "bulo") {
-    const tf = (v, lab) => { let cls = ""; if (q.revealed) { if (v === q.b.v) cls = "ok"; else if (q.pick === v) cls = "bad"; }
+    const tf = (v, lab) => { let cls = ""; if (q.revealed) { if (v === q.b.v) cls = "ok"; else if (q.pick === v) cls = "bad"; } else if (q.pick === v) cls = "sel";
       return `<button class="${cls}" onclick="pickBulo(${v})" ${q.revealed ? "disabled" : ""}>${lab}</button>`; };
     h = head() + `<p class="statement">${q.b.s}</p><div class="tf">${tf(true, "Curiosidad real")}${tf(false, "Bulo")}</div>`
-      + (q.revealed ? `<p style="text-align:center"><span class="stamp ${q.b.v ? "green" : ""}">${q.b.v ? "Es verdad" : "Es un bulo"}</span></p><div class="cur" style="max-width:760px;margin:1rem auto 0">${q.b.e}</div>
-          <p class="muted" style="text-align:center">+1 extra en el marcador si el equipo lo justificó bien.</p>` : "")
-      + footer(q, q.revealed && q.pick === q.b.v ? 1 : 0);
+      + (q.revealed
+        ? `<p style="text-align:center"><span class="stamp ${q.b.v ? "green" : ""}">${q.b.v ? "Es verdad" : "Es un bulo"}</span></p><div class="cur" style="max-width:760px;margin:1rem auto 0">${q.b.e}</div>`
+          + (q.checked ? `<div class="answer result"><h3>Vuestra justificación</h3>${given(q.just)}
+              <div class="actions" style="margin-top:.4rem"><button class="btn green" onclick="awardJust()" ${q.justAw ? "disabled" : ""}>${q.justAw ? "Punto extra sumado" : `Justificación válida: +1 a ${esc(S.teams[S.turn].name)}`}</button></div></div>`
+            : `<p class="muted" style="text-align:center">+1 extra en el marcador si el equipo lo justificó bien.</p>`)
+        : ansBox(field("just", "Justificación", q, "¿Por qué creéis que es verdad o que es un bulo?", true))
+          + `<p class="muted" style="text-align:center">Elegid una opción, escribid la justificación y después «Comprobar».</p>`)
+      + footer(q, q.checked && q.pick === q.b.v ? 1 : 0, q.pick !== null ? true : "off");
   }
   if (q.t === "final") {
     if (q.phase === "bet") {
@@ -591,29 +856,52 @@ function render() {
           <input type="number" id="bet${i}" min="0" max="${Math.max(0, t.score)}" value="0" aria-label="Apuesta de ${esc(t.name)}" style="margin-top:.4rem"></div>`).join("")}</div>
         <div class="actions"><button class="btn wine" onclick="lockBets()">Cerrar apuestas y ver la pregunta</button></div>`;
     } else {
+      q.given = q.given || []; q.draft = q.draft || [];
       h = head() + `<p class="statement">${q.item.q}</p>`
-        + (!q.revealed ? `<p class="muted" style="text-align:center">Cada equipo escribe su respuesta en un papel.</p>
-            <div class="actions"><button class="btn alt" onclick="startTimer(45)">Cronómetro 45 s</button><button class="btn alt" onclick="otherFinal()">Cambiar pregunta</button><button class="btn" onclick="reveal()">Mostrar respuesta</button></div>`
+        + (!q.revealed ? `<p class="muted" style="text-align:center">El representante de cada equipo escribe su respuesta y pulsa «Entregar»: quedará oculta hasta el final.</p>
+            <p class="orto" style="text-align:center">✎ Ortografía: las tildes cuentan y los países van con mayúscula inicial.</p>
+            <div class="bets" data-q="${qkey()}">${S.teams.map((t, i) => `<div class="betcard"><b>${esc(t.name)}</b> <span class="muted">apuesta ${q.bets[i]}</span>
+              ${q.given[i] !== undefined
+                ? `<p class="locked">🔒 Respuesta entregada</p><button class="btn alt" onclick="undeliver(${i})">Corregir</button>`
+                : `<textarea data-k="fin${i}" aria-label="Respuesta de ${esc(t.name)}" placeholder="Vuestra respuesta">${esc(q.draft[i] || "")}</textarea>
+                   <div class="row" style="margin-top:.4rem"><button class="btn" onclick="deliver(${i})">Entregar</button></div>`}</div>`).join("")}</div>
+            <div class="actions"><button class="btn alt" onclick="startTimer(45)">Cronómetro 45 s</button><button class="btn alt" onclick="otherFinal()">Cambiar pregunta</button><button class="btn green" onclick="reveal()">Mostrar respuesta y comprobar</button></div>`
           : `<p style="text-align:center"><span class="stamp green">${q.item.a}</span></p>
-            <div class="bets">${S.teams.map((t, i) => `<div class="betcard"><b>${esc(t.name)}</b> <span class="muted">apuesta ${q.bets[i]}</span>
+            <div class="bets">${S.teams.map((t, i) => { const txt = q.given[i] !== undefined ? q.given[i] : (q.draft[i] || ""), fc = finCheck(q.item, txt), ok = fc.v === "ok";
+              return `<div class="betcard"><b>${esc(t.name)}</b> <span class="muted">apuesta ${q.bets[i]}</span>${given(txt)}
+              <p style="margin:.2rem 0">${ok ? Y("Parece correcta") : fc.v === "tilde" ? N(`Ortografía: se escribe <b>${fc.fix}</b>`) : N("Parece incorrecta")}</p>
               <div class="row" style="margin-top:.5rem">${q.done[i] ? `<span>${q.done[i] > 0 ? "Suma" : "Pierde"} ${q.bets[i]}</span>`
-                : `<button class="btn green" onclick="settle(${i},1)">Acierta</button><button class="btn alt" onclick="settle(${i},-1)">Falla</button>`}</div></div>`).join("")}</div>
-            <div class="actions"><button class="btn wine" onclick="nextQ()">Ver la clasificación</button></div>`);
+                : `<button class="btn ${ok ? "green sug" : "alt"}" onclick="settle(${i},1)">Acierta</button><button class="btn ${ok ? "alt" : "wine sug"}" onclick="settle(${i},-1)">Falla</button>`}</div></div>`; }).join("")}</div>
+            <div class="actions">${q.done.filter(Boolean).length < S.teams.length ? `<button class="btn green" onclick="settleAuto()">Aplicar la corrección automática</button>` : ""}<button class="btn wine" onclick="nextQ()">Ver la clasificación</button></div>`);
     }
   }
   $("#stage").innerHTML = `<section class="visa">${h}</section>`;
   renderScore();
+  if (!q.revealed && !q.checked) { const f = [...document.querySelectorAll("#stage [data-k]")].find(el => !el.value); if (f && q.t !== "final") f.focus({preventScroll: true}); }
 }
 function hint() { const q = cur(); if (q.hints < 2) q.hints++; render(); }
-function pickDet(id) { const q = cur(); q.pick = id; q.revealed = true; stopTimer(); render(); }
-function pickIntr(id) { const q = cur(); q.pick = id; q.revealed = true; stopTimer(); render(); }
-function pickBulo(v) { const q = cur(); q.pick = v; q.revealed = true; stopTimer(); render(); }
+function pickDet(id) { const q = cur(); if (q.revealed) return; q.pick = id; render(); }
+function pickIntr(id) { const q = cur(); if (q.revealed) return; q.pick = id; render(); }
+function pickBulo(v) { const q = cur(); if (q.revealed) return; q.pick = v; render(); }
+function awardJust() { const q = cur(); if (q.justAw) return; S.teams[S.turn].score += 1; q.justAw = true; render(); }
+function deliver(i) { grab(); const q = cur(); q.given[i] = q.draft[i] || ""; render(); }
+function undeliver(i) { const q = cur(); q.draft[i] = q.given[i]; delete q.given[i]; render(); }
 function lockBets() { const q = cur(); q.bets = S.teams.map((t, i) => Math.min(Math.max(0, t.score), Math.max(0, parseInt($("#bet" + i).value) || 0))); q.phase = "q"; render(); }
-function otherFinal() { const q = cur(); const o = FINALES.filter(f => f !== q.item); q.item = shuffle(o)[0]; render(); }
-function settle(i, s) { const q = cur(); q.done[i] = s; S.teams[i].score += s * q.bets[i]; render(); }
+function otherFinal() { grab(); const q = cur(); const o = FINALES.filter(f => f !== q.item); q.item = shuffle(o)[0]; render(); }
+function settle(i, s) { const q = cur(); if (q.done[i]) return; q.done[i] = s; S.teams[i].score += s * q.bets[i]; render(); }
+function settleAuto() { const q = cur();
+  S.teams.forEach((t, i) => { if (q.done[i]) return; const txt = q.given[i] !== undefined ? q.given[i] : (q.draft[i] || "");
+    const s = finOk(q.item, txt) ? 1 : -1; q.done[i] = s; t.score += s * q.bets[i]; });
+  render(); }
 
 /* ======================= FINAL Y REPASO ======================= */
+// Terminar la partida antes de tiempo: se va a la clasificación con los puntos actuales
+function endGame() {
+  if (!confirm("¿Terminar la partida ahora? Se mostrará la clasificación con los puntos que hay en este momento.")) return;
+  stopTimer(); endScreen(); scrollTo(0, 0);
+}
 function endScreen() {
+  $("#endb").hidden = true;
   stopTimer(); S.qi = -1;
   $("#info").textContent = "Clasificación final";
   const rank = S.teams.map(t => ({...t})).sort((a, b) => b.score - a.score);
@@ -624,10 +912,77 @@ function endScreen() {
     <div class="podium">${rank.map((t, i) => { if (t.score !== prev) pos = i + 1; prev = t.score;
       return `<div class="pl ${pos === 1 ? "first" : ""}"><span class="pos">${pos}.º</span><span class="n">${esc(t.name)}</span><span class="s">${t.score}</span></div>`; }).join("")}</div>
     <div class="actions"><button class="btn wine" onclick="startGame(true)">Jugar otra vez con los mismos equipos</button><button class="btn alt" onclick="setupScreen()">Volver al inicio</button><button class="btn alt" onclick="review(true)">Ver las fichas de repaso</button></div>
+    ${winBox(rank)}
+    <div class="diploma" id="diploma"></div>
   </section>`;
   const el = $("#score"); el.innerHTML = "";
 }
+
+/* ======================= REGISTRO DEL EQUIPO GANADOR ======================= */
+function winBox(rank) {
+  const top = rank.length ? rank[0].score : 0, win = rank.filter(t => t.score === top);
+  const today = new Date(), iso = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  return `<div class="winbox">
+    <h2>Equipo ganador</h2>
+    <p class="muted" style="text-align:center;margin:0">Escribid los nombres de los integrantes y enviad los resultados.</p>
+    <div class="grid">
+      <div><label for="w_team">Equipo</label><input type="text" id="w_team" data-k="w_team" autocomplete="off" value="${esc(win.map(t => t.name).join(" y "))}"></div>
+      <div><label for="w_group">Grupo</label><input type="text" id="w_group" data-k="w_group" autocomplete="off" placeholder="Ej.: 2.º ESO B"></div>
+      <div><label for="w_date">Fecha</label><input type="date" id="w_date" value="${iso}"></div>
+    </div>
+    <label for="w_names">Integrantes</label>
+    <input type="text" id="w_names" data-k="w_names" autocomplete="off" placeholder="Separad los nombres con comas">
+    <input type="hidden" id="w_pts" value="${top}">
+    <p class="muted" style="margin:.6rem 0 0;font-size:.9rem">Los puntos, la fecha y la clasificación se envían automáticamente.</p>
+    <div class="actions">
+      <button class="btn green" id="w_send" onclick="winSend()">Enviar resultados</button>
+      <button class="btn alt" onclick="winPrint()">Imprimir diploma o guardarlo en PDF</button>
+    </div>
+    <p class="ok" id="w_msg" aria-live="polite"></p>
+  </div>`;
+}
+const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSehN4yRdJ9Kfol9tmoSIBnJ1klAxTYBrzRx4Id8b8jjpf7fKg/viewform";
+const FIELDS = {equipo: "entry.876372629", integrantes: "entry.1390636133", grupo: "entry.772469891",
+  puntos: "entry.1287363973", fecha: "entry.230285897", clasificacion: "entry.1490453748"};
+// Envía los resultados directamente al formulario de Google, sin abrirlo
+async function winSend() {
+  const d = winData(), m = $("#w_msg"), btn = $("#w_send");
+  const say = (t, bad) => { m.style.color = bad ? "var(--red)" : ""; m.innerHTML = t; };
+  if (!d.equipo && !d.integrantes.length) { say("Escribid al menos el equipo o los integrantes.", true); return; }
+  const rank = [...S.teams].sort((a, b) => b.score - a.score);
+  const clas = rank.map((t, i) => `${i + 1}.º ${t.name}: ${t.score} ${t.score === 1 ? "punto" : "puntos"}`).join("\n");
+  const p = new URLSearchParams();
+  p.set(FIELDS.equipo, d.equipo); p.set(FIELDS.integrantes, d.integrantes.join(", ")); p.set(FIELDS.grupo, d.grupo);
+  p.set(FIELDS.puntos, String(d.puntos)); p.set(FIELDS.fecha, fdate(d.fecha)); p.set(FIELDS.clasificacion, clas);
+  const manual = FORM + "?usp=pp_url&" + p.toString();
+  const fail = () => { say(`No se han podido enviar los resultados. Comprobad la conexión y volved a intentarlo, o <a href="${manual}" target="_blank" rel="noopener">abrid el formulario</a> para enviarlos a mano.`, true); btn.disabled = false; btn.textContent = "Enviar resultados"; };
+  if (!navigator.onLine) { fail(); return; }
+  btn.disabled = true; btn.textContent = "Enviando…";
+  try {
+    await fetch(FORM.replace(/viewform$/, "formResponse"), {method: "POST", mode: "no-cors", body: p});
+    btn.textContent = "Resultados enviados ✓";
+    say("Resultados enviados al formulario.");
+  } catch (e) { fail(); }
+}
+function winData() {
+  return {fecha: $("#w_date").value, grupo: $("#w_group").value.trim(), equipo: $("#w_team").value.trim(),
+    puntos: +$("#w_pts").value, integrantes: $("#w_names").value.split(",").map(n => n.trim()).filter(Boolean)};
+}
+const fdate = f => f ? f.split("-").reverse().join("/") : "";
+function winPrint() {
+  const d = winData();
+  $("#diploma").innerHTML = `<span class="stamp green">Viaje completado</span>
+    <h1>Pasaporte de lenguas</h1><p>Diploma de campeones del concurso</p>
+    <p class="dteam">${esc(d.equipo || "Equipo ganador")}</p>
+    ${d.integrantes.length ? `<p class="who">${esc(d.integrantes.join(" · "))}</p>` : ""}
+    <p>${d.puntos} puntos${d.grupo ? ` · ${esc(d.grupo)}` : ""}${d.fecha ? ` · ${fdate(d.fecha)}` : ""}</p>`;
+  document.body.classList.add("printwin");
+  const off = () => { document.body.classList.remove("printwin"); window.removeEventListener("afterprint", off); };
+  window.addEventListener("afterprint", off);
+  window.print(); setTimeout(off, 1500);
+}
 function review(fromEnd) {
+  $("#endb").hidden = true;
   stopTimer(); if (!fromEnd) { saveNames(); saveWild(); }
   $("#info").textContent = "Fichas de repaso";
   const ids = Object.keys(C).sort((a, b) => C[a].n.localeCompare(C[b].n, "es"));
@@ -718,6 +1073,81 @@ function apoyo() {
 }
 
 setupScreen();
+
+/* ======================= TECLADO EN PANTALLA ======================= */
+const KB = {on:false, shift:false, key:null};
+try { const v = localStorage.getItem("pl_kb"); KB.on = v === null ? (navigator.maxTouchPoints > 0 || matchMedia("(pointer: coarse)").matches) : v === "1"; } catch (e) {}
+const KROWS = [
+  [..."1234567890".split(""), "⌫"],
+  [..."qwertyuiop".split(""), "á", "é"],
+  [..."asdfghjklñ".split(""), "í", "ó"],
+  ["⇧", ..."zxcvbnm".split(""), ",", ".", "ú", "ü"],
+  ["Ocultar", "¿", "espacio", "?", "↵"]
+];
+function kbDraw() {
+  const k = $("#kb");
+  k.innerHTML = KROWS.map(r => `<div class="kr">${r.map(c => {
+    let cls = "", lab = c;
+    if ("áéíóúü".includes(c)) cls = "acc";
+    if (c === "⇧") cls = "fn" + (KB.shift ? " on" : "");
+    if (c === "⌫" || c === "Ocultar") cls = "fn";
+    if (c === "espacio") { cls = "sp"; lab = ""; }
+    if (c === "↵") { cls = "go"; lab = (KB.key || "").startsWith("fin") ? "Entregar ↵" : (KB.key || "").startsWith("w_") ? "Aceptar ↵" : "Comprobar ↵"; }
+    if (c.length === 1 && KB.shift) lab = c.toUpperCase();
+    return `<button type="button" class="${cls}" data-c="${c}" aria-label="${c}">${lab}</button>`; }).join("")}</div>`).join("");
+}
+function kbTarget() {
+  const a = document.activeElement;
+  if (a && a.matches && a.matches("#stage [data-k]")) return a;
+  return KB.key ? document.querySelector(`#stage [data-k="${KB.key}"]`) : null;
+}
+function kbShow(el) {
+  if (!KB.on) return;
+  KB.key = el.dataset.k; const k = $("#kb");
+  k.hidden = false; kbDraw();
+  document.body.classList.add("kbopen");
+  document.body.style.setProperty("--kbh", k.offsetHeight + "px");
+  // Deja el recuadro a la vista, por encima del teclado
+  setTimeout(() => { const r = el.getBoundingClientRect(), free = innerHeight - k.offsetHeight;
+    if (r.bottom > free - 12 || r.top < 60) scrollBy({top: r.top - Math.max(70, free / 2 - r.height), behavior: "smooth"}); }, 40);
+}
+function kbHide() { $("#kb").hidden = true; document.body.classList.remove("kbopen"); const t = kbTarget(); if (t) t.blur(); }
+function kbPress(c) {
+  const t = kbTarget(); if (!t || t.disabled) return;
+  t.focus({preventScroll: true});
+  const a = t.selectionStart ?? t.value.length, b = t.selectionEnd ?? t.value.length;
+  if (c === "⇧") { KB.shift = !KB.shift; kbDraw(); return; }
+  if (c === "Ocultar") { kbHide(); return; }
+  if (c === "↵") {
+    if (t.dataset.k.startsWith("w_")) { kbHide(); return; }
+    if (t.dataset.k.startsWith("fin")) { deliver(+t.dataset.k.slice(3)); return; }
+    check(); return;
+  }
+  if (c === "⌫") { if (a !== b) t.setRangeText("", a, b, "end"); else if (a > 0) t.setRangeText("", a - 1, a, "end"); }
+  else {
+    let ch = c === "espacio" ? " " : c;
+    if (KB.shift && ch.length === 1) { ch = ch.toUpperCase(); KB.shift = false; kbDraw(); }
+    t.setRangeText(ch, a, b, "end");
+  }
+  t.dispatchEvent(new Event("input", {bubbles: true}));
+}
+function kbApply() {
+  document.body.classList.toggle("kbmode", KB.on);
+  const b = $("#kbt"); b.classList.toggle("on", KB.on); b.setAttribute("aria-pressed", KB.on);
+  // Con el teclado en pantalla activo, se evita que salga además el teclado del sistema
+  document.querySelectorAll("#stage [data-k]").forEach(el => KB.on ? el.setAttribute("inputmode", "none") : el.removeAttribute("inputmode"));
+}
+function kbToggle() {
+  KB.on = !KB.on; try { localStorage.setItem("pl_kb", KB.on ? "1" : "0"); } catch (e) {}
+  kbApply();
+  if (!KB.on) kbHide(); else { const t = kbTarget() || document.querySelector("#stage [data-k]:not([disabled])"); if (t) { t.focus(); kbShow(t); } }
+}
+// Pulsar una tecla no debe quitar el foco del recuadro
+$("#kb").addEventListener("pointerdown", e => { const b = e.target.closest("button"); e.preventDefault(); if (b) kbPress(b.dataset.c); });
+document.addEventListener("focusin", e => { if (e.target.matches && e.target.matches("#stage [data-k]")) kbShow(e.target); });
+new MutationObserver(() => { kbApply(); const k = $("#kb");
+  if (!k.hidden && !document.querySelector("#stage [data-k]:not([disabled])")) kbHide(); }).observe($("#stage"), {childList: true});
+kbApply();
 </script>
 </body>
 </html>
