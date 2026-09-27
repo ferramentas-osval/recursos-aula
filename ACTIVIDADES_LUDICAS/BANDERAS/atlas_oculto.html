@@ -62,12 +62,12 @@ input{font:inherit;padding:10px 12px;border:2px solid var(--ink);border-radius:4
 .bar{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-bottom:14px;color:var(--ink-2);font-weight:650}
 .bar .link{margin-left:auto}
 .play{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:28px;align-items:start}
-@media (max-width:820px){.play{grid-template-columns:1fr}}
+@media (max-width:820px){.play{grid-template-columns:minmax(0,1fr)}}
 
 .stage{position:relative;aspect-ratio:3/2;background:var(--paper-2);border:3px solid var(--ink);border-radius:4px;overflow:hidden}
 .flag{position:absolute;inset:7%}
 .flag svg{width:100%;height:100%;display:block}
-.tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr)}
+.tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}
 .tile{
   border:0;margin:0;background:var(--sea);color:rgba(255,255,255,.55);
   font-weight:700;font-stretch:85%;font-size:clamp(.75rem,1.5vw,1.05rem);
@@ -80,7 +80,7 @@ input{font:inherit;padding:10px 12px;border:2px solid var(--ink);border-radius:4
 .stage.locked .tile{cursor:default}
 .stage.locked .tile:hover{background:var(--sea);color:rgba(255,255,255,.55)}
 
-.panel{display:grid;gap:18px}
+.panel{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
 .value{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:12px}
 .value .num{font-size:4.2rem;font-weight:800;font-stretch:115%;line-height:.9}
 .value .lbl{color:var(--ink-2);font-weight:650}
@@ -91,7 +91,7 @@ input{font:inherit;padding:10px 12px;border:2px solid var(--ink);border-radius:4
 .clues:empty,.hints:empty{display:none}
 .guess label{font-weight:700;display:block;margin-bottom:6px}
 .guess .row{display:flex;gap:8px}
-.guess input{flex:1}
+.guess input{flex:1;min-width:0}
 .msg{min-height:1.5em;margin:8px 0 0;font-weight:650}
 .msg.ok{color:var(--leaf)}
 .msg.no{color:var(--red)}
@@ -177,6 +177,48 @@ body:has(#setup:not([hidden])) .top{flex-direction:column;align-items:center;tex
 .dots button{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);background:transparent;padding:0}
 .dots button[aria-current="true"]{background:var(--ink)}
 @media (max-width:600px){.slides-nav{width:44px;height:44px;font-size:1.4rem}}
+
+@media (max-width:520px){.guess .row{flex-wrap:wrap}.guess input{flex:1 1 100%}.guess .row button{flex:1}.guess .row .kbToggle{flex:none}}
+
+/* Equipo ganador */
+.winner{display:grid;gap:18px}
+.wform{display:grid;gap:14px;max-width:560px;background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:18px}
+.wform label{display:grid;gap:6px;font-weight:700}
+.wform input,.wform textarea{font:inherit;font-weight:500;padding:10px 12px;border:2px solid var(--ink-2);border-radius:4px;background:var(--paper);color:var(--ink);width:100%;resize:vertical}
+.wnote{margin:0;color:var(--ink-2);font-size:.95rem}
+.wbtns{display:flex;flex-wrap:wrap;gap:10px}
+body:has(#end:not([hidden])) footer{display:none}
+#diploma{display:none}
+@media print{
+  @page{size:A4 landscape;margin:12mm}
+  body.print-diploma>*:not(#diploma){display:none!important}
+  body.print-diploma{background:#fff;padding:0}
+  body.print-diploma #diploma{display:flex}
+}
+#diploma{box-sizing:border-box;width:100%;height:180mm;border:3mm double #1C2733;padding:14mm;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6mm;color:#1C2733;font-family:'Archivo',system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#diploma .dk{font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#2C5A78;font-size:14pt;margin:0}
+#diploma .dt{font-size:44pt;font-weight:800;font-stretch:125%;margin:0;line-height:1}
+#diploma .dl{font-family:'Newsreader',Georgia,serif;font-size:16pt;margin:0}
+#diploma .dn{font-size:34pt;font-weight:800;margin:0;line-height:1.1;border-bottom:2px solid #D4A72C;padding:0 8mm 3mm}
+#diploma .dm{font-family:'Newsreader',Georgia,serif;font-size:16pt;margin:0;max-width:230mm}
+#diploma .dp{font-size:14pt;font-weight:700;color:#2F7048;margin:0}
+#diploma .df{font-size:12pt;color:#4A5866;margin:6mm 0 0}
+
+/* Teclado en pantalla (opcional) */
+.kbToggle{white-space:nowrap}
+.kb{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#1C2733;border-top:4px solid #D4A72C;
+  padding:10px 8px calc(env(safe-area-inset-bottom,0px) + 10px);display:grid;gap:7px;justify-content:center}
+.kb-row{display:flex;gap:6px;justify-content:center}
+.kb button{flex:1 1 0;min-width:0;max-width:70px;height:clamp(40px,6.5vh,54px);border:0;border-radius:7px;background:#F3EDE0;color:#1C2733;
+  font:600 clamp(1rem,2.6vw,1.3rem)/1 'Archivo',system-ui,sans-serif;box-shadow:0 3px 0 #9C9486;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.kb button:active{transform:translateY(2px);box-shadow:0 1px 0 #9C9486}
+.kb button.acc{background:#F5DFA8}
+.kb button.fn{background:#C9D3CE;max-width:110px;flex-grow:1.6}
+.kb button.fn[aria-pressed="true"]{background:#8FB3C9}
+.kb button.space{max-width:none;flex-grow:7}
+.kb button.go{background:#2F7048;color:#fff;max-width:170px;flex-grow:2.4;font-size:clamp(.85rem,2.4vw,1.1rem);white-space:normal;line-height:1.1}
+.kb .kb-row{width:min(1100px,calc(100vw - 16px))}
+body.kb-open{padding-bottom:var(--kbh,300px)}
 </style>
 </head>
 <body>
@@ -264,6 +306,7 @@ body:has(#setup:not([hidden])) .top{flex-direction:column;align-items:center;tex
           <div class="row">
             <input id="guessIn" autocomplete="off" spellcheck="false" placeholder="Escribe el país">
             <button id="checkBtn" class="secondary">Comprobar</button>
+            <button id="kbBtn" class="secondary kbToggle" type="button" aria-expanded="false" aria-controls="kb">⌨ Teclado</button>
           </div>
           <p class="msg" id="msg" role="status"></p>
         </div>
@@ -278,6 +321,17 @@ body:has(#setup:not([hidden])) .top{flex-direction:column;align-items:center;tex
   <section id="end" class="end" hidden>
     <h2>Clasificación final</h2>
     <ol class="ranking" id="ranking"></ol>
+    <section class="winner" aria-labelledby="winTitle">
+      <h2 id="winTitle">Equipo ganador</h2>
+      <div class="wform">
+        <label>Nombre del equipo<input id="wTeam" autocomplete="off"></label>
+        <label>Integrantes<textarea id="wMembers" rows="4" placeholder="Un nombre por línea"></textarea></label>
+        <label>Grupo<input id="wGroup" autocomplete="off" placeholder="Ej.: 3.º B"></label>
+        <p class="wnote">Los puntos, la fecha y la clasificación se envían también, directamente a tu formulario.</p>
+        <div class="wbtns"><button id="wSend" class="primary" type="button">Enviar resultados</button><button id="wPrint" class="secondary" type="button">Imprimir diploma o guardarlo en PDF</button></div>
+        <p class="msg" id="wMsg" role="status"></p>
+      </div>
+    </section>
     <h2>Banderas de la partida</h2>
     <div class="recap" id="recap"></div>
     <div><button id="againBtn" class="primary">Nueva partida</button></div>
@@ -292,6 +346,8 @@ body:has(#setup:not([hidden])) .top{flex-direction:column;align-items:center;tex
   </div>
   <div class="dots" id="dots"></div>
 </div>
+<div id="diploma" aria-hidden="true"></div>
+<div class="kb" id="kb" hidden role="group" aria-label="Teclado en pantalla"></div>
 <footer>Atajos: barra espaciadora para destapar o pasar de pista, Intro para comprobar, N para la siguiente bandera. Banderas dibujadas de forma simplificada.</footer>
 
 <script>
@@ -734,6 +790,10 @@ function finish(){
   const ranked=teams.map((t,i)=>({...t,i})).sort((a,b)=>b.score-a.score);
   $('#ranking').innerHTML=ranked.map(t=>`<li style="--tc:${COLORS[t.i]}"><span>${esc(t.name)}</span><span>${t.score} ${t.score===1?'punto':'puntos'}</span></li>`).join('');
   $('#recap').innerHTML=history.map(h=>`<figure><div class="mini">${uniq(h.c.svg)}</div><figcaption>${esc(h.c.n)}<small>${h.team!=null?esc(teams[h.team].name)+' (+'+h.pts+')':'Sin acierto'}</small></figcaption></figure>`).join('');
+  const top=ranked[0].score,winners=ranked.filter(t=>t.score===top);
+  lastWin={score:top,ranked};
+  $('#wTeam').value=winners.map(t=>t.name).join(' y ');
+  $('#wMembers').value='';$('#wGroup').value='';$('#wMsg').textContent='';$('#wMsg').className='msg';$('#wSend').disabled=false;$('#wSend').textContent='Enviar resultados';
   window.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'});
 }
 
@@ -816,6 +876,87 @@ document.addEventListener('keydown',e=>{
 let tx=null;
 $('#slides').addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
 $('#slides').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)goSlide(dx<0?1:-1);tx=null;});
+
+/* ---------- equipo ganador: envío al formulario de Google ---------- */
+const FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSfy3EnllkwywISGxt-hqL5tFcTyQ5adyZA8oaKA_9hMTgL0Ww/viewform';
+const FORM_FIELDS={team:'entry.876372629',members:'entry.1390636133',group:'entry.772469891',score:'entry.1287363973',date:'entry.230285897',ranking:'entry.1490453748'};
+let lastWin={score:0,ranked:[]};
+function wMsg(t,c){$('#wMsg').textContent=t;$('#wMsg').className='msg '+(c||'');}
+$('#wSend').addEventListener('click',()=>{
+  const team=$('#wTeam').value.trim();
+  if(!team){wMsg('Escribe el nombre del equipo.','no');$('#wTeam').focus();return;}
+  const members=$('#wMembers').value.split('\n').map(x=>x.trim()).filter(Boolean).join('\n');
+  const d=new Date(),date=`${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`;
+  const ranking=lastWin.ranked.map((t,i)=>`${i+1}. ${t.name}: ${t.score} ${t.score===1?'punto':'puntos'}`).join('\n');
+  const q=new URLSearchParams({usp:'pp_url'});
+  q.set(FORM_FIELDS.team,team);q.set(FORM_FIELDS.members,members);q.set(FORM_FIELDS.group,$('#wGroup').value.trim());
+  q.set(FORM_FIELDS.score,String(lastWin.score));q.set(FORM_FIELDS.date,date);q.set(FORM_FIELDS.ranking,ranking);
+  q.delete('usp');
+  const btn=$('#wSend');btn.disabled=true;wMsg('Enviando…');
+  fetch(FORM_URL.replace(/viewform$/,'formResponse'),{method:'POST',mode:'no-cors',body:q})
+    .then(()=>{wMsg('Resultados enviados. Ya están en tu formulario.','ok');btn.textContent='Enviado ✓';})
+    .catch(()=>{wMsg('No se han podido enviar. Comprueba la conexión a internet y vuelve a intentarlo.','no');btn.disabled=false;});
+});
+
+/* diploma */
+$('#wPrint').addEventListener('click',()=>{
+  const team=$('#wTeam').value.trim();
+  if(!team){wMsg('Escribe el nombre del equipo.','no');$('#wTeam').focus();return;}
+  const members=$('#wMembers').value.split(/[,\n]/).map(x=>x.trim()).filter(Boolean);
+  const group=$('#wGroup').value.trim(),d=new Date(),date=`${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`,sc=lastWin.score;
+  $('#diploma').innerHTML=`<p class="dk">Atlas oculto · Juego de banderas</p><p class="dt">Diploma</p><p class="dl">Se concede al equipo</p>
+    <p class="dn">${esc(team)}</p>${members.length?`<p class="dm">${esc(members.join(', '))}</p>`:''}
+    <p class="dl">por ganar la partida de Atlas oculto</p><p class="dp">${sc} ${sc===1?'punto':'puntos'}</p>
+    <p class="df">${esc([group,date].filter(Boolean).join(' · '))}</p>`;
+  document.body.classList.add('print-diploma');
+  const done=()=>{document.body.classList.remove('print-diploma');window.removeEventListener('afterprint',done);};
+  window.addEventListener('afterprint',done);
+  setTimeout(()=>{window.print();setTimeout(done,500);},50);
+});
+
+/* ---------- teclado en pantalla (opcional) ---------- */
+const kb=$('#kb'),gIn=$('#guessIn');
+const KB_ROWS=[['1','2','3','4','5','6','7','8','9','0','⌫'],['q','w','e','r','t','y','u','i','o','p','á','é'],['a','s','d','f','g','h','j','k','l','ñ','í','ó'],['⇧','z','x','c','v','b','n','m',',','.','ú','ü'],['Ocultar','¿',' ','?','Comprobar']];
+let kbShift=false;
+kb.innerHTML=KB_ROWS.map(r=>'<div class="kb-row">'+r.map(k=>{
+  const cls=k==='⌫'||k==='⇧'||k==='Ocultar'?'fn':k===' '?'space':k==='Comprobar'?'go':/[áéíóúü]/.test(k)?'acc':'';
+  const lab=k==='Comprobar'?'Comprobar ↵':k===' '?'':k;
+  const aria=k===' '?' aria-label="Espacio"':k==='⌫'?' aria-label="Borrar"':k==='⇧'?' aria-label="Mayúscula" aria-pressed="false"':'';
+  return `<button type="button" tabindex="-1" class="${cls}" data-k="${k}"${aria}>${lab}</button>`;
+}).join('')+'</div>').join('');
+function kbSetShift(v){kbShift=v;const b=kb.querySelector('[data-k="⇧"]');b.setAttribute('aria-pressed',v);
+  kb.querySelectorAll('button').forEach(x=>{const k=x.dataset.k;if(k.length===1&&/\p{L}/u.test(k))x.textContent=v?k.toUpperCase():k;});}
+function kbInsert(t){
+  const a=gIn.selectionStart??gIn.value.length,b=gIn.selectionEnd??gIn.value.length;
+  gIn.value=gIn.value.slice(0,a)+t+gIn.value.slice(b);gIn.setSelectionRange(a+t.length,a+t.length);
+}
+function kbOpen(){
+  if(gIn.disabled)return;
+  kb.hidden=false;gIn.setAttribute('inputmode','none');$('#kbBtn').setAttribute('aria-expanded','true');
+  document.body.classList.add('kb-open');document.body.style.setProperty('--kbh',kb.offsetHeight+16+'px');
+  gIn.focus({preventScroll:true});
+  setTimeout(()=>gIn.scrollIntoView({block:'center',behavior:reduceMotion?'auto':'smooth'}),50);
+}
+function kbClose(){
+  kb.hidden=true;gIn.removeAttribute('inputmode');$('#kbBtn').setAttribute('aria-expanded','false');
+  document.body.classList.remove('kb-open');kbSetShift(false);
+}
+$('#kbBtn').addEventListener('click',()=>kb.hidden?kbOpen():kbClose());
+kb.addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault();});
+kb.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
+  if(k==='⌫'){const a=gIn.selectionStart,z=gIn.selectionEnd;
+    if(a!==z){gIn.value=gIn.value.slice(0,a)+gIn.value.slice(z);gIn.setSelectionRange(a,a);}
+    else if(a>0){gIn.value=gIn.value.slice(0,a-1)+gIn.value.slice(a);gIn.setSelectionRange(a-1,a-1);}}
+  else if(k==='⇧')kbSetShift(!kbShift);
+  else if(k==='Ocultar'){kbClose();return;}
+  else if(k==='Comprobar'){check();}
+  else{kbInsert(kbShift?k.toUpperCase():k);if(kbShift)kbSetShift(false);}
+  if(!kb.hidden&&!gIn.disabled)gIn.focus({preventScroll:true});
+});
+new MutationObserver(()=>{if(!kb.hidden&&($('#game').hidden||solved))kbClose();})
+  .observe(document.body,{attributes:true,subtree:true,attributeFilter:['hidden']});
+window.addEventListener('resize',()=>{if(!kb.hidden)document.body.style.setProperty('--kbh',kb.offsetHeight+16+'px');});
 
 document.getElementById('allBtn').textContent='Todas ('+C.length+')';
 renderSetup();
