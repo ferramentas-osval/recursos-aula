@@ -152,7 +152,7 @@ details .ans{font-family:var(--f-note);font-size:1.4rem;line-height:1.2;color:va
   .fecha{right:14px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@page{size:A4;margin:9mm 9mm 12mm;@top-center{content:"\00a0"}@bottom-center{content:counter(page) "/" counter(pages);font:10pt/1 Arial,sans-serif;color:#555}}
+@page{size:A4;margin:9mm 9mm 12mm;@top-center{content:"\00a0"}@bottom-center{content:counter(page) "/" counter(pages);font:10pt/1 Arial,sans-serif;color:#555}}@page:first{margin-top:0;margin-bottom:0}
 @media print{
   html,body{background:#fff}
   body{padding:0!important;font-size:8.8pt;line-height:1.24}
@@ -249,6 +249,7 @@ table.mini td{padding:3px 8px}
   .tc h4{font-size:11pt}
   .tc .ti{font-size:11pt;top:1mm;right:2mm}
   .hd{break-inside:avoid}
+  #portada{break-after:page;margin-top:12mm}
   .tc,.texto,.post,.box,table,tr,.flow,details{break-inside:avoid}
   h2.tema,h3,h4{break-after:avoid}
 }
@@ -580,7 +581,7 @@ table.mini td{padding:3px 8px}
 <span class="pg">páx. 8</span>
 </section>
 <!-- ===================== GALEGO 1 ===================== -->
-<section class="sheet brk" id="g1">
+<section class="sheet" id="g1">
 <div class="hd"><span class="materia t-gal">Lingua Galega</span><h2 class="tema">A formación de palabras <small>puzzles con palabras: lexema e morfemas</small></h2><div class="cols">
 <div class="box">
 <h4 style="margin-top:0">LEXEMA ou RAÍZ</h4>
