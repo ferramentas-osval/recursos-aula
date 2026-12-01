@@ -158,7 +158,9 @@ a.feature.f-grande .fgo{font-size:clamp(17px,1.7vw,22px);padding:.65em 1.5em;box
 
 .solok{display:inline-block;margin-top:6px;white-space:nowrap;line-height:1.5;background:#d4f3e1;color:#1d5c3a;border:1px solid #2fae6a;font-size:.68em;font-weight:700;border-radius:20px;padding:.1em .6em}
 
-/* destacado obrigatorio dentro dunha parte (boletíns PDC) */
-a.feature.f-oblig{margin:12px 0 18px;padding:18px 22px;border:3px solid #ffd75e}
-a.feature.f-oblig>.fic{width:56px;height:56px;font-size:30px}
-a.feature.f-oblig>span>b{font-size:clamp(20px,2.4vw,28px)}
+/* recurso obrigatorio (boletíns PDC): tarxeta destacada, a primeira e a todo o ancho do seu apartado */
+a.card.oblig{grid-column:1/-1;background:linear-gradient(135deg,var(--cc),color-mix(in srgb,var(--cc) 55%,#1f2a52));color:#fff;border:3px solid #ffd75e;box-shadow:0 10px 22px color-mix(in srgb,var(--cc) 30%,transparent)}
+a.card.oblig small{color:#ffe9a6;opacity:1}
+a.card.oblig b{color:#fff;font-size:1.15em}
+a.card.oblig .ticon{background:rgba(255,255,255,.2)}
+a.card.oblig .go{background:#ffd75e;color:#5a4300}
