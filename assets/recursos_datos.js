@@ -345,11 +345,11 @@ window.RECURSOS=[
     "n": "ACTIVIDADES",
     "c": [
      {
-      "t": "Boletín 01 de repaso PDC (obligatorio)",
+      "t": "Boletín 01 de repaso PDC",
       "h": "04_PDC/ACTIVIDADES/boletin_01_repaso_pdc.html"
      },
      {
-      "t": "Boletín 02 de repaso PDC (obligatorio)",
+      "t": "Boletín 02 de repaso PDC",
       "h": "04_PDC/ACTIVIDADES/boletin_02_repaso_pdc.html"
      },
      {
