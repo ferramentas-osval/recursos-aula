@@ -11,6 +11,7 @@ const CATS={
  '01. ESO':{name:'1.º ESO',icon:'🎒',col:'--c1',desc:'Presentaciones y actividades de Lengua Castellana y Literatura para 1.º de ESO.',
    layout:{
     destacados:[
+     {ventana:'01_ESO/1_Y_2/recordatorio_fechas_1eso.html',titulo:'Recordatorio de fechas',sub:'Exámenes, pruebas y plazos de la evaluación · pulsa para verlas',icon:'📅',tipo:'fechas',chip:'📅 Fechas'},
      {h:'01_ESO/1_Y_2/PRESENTACIONES/vocabulario.html',titulo:'Vocabulario y ortografía',sub:'⭐ Repaso de cada semana · se abre en el último; los anteriores, en el desplegable',icon:'🔤',tipo:'horario',grande:true,chip:'⭐ Vocabulario y ortografía'}],
     apartados:[
     {titulo:'Presentaciones temas lengua',icon:'🎞️',archivos:[{titulo:'TEMA 1. LENGUAS DEL MUNDO Y LENGUAS DE ESPAÑA',icon:'🌍',ancho:true,sub:'Presentaciones',labels:['🌍 Lenguas del mundo','🗺️ Lenguas de España'],par:['01_ESO/1_Y_2/PRESENTACIONES/presentacion_lenguas_mundo.html','01_ESO/1_Y_2/PRESENTACIONES/presentacion_lenguas_espana.html']},'01_ESO/1_Y_2/PRESENTACIONES/presentacion_comunicacion.html','01_ESO/1_Y_2/PRESENTACIONES/presentacion_propiedades_textuales_cca.html','01_ESO/1_Y_2/PRESENTACIONES/presentacion_narracion.html','01_ESO/1_Y_2/PRESENTACIONES/presentacion_descripcion.html']},
@@ -123,7 +124,8 @@ if(PAGE.mode==='course'){
  const L=I.layout||{};OBLIG=L.obligatorios||[];let top='',topChips=[];
  // destacados: horario (un recurso) y tutoría (una carpeta) arriba del todo
  (L.destacados||[]).forEach((d,k)=>{
-  if(d.h){let f=null;gs.forEach(g=>{const i=g.files.findIndex(x=>x.h===d.h);if(i>-1){f=g.files.splice(i,1)[0]}});gs=gs.filter(g=>g.files.length);
+  if(d.ventana){top+=`<button type="button" class="feature f-fechas" id="d${k}" data-ventana="${ROOT+d.ventana}" data-titulo="${d.titulo}"><span class="fic">${d.icon}</span><span><b>${d.titulo}</b><small class="fsub">${d.sub||''}</small></span><span class="fgo">Ver fechas ▾</span></button>`}
+  else if(d.h){let f=null;gs.forEach(g=>{const i=g.files.findIndex(x=>x.h===d.h);if(i>-1){f=g.files.splice(i,1)[0]}});gs=gs.filter(g=>g.files.length);
    if(!f)return;top+=`<a class="feature f-${d.tipo}${d.grande?' f-grande':''}" id="d${k}" href="${ROOT+f.h}" target="_blank" rel="noopener"><span class="fic">${d.icon}</span><span><b>${d.titulo}</b><small>${d.sub||''}</small></span><span class="fgo">Abrir →</span></a>`}
   else{const sel=gs.filter(g=>g.path[0]===d.carpeta);gs=gs.filter(g=>g.path[0]!==d.carpeta);const fs=[].concat(...sel.map(g=>g.files));if(!fs.length)return;
    top+=`<div class="feature f-${d.tipo}" id="d${k}"><div class="fhead"><span class="fic">${d.icon}</span><span><b>${d.titulo}</b><small>${d.sub||''}</small></span></div><div class="grid">${fs.map(f=>card(f,'',I.name+' '+d.titulo)).join('')}</div></div>`}
@@ -162,6 +164,19 @@ if(PAGE.mode==='course'){
 }
 html+='<div class="empty" id="empty">No hay ningún recurso con esa búsqueda. 🙈</div><footer>Recursos de aula · Lengua Castellana y Literatura</footer>';
 app.innerHTML=html;
+/* destacados que se abren en una ventana superpuesta (recordatorio de fechas) */
+document.querySelectorAll('[data-ventana]').forEach(b=>{
+ const url=b.dataset.ventana;
+ let ov=null;
+ function cerrar(){if(!ov)return;ov.remove();ov=null;document.body.style.overflow='';b.focus()}
+ function abrir(){ov=document.createElement('div');ov.className='vmodal';ov.innerHTML=`<div class="vbox" role="dialog" aria-modal="true" aria-label="${b.dataset.titulo}"><button type="button" class="vcerrar" aria-label="Cerrar">✕</button><iframe src="${url}" title="${b.dataset.titulo}"></iframe></div>`;
+  ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('.vcerrar'))cerrar()});document.body.appendChild(ov);document.body.style.overflow='hidden';ov.querySelector('.vcerrar').focus()}
+ b.addEventListener('click',abrir);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrar()});
+ /* la tarjeta muestra la próxima cita, leída del propio recordatorio */
+ const fr=document.createElement('iframe');fr.src=url;fr.setAttribute('aria-hidden','true');fr.tabIndex=-1;fr.style.cssText='position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0;left:-9999px';
+ fr.onload=()=>{try{setTimeout(()=>{const p=fr.contentDocument.querySelector('.proxima .txt');if(p){const t=p.cloneNode(true);const e=t.querySelector('.eti');if(e)e.remove();b.querySelector('.fsub').innerHTML='📣 Próxima: '+t.innerHTML}fr.remove()},300)}catch(e){fr.remove()}};
+ document.body.appendChild(fr)});
 const q=document.getElementById('q'),cnt=document.getElementById('count');const all=document.querySelectorAll('.card').length;
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 function filter(){const v=norm(q.value.trim());let shown=0;
