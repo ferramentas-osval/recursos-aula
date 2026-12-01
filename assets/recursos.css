@@ -157,3 +157,8 @@ a.feature.f-grande .fgo{font-size:clamp(17px,1.7vw,22px);padding:.65em 1.5em;box
 .parte{scroll-margin-top:calc(var(--tb,150px) + 18px)!important}
 
 .solok{display:inline-block;margin-top:6px;white-space:nowrap;line-height:1.5;background:#d4f3e1;color:#1d5c3a;border:1px solid #2fae6a;font-size:.68em;font-weight:700;border-radius:20px;padding:.1em .6em}
+
+/* destacado obrigatorio dentro dunha parte (boletíns PDC) */
+a.feature.f-oblig{margin:12px 0 18px;padding:18px 22px;border:3px solid #ffd75e}
+a.feature.f-oblig>.fic{width:56px;height:56px;font-size:30px}
+a.feature.f-oblig>span>b{font-size:clamp(20px,2.4vw,28px)}

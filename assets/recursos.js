@@ -48,8 +48,10 @@ const CATS={
       '04_PDC/PRESENTACIONES/XEOGRAFÍA/presentacion_estudo_poboacion.html','04_PDC/PRESENTACIONES/XEOGRAFÍA/presentacion_distribucion_poboacion.html','04_PDC/PRESENTACIONES/XEOGRAFÍA/presentacion_evolucion_poboacion.html','04_PDC/PRESENTACIONES/XEOGRAFÍA/presentacion_migracions_actualidade.html',
       '04_PDC/ACTIVIDADES/expediente_historia_geografia.html','04_PDC/ACTIVIDADES/ejercicios_tipos_frases.html','04_PDC/ACTIVIDADES/reto_substantivo_xenero_numero_clasificacion_semantica.html','04_PDC/ACTIVIDADES/fichas_repaso_historia_galego.html','04_PDC/ACTIVIDADES/retos_repaso_historia_galego.html',
       '04_PDC/APUNTES_EXAMENES/apuntes_primeros_dos_examenes.html','04_PDC/TAREAS/primer_parcial_1a_evaluacion_3eso_pdc.html',
-      '04_PDC/ESQUEMAS/esquemas_1a_evaluacion_primera_parte.html']},
-     {titulo:'Segunda parte',sub:'Nuevas presentaciones, actividades y modelos de examen',icon:'🆕',resto:true}]}},
+      '04_PDC/ESQUEMAS/esquemas_1a_evaluacion_primera_parte.html'],
+      destacados:[{h:'04_PDC/ACTIVIDADES/boletin_01_repaso_pdc.html',titulo:'Boletín 01 de repaso',sub:'⭐ Obligatorio · Galego, Xeografía, Castellano e Historia · con versión para imprimir',icon:'📋'}]},
+     {titulo:'Segunda parte',sub:'Nuevas presentaciones, actividades y modelos de examen',icon:'🆕',resto:true,
+      destacados:[{h:'04_PDC/ACTIVIDADES/boletin_02_repaso_pdc.html',titulo:'Boletín 02 de repaso',sub:'⭐ Obligatorio · Galego, Xeografía, Castellano e Historia · con versión para imprimir',icon:'📋'}]}]}},
  'ACTIVIDADES LÚDICAS':{name:'Actividades lúdicas',icon:'🎲',col:'--c5',desc:'Bingos, banderas, pasatiempos, ruletas y juegos de vocabulario para aprender jugando.'},
  'ACTIVIDADES PERSONAJES HISTÓRICOS':{name:'Personajes históricos',icon:'🕵️',col:'--c6',desc:'Expedientes interactivos para investigar la vida de grandes personajes de la historia.'},
  'PROYECTOS COMPETENCIALES':{name:'Proyectos competenciales',icon:'📻',col:'--c7',desc:'Proyectos para aprender haciendo: radio, entrevistas y mucho más.'},
@@ -127,6 +129,9 @@ if(PAGE.mode==='course'){
   topChips.push(`<a class="chip" style="--cc:var(${I.col})" href="#d${k}">${d.chip||d.titulo.split(' ')[0]}</a>`)});
  const PARTS=L.partes?L.partes.map(pt=>({pt,gs:[]})):null;
  if(PARTS){const rest=PARTS.find(x=>x.pt.resto)||PARTS[PARTS.length-1];
+  /* destacados de cada parte (p. ej. boletín obrigatorio): saen da súa materia e van arriba da parte */
+  PARTS.forEach(x=>{x.top=(x.pt.destacados||[]).map(d=>{let f=null;gs.forEach(g=>{const i=g.files.findIndex(y=>y.h===d.h);if(i>-1)f=g.files.splice(i,1)[0]});return f?`<a class="feature f-horario f-oblig" href="${ROOT+f.h}" target="_blank" rel="noopener" data-t="${(d.titulo+' '+(d.sub||'')).replace(/"/g,'')}"><span class="fic">${d.icon||'📋'}</span><span><b>${d.titulo}</b><small>${d.sub||''}</small></span><span class="fgo">Abrir →</span></a>`:''}).join('')});
+  gs=gs.filter(g=>g.files.length);
   gs.forEach(g=>g.files.forEach(f=>{const d=PARTS.find(x=>x.pt.archivos&&x.pt.archivos.includes(f.h))||rest;let t=d.gs.find(y=>y.path.join('|')===g.path.join('|'));if(!t){t={path:g.path,files:[]};d.gs.push(t)}t.files.push(f)}));
   PARTS.forEach((x,k)=>{x.gs=ordenar(x.gs,L);x.k=k});
   /* a parte máis recente vai arriba; para ver a orde normal, poñer partesOrden:'normal' no layout */
@@ -137,14 +142,14 @@ if(PAGE.mode==='course'){
  document.documentElement.style.setProperty('--cc',`var(${I.col})`);document.title=I.name+' · Recursos de aula';
  html+=`<header class="coursehead"><div class="hero"><div>${ALUM?'':`<a class="back" href="${ROOT}index.html">← Todos los recursos</a><br>`}<span class="kicker">Recursos de aula · Lengua y Literatura</span><h1>${I.name}</h1><p class="lead">${I.desc}</p><div class="stats">${stat(count(cat),'recursos')}${stat(gs.length,gs.length===1?'apartado':'apartados')}</div></div>
  <div class="bigicon"><div class="disc"></div><div class="disc2"></div><span class="orb float" style="width:22px;height:22px;top:10%;right:16%"></span><span class="orb float2" style="width:14px;height:14px;bottom:14%;left:12%"></span><span class="orb float" style="width:10px;height:10px;top:30%;left:6%;background:#fff"></span><span class="emo float">${I.icon}</span></div></div>${WAVE}</header>`;
- const chipsG=PARTS?`<span class="chipgrupo" style="--cc:var(${I.col})"><a class="chipev" href="#ev">${L.evaluacion||'Evaluación'}</a>${PARTS.map(x=>x.gs.length?`<a class="chip chipparte${x.k+1}" style="--cc:var(${I.col})" href="#p${x.k}">${x.pt.icon||''} ${x.pt.titulo}</a>`:'').join('')}</span>`:gs.map((g,i)=>`<a class="chip" style="--cc:var(${I.col})" href="#g${i}">${g.path.length?g.path[g.path.length-1]:'General'}</a>`).join('');
+ const chipsG=PARTS?`<span class="chipgrupo" style="--cc:var(${I.col})"><a class="chipev" href="#ev">${L.evaluacion||'Evaluación'}</a>${PARTS.map(x=>(x.gs.length||x.top)?`<a class="chip chipparte${x.k+1}" style="--cc:var(${I.col})" href="#p${x.k}">${x.pt.icon||''} ${x.pt.titulo}</a>`:'').join('')}</span>`:gs.map((g,i)=>`<a class="chip" style="--cc:var(${I.col})" href="#g${i}">${g.path.length?g.path[g.path.length-1]:'General'}</a>`).join('');
  html+=`<div class="toolbar"><div class="searchrow"><label class="search">🔎<input id="q" type="search" placeholder="Buscar en ${I.name}…" autocomplete="off"></label><span id="count"></span></div><nav class="chips">${topChips.join('')}${chipsG}</nav></div>`;
  const gh=gs.map((g,i)=>groupHTML(g,I.name,g.ic).replace(/^<div class="group([^"]*)">/,`<div class="group$1" id="g${i}">`));
  const last=g=>g.path[g.path.length-1];
  function bodyOf(a,b){let o='';for(let i=a;i<b;i++){const par=(L.juntos||[]).find(p=>p[0]===last(gs[i]));
   if(par&&gs[i+1]&&i+1<b&&par[1]===last(gs[i+1])){o+=`<div class="pair">${gh[i]}${gh[i+1]}</div>`;i++}else o+=gh[i]}return o}
  let body='';
- if(PARTS){let a=0;PARTS.forEach(x=>{const b=a+x.gs.length;if(b>a)body+=`<div class="parte parte${x.k+1}" id="p${x.k}"><div class="partetag"><span class="pic">${x.pt.icon||''}</span><span><b>${x.pt.titulo}</b>${x.pt.sub?`<small>${x.pt.sub}</small>`:''}</span></div>${bodyOf(a,b)}</div>`;a=b})}
+ if(PARTS){let a=0;PARTS.forEach(x=>{const b=a+x.gs.length;if(b>a||x.top)body+=`<div class="parte parte${x.k+1}" id="p${x.k}"><div class="partetag"><span class="pic">${x.pt.icon||''}</span><span><b>${x.pt.titulo}</b>${x.pt.sub?`<small>${x.pt.sub}</small>`:''}</span></div>${x.top||''}${bodyOf(a,b)}</div>`;a=b})}
  else body=bodyOf(0,gs.length);
  if(L.evaluacion)body=`<div class="eval" id="ev"><h2 class="evaltag">${L.evaluacion}</h2>${body}</div>`;
  html+=`<main><section class="cat" style="--cc:var(${I.col})">${top}${body}</section></main>`;
