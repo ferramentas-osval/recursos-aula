@@ -137,11 +137,15 @@ h1{
 .imprimir:hover{background:#0f1f9e}
 .imprimir:focus-visible{outline:3px solid var(--rojo);outline-offset:2px}
 @media (max-width:600px){.imprimir{top:12px;left:calc(8% + 8px);font-size:14px;padding:6px 12px}}
-/* impresión: hoja A4 limpia con la evaluación que se está viendo */
-@page{size:A4;margin:12mm}
+/* impresión: hoja A4 limpia con la evaluación que se está viendo.
+   Sin encabezados ni pies del navegador (fecha, título, dirección): la primera página no deja
+   sitio para ellos y Chrome ya no los pone en ninguna. Solo se numeran las páginas siguientes. */
+@page{size:A4;margin:12mm 12mm 14mm;@bottom-center{content:counter(page);font:12px system-ui,sans-serif;color:#666}}
+@page:first{margin:0}
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important}
-  html,body{background:#fff!important;padding:0!important;min-height:0}
+  html,body{background:#fff!important;min-height:0}
+  body{padding:10mm 12mm 0!important}
   .libreta{max-width:none}
   .libreta::after,.cinta,.anillas,.pestanas,.imprimir,#volverPanel{display:none!important}
   .hoja{box-shadow:none;border-radius:0;padding:6mm 6mm 4mm 14mm}
