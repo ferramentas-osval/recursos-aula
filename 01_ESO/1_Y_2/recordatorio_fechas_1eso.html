@@ -130,6 +130,31 @@ h1{
   .anillas{top:-24px}
   .anilla{width:26px;height:50px}
 }
+/* botón imprimir */
+.imprimir{position:absolute;top:18px;left:calc(8% + 14px);z-index:5;display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+  font-family:'Fredoka',system-ui,sans-serif;font-weight:600;font-size:16px;color:#fff;background:var(--azul);border:0;border-radius:999px;padding:8px 16px;
+  box-shadow:0 4px 10px rgba(26,47,214,.3)}
+.imprimir:hover{background:#0f1f9e}
+.imprimir:focus-visible{outline:3px solid var(--rojo);outline-offset:2px}
+@media (max-width:600px){.imprimir{top:12px;left:calc(8% + 8px);font-size:14px;padding:6px 12px}}
+/* impresión: hoja A4 limpia con la evaluación que se está viendo */
+@page{size:A4;margin:12mm}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important}
+  html,body{background:#fff!important;padding:0!important;min-height:0}
+  .libreta{max-width:none}
+  .libreta::after,.cinta,.anillas,.pestanas,.imprimir,#volverPanel{display:none!important}
+  .hoja{box-shadow:none;border-radius:0;padding:6mm 6mm 4mm 14mm}
+  .proxima{box-shadow:none;break-inside:avoid}
+  .bloque,.prueba{break-inside:avoid}
+  .siguiente{outline:none}
+  .flecha{display:none}
+  h1{font-size:40px}
+  .bloque{margin-bottom:10px}
+  .proxima{margin-bottom:14px}
+  .curso{margin-bottom:8px}
+  .pie{margin-top:6px}
+}
 </style>
 </head>
 <body>
@@ -137,6 +162,7 @@ h1{
   <div class="anillas" id="anillas"></div>
   <div class="cinta" aria-hidden="true"></div>
   <main class="hoja">
+    <button type="button" class="imprimir" id="imprimir" title="Imprimir o guardar en PDF">🖨️ Imprimir</button>
     <h1 id="titulo">1ª EVALUACIÓN</h1>
     <p class="curso">Lengua Castellana y Literatura · 1º ESO</p>
     <nav class="pestanas" id="pestanas" role="tablist"></nav>
@@ -260,6 +286,7 @@ $('#pestanas').innerHTML = EVALUACIONES.map((e, k) => `<button role="tab" data-i
 $('#pestanas').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pinta(+b.dataset.i); });
 $('#pie').textContent = "Actualizado el " + ACTUALIZADO;
 pinta(Math.max(0, EVALUACIONES.findIndex(e => e.actual)));
+$('#imprimir').addEventListener('click', () => window.print());
 </script>
 <a id="volverPanel" href="../../01_ESO/index.html" title="Volver al panel de recursos" style="position:fixed;left:8px;bottom:8px;z-index:2147483647;font:600 13px/1 system-ui,Arial,sans-serif;padding:7px 10px;border-radius:999px;background:rgba(20,28,48,.72);color:#fff;text-decoration:none;opacity:.6;box-shadow:0 1px 4px rgba(0,0,0,.25)" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.6" onclick="var u=this.href,p=null;try{var m=u.split('?')[0].match(/([^\/]+)\/(index\.html)?$/);p=m&amp;&amp;localStorage.getItem('panel:'+m[1])}catch(e){}if(p)u=p;if((window.opener&amp;&amp;!window.opener.closed)||history.length===1){try{window.opener&amp;&amp;window.opener.focus();window.close()}catch(e){}setTimeout(function(){location.href=u},300);return false}if(p&amp;&amp;document.referrer&amp;&amp;document.referrer.split('#')[0]===p&amp;&amp;history.length&gt;1){history.back();return false}location.href=u;return false">⌂ Panel</a><style>@media print{#volverPanel{display:none!important}}</style>
 <script>/* enVentana: dentro de la web de recursos no hace falta el botón del panel */try{if(window.top!==window.self){var vp=document.getElementById("volverPanel");if(vp)vp.style.display="none"}}catch(e){}</script>
