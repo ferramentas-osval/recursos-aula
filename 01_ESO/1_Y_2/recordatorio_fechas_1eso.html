@@ -109,6 +109,16 @@ h1{
 }
 /* próxima cita destacada */
 .siguiente{background:rgba(255,236,110,.38);border-radius:10px;padding:4px 10px 6px;margin-left:-10px;outline:2px dashed rgba(227,20,27,.45);outline-offset:2px}
+.cambio{display:inline-flex;align-items:center;gap:6px;margin:6px 0 2px 4%;padding:3px 12px;border-radius:999px;
+  background:#ffe14d;color:#7a2e00;border:2px solid #f59f00;font-family:'Fredoka',system-ui,sans-serif;font-weight:700;
+  font-size:clamp(14px,1.9vw,17px);letter-spacing:.5px;text-transform:uppercase;transform:rotate(-1.5deg);animation:latido 1.6s ease-in-out infinite}
+@keyframes latido{0%,100%{transform:rotate(-1.5deg) scale(1)}50%{transform:rotate(-1.5deg) scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.cambio{animation:none}}
+.antes{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;color:#8a8f96;font-size:clamp(17px,2.4vw,22px);padding-left:4%;
+  text-decoration:line-through;text-decoration-thickness:2px}
+.con-cambio .fecha{background:#fff3b0;display:inline-block;padding:0 10px;margin-left:4%;padding-left:10px;border-radius:6px}
+.hecho .cambio,.hecho .antes{display:none}
+.proxima .nuevo{display:inline-block;background:#ffe14d;color:#7a2e00;border-radius:6px;padding:0 6px;font-weight:700;font-size:.85em}
 .flecha{display:inline-block;font-family:'Fredoka',system-ui,sans-serif;color:var(--rojo);font-size:17px;font-weight:600;margin-left:8px;white-space:nowrap}
 .vacio{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:22px;color:#777;text-align:center;padding:40px 0}
 .pie{text-align:center;font-family:'Atkinson Hyperlegible',system-ui,sans-serif;color:#888;font-size:14px;margin-top:20px}
@@ -141,6 +151,7 @@ h1{
    DATOS DEL RECORDATORIO
    - fecha: AAAA-MM-DD (sirve para la cuenta atrás y la "próxima cita")
    - hecho: true  -> aparece tachado con el sello "¡Hecha!"
+   - antes: "fecha anterior" -> marca un CAMBIO DE FECHA (se ve la antigua tachada)
    - AUTOMÁTICO: al día siguiente de su fecha, cada prueba se tacha sola.
      Si una prueba se aplaza, cambia su fecha (o pon hecho: false para que no se tache).
    - actual: la evaluación que se abre por defecto
@@ -167,13 +178,13 @@ const EVALUACIONES = [
         ] },
 
       { titulo: "FECHA PRIMER EXAMEN",  ptos: "4 ptos.", texto_fecha: "Viernes 30 de octubre", fecha: "2026-10-30", hecho: true },
-      { titulo: "FECHA SEGUNDO EXAMEN", ptos: "4 ptos.", texto_fecha: "Viernes 4 de diciembre", fecha: "2026-12-04" }
+      { titulo: "FECHA SEGUNDO EXAMEN", ptos: "4 ptos.", texto_fecha: "Viernes 11 de diciembre", fecha: "2026-12-11", antes: "Viernes 4 de diciembre" }
     ]
   },
   { nombre: "2ª EVALUACIÓN", bloques: [] },
   { nombre: "3ª EVALUACIÓN", bloques: [] }
 ];
-const ACTUALIZADO = "20 de noviembre de 2026";
+const ACTUALIZADO = "1 de diciembre de 2026";
 /* ===================================================================== */
 
 /* tachado automático: lo que ya pasó se marca como hecho, salvo hecho: false explícito */
@@ -216,7 +227,7 @@ function pinta(i){
   const pend = pendientes(ev);
   const prox = pend[0] ? { ref: findRef(ev, pend[0]) } : null;
 
-  $('#proxima').innerHTML = prox ? `<div class="proxima" role="status">${MEGAFONO}<div class="txt"><span class="eti">¡Atención! Próxima cita</span><b>${esc(pend[0].nombre.replace(/:.*/, ""))}</b> — ${esc(pend[0].texto_fecha || pend[0].plazo)} · <span class="cuenta">${cuenta(dias(pend[0].fecha))}</span></div></div>` : "";
+  $('#proxima').innerHTML = prox ? `<div class="proxima" role="status">${MEGAFONO}<div class="txt"><span class="eti">¡Atención! Próxima cita</span><b>${esc(pend[0].nombre.replace(/:.*/, ""))}</b>${pend[0].antes ? ' <span class="nuevo">NUEVA FECHA</span>' : ''} — ${esc(pend[0].texto_fecha || pend[0].plazo)} · <span class="cuenta">${cuenta(dias(pend[0].fecha))}</span></div></div>` : "";
 
   if (!ev.bloques.length){ $('#contenido').innerHTML = '<p class="vacio">Aún no hay fechas para esta evaluación ✏️</p>'; return; }
 
@@ -228,12 +239,13 @@ function pinta(i){
             <h3 class="tit">– ${esc(p.titulo)} <span class="ptos">(${esc(p.ptos)})</span>${linea(p, prox)}</h3>
             <p class="fecha">${esc(p.texto_fecha)}</p></div>`).join("") + `</section>`;
     }
-    return `<section class="bloque ${b.hecho ? 'hecho' : ''} ${prox && b === prox.ref ? 'siguiente' : ''}">
+    return `<section class="bloque ${b.antes ? 'con-cambio' : ''} ${b.hecho ? 'hecho' : ''} ${prox && b === prox.ref ? 'siguiente' : ''}">
       <h2 class="tit">${esc(b.titulo)}${ptos}${linea(b, prox)}</h2>
       ${b.sub ? `<p class="sub${b.obra ? ' obra' : ''}">${esc(b.sub)}</p>` : ""}
       ${b.nota ? `<p class="nota">${esc(b.nota)}</p>` : ""}
       ${b.plazo ? `<p class="plazo">PLAZO: <span>${esc(b.plazo)}</span></p>` : ""}
-      ${b.texto_fecha ? `<p class="fecha ${b.centrada ? 'centro' : ''}">${esc(b.texto_fecha)}</p>` : ""}
+      ${b.antes ? `<p><span class="cambio">⚠️ ¡Cambio de fecha!</span></p><p class="antes">Antes: ${esc(b.antes)}</p>` : ""}
+      ${b.texto_fecha ? `<p class="fecha ${b.centrada ? 'centro' : ''}">${b.antes ? 'Ahora: ' : ''}${esc(b.texto_fecha)}</p>` : ""}
     </section>`;
   }).join("");
 }
