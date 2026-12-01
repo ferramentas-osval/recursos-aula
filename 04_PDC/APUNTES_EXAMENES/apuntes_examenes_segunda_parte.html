@@ -239,6 +239,11 @@ table.mini td{padding:3px 8px}
 .tc .ti{position:absolute;top:6px;right:10px;font-size:1.5rem}
 .tc p{margin:0}
 .flow .n{overflow-wrap:anywhere}
+.exbanner{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:16px 26px;border-radius:14px;color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.exbanner.ex1{background:linear-gradient(90deg,var(--cas) 0 50%,#3f9a52 50% 100%)}
+.exbanner.ex2{background:linear-gradient(90deg,#8a5cc4 0 50%,var(--his) 50% 100%)}
+.exbanner .exn{font-family:var(--f-note);font-weight:700;font-size:2.4rem;line-height:1;background:rgba(255,255,255,.2);padding:4px 14px;border-radius:8px;border:2px dashed rgba(255,255,255,.8)}
+.exbanner .ext{font-family:var(--f-note);font-weight:700;font-size:2rem;line-height:1.1}
 @media print{
   .sheet{padding:4mm 5mm 5mm 14mm!important}
   .sheet:has(.materia){padding-top:8mm!important}
@@ -249,6 +254,10 @@ table.mini td{padding:3px 8px}
   .tc h4{font-size:11pt}
   .tc .ti{font-size:11pt;top:1mm;right:2mm}
   .hd{break-inside:avoid}
+  .exbanner{break-after:avoid;padding:3mm 6mm;border-radius:3mm;box-shadow:none}
+  .exbanner .exn{font-size:18pt}
+  .exbanner .ext{font-size:16pt}
+  #b2{break-before:page}
   #portada{break-after:page;margin-top:12mm}
   .tc,.texto,.post,.box,table,tr,.flow,details{break-inside:avoid}
   h2.tema,h3,h4{break-after:avoid}
@@ -292,12 +301,12 @@ table.mini td{padding:3px 8px}
 <li><input id="e11" type="checkbox"/><label for="e11"><span class="tag t-his">Historia</span> <a href="#h1">A arte renacentista</a> (orixe e Quattrocento)</label></li>
 <li><input id="e12" type="checkbox"/><label for="e12"><span class="tag t-his">Historia</span> <a href="#h2">O Cinquecento</a></label></li>
 <li class="blk"><span class="note red">e ao final…</span></li>
-<li><input id="e13" type="checkbox"/><label for="e13"><a href="#aut">Autoexame</a> dos dous exames</label></li>
+<li><input id="e13" type="checkbox"/><label for="e13"><a href="#aut1">Autoexame do 1.º exame</a> e <a href="#aut2">do 2.º exame</a></label></li>
 </ul>
 </div>
 <div>
 <h3 style="margin-top:.2em">Antes de empezar</h3>
-<p>Na seguinte folla tes <a href="#tec" style="color:var(--red)"><b>as técnicas de estudo</b></a> e o plan para a semana anterior a cada exame. Léea primeiro: non se trata de estudar máis horas, senón de estudar mellor.</p>
+<p>Na seguinte folla tes <a href="#tec" style="color:var(--red)"><b>as técnicas de estudo</b></a> para a semana anterior a cada exame. Léea primeiro: non se trata de estudar máis horas, senón de estudar mellor.</p>
 <div class="box red">
 <h4 style="margin-top:0;color:var(--red)">Cada materia na súa lingua</h4>
 <p><b>Lengua castellana</b> está en castelán; <b>Xeografía</b>, <b>Lingua galega</b> e <b>Historia</b>, en galego, como nas presentacións.</p>
@@ -328,22 +337,12 @@ table.mini td{padding:3px 8px}
 <div class="tc"><span class="ti">❌</span><h4>7. A miña lista de fallos</h4><p>Apunto cada erro do autoexame ou do modelo. Ao día seguinte <span class="hy">empezo por ela</span>: é o que máis nota sobe.</p></div>
 <div class="tc"><span class="ti">🍅</span><h4>8. Bloques de 25 minutos</h4><p>25 minutos concentrado e <span class="hy">sen móbil</span> (noutro cuarto) + 5 de descanso. Cada catro bloques, un descanso longo.</p></div>
 </div>
-<div class="hd"><h3>A miña semana antes de cada exame</h3><div class="tw"><table class="plan">
-<tr><th style="width:8.5em">Cando</th><th>1.º exame: castelán + xeografía</th><th>2.º exame: galego + historia</th></tr>
-<tr class="r0"><td colspan="3"><b>Aprendo</b> (entender, subliñar e facer os meus esquemas)</td></tr>
-<tr><td>Faltan 7 días</td><td>Relaciones semánticas + tarxetas do vocabulario</td><td>A formación de palabras</td></tr>
-<tr><td>Faltan 6 días</td><td>La literatura: elementos, géneros, tópicos y figuras</td><td>Galicia na Idade Media</td></tr>
-<tr><td>Faltan 5 días</td><td>El Siglo de Oro</td><td>A lírica medieval e a cantiga de amor</td></tr>
-<tr><td>Faltan 4 días</td><td>Xeografía: actividade económica e sistemas</td><td>A arte renacentista: orixe e Quattrocento</td></tr>
-<tr class="r1"><td colspan="3"><b>Repaso</b> (primeiro sen mirar; despois comprobo)</td></tr>
-<tr><td>Faltan 3 días</td><td>Desenvolvemento sostible + esquemas en branco de todo + ditado</td><td>O Cinquecento + tarxetas de obras e autores</td></tr>
-<tr><td>Faltan 2 días</td><td colspan="2"><b>Modelo de exame</b> con reloxo e corríxoo. Apunto os meus fallos.</td></tr>
-<tr class="r2"><td colspan="3"><b>Último repaso</b> (lixeiro)</td></tr>
-<tr><td>O día antes</td><td colspan="2">Autoexame da última folla + a miña lista de fallos + tarxetas que aínda fallo. E a durmir cedo!</td></tr>
-</table></div></div>
-
 <p class="note blue" style="font-size:1.3rem">Durmir ben non é perder o tempo: mentres durmo, o cerebro garda o que estudei. Estudar toda a noite antes do exame fai que esqueza máis.</p>
 <span class="pg">páx. 1</span>
+</section>
+<!-- ===================== BLOQUE 1 ===================== -->
+<section class="exbanner ex1" id="b1">
+<span class="exn">1.º EXAME</span><span class="ext">Lengua castellana · Xeografía</span>
 </section>
 <!-- ===================== CASTELLANO 1: RELACIONES SEMÁNTICAS ===================== -->
 <section class="sheet" id="c1">
@@ -423,14 +422,9 @@ table.mini td{padding:3px 8px}
 <b>metáfora</b>: llama a una cosa con el nombre de otra. <span class="hg">Tus dientes son perlas.</span><br/>
 <b>comparación</b>: relaciona dos cosas con <i>como</i>. <span class="hg">Blanco como la nieve.</span><br/>
 <b>personificación</b>: da rasgos humanos a cosas o animales. <span class="hg">El mar responde.</span><br/>
-<b>hipérbole</b>: exagera mucho. <span class="hg">Te lo he dicho un millón de veces.</span><br/>
-<b>antítesis</b>: enfrenta ideas contrarias. <span class="hg">Yo velo cuando tú duermes.</span><br/>
-<b>apóstrofe</b>: se dirige con emoción a alguien o algo. <span class="hg">¡Oh, mar!</span>
+<b>hipérbole</b>: exagera mucho. <span class="hg">Te lo he dicho un millón de veces.</span>
 </td><td>
-<b>hipérbaton</b>: cambia el orden normal. <span class="hg">Del salón en el ángulo oscuro.</span><br/>
-<b>paralelismo</b>: repite la misma estructura en varios versos.<br/>
-<b>anáfora</b>: repite una palabra al principio de varios versos. <span class="hg">Yo velo… / yo lloro…</span><br/>
-<b>enumeración</b>: acumula palabras seguidas. <span class="hg">Desmayarse, atreverse, estar furioso…</span>
+<b>hipérbaton</b>: cambia el orden normal de las palabras. <span class="hg">Del salón en el ángulo oscuro.</span>
 </td></tr>
 </table></div></div>
 
@@ -579,6 +573,32 @@ table.mini td{padding:3px 8px}
 </div>
 <p><span class="stamp">OLLO!</span> <span class="note">Sostible = que se pode manter no tempo sen esgotar o planeta. Nas redaccións uso as palabras: <u>necesidades, presente, xeracións futuras</u>.</span></p>
 <span class="pg">páx. 8</span>
+</section>
+<!-- ===================== 1.º exame ===================== -->
+<section class="sheet" id="aut1">
+<div class="hd"><h2 class="tema">Autoexame · 1.º exame <small>contesto en voz alta ou nunha folla, e despois miro a resposta</small></h2><div class="cols">
+<div>
+<h4 class="tagh t-cas">Lengua Castellana</h4>
+<details><summary>1. ¿Qué relación semántica hay? planta (vegetal / piso) · vaca / baca · vino (bebida / de venir) · empezar / comenzar · vivo / muerto</summary><div class="ans">polisemia · homónimas homófonas · homónimas homógrafas · sinonimia · antonimia</div></details>
+<details><summary>2. ¿En qué se diferencian la polisemia y la homonimia?</summary><div class="ans">Polisemia: una sola palabra con varios significados (una entrada en el diccionario). Homonimia: dos palabras distintas con el mismo significante (entradas diferentes).</div></details>
+<details><summary>3. En el Lazarillo, ¿quiénes son el emisor externo, el interno y el receptor interno?</summary><div class="ans">Externo: autor anónimo. Interno: Lázaro, que cuenta su vida. Receptor interno: «Vuestra Merced».</div></details>
+<details><summary>4. ¿Qué figura es? a) Tus dientes son perlas. b) Del salón en el ángulo oscuro. c) Te lo he dicho un millón de veces. d) Las estrellas nos miraban.</summary><div class="ans">a) metáfora · b) hipérbaton · c) hipérbole · d) personificación</div></details>
+<details><summary>5. ¿Qué significan carpe diem, tempus fugit y ubi sunt?</summary><div class="ans">Aprovecha el momento · el tiempo huye · ¿dónde están los del pasado?</div></details>
+<details><summary>6. ¿Por qué con Carlos I hay optimismo y en el siglo XVII desengaño?</summary><div class="ans">Con Carlos I: España imperial, apertura y riqueza de América. En el XVII: reyes débiles con validos, guerras, epidemias, expulsión de los moriscos, ruina y pobreza: el mundo parece un engaño.</div></details>
+<details><summary>7. ¿Renacimiento o Barroco? claroscuro · equilibrio · validos · antropocentrismo · Garcilaso · Quevedo</summary><div class="ans">Barroco · Renacimiento · Barroco · Renacimiento · Renacimiento · Barroco</div></details>
+</div>
+<div>
+<h4 class="tagh t-xeo">Xeografía</h4>
+<details><summary>8. Sector? pescador · fábrica de conservas · profesora · camioneiro</summary><div class="ans">primario · secundario · terciario · terciario</div></details>
+<details><summary>9. Cales son os tres axentes económicos e que fai cada un?</summary><div class="ans">Familias (consomen e traballan), empresas (producen para gañar diñeiro) e o Estado (leis, impostos e servizos).</div></details>
+<details><summary>10. Que é o desenvolvemento sostible? Di dúas accións de consumo responsable.</summary><div class="ans">Satisfacer as necesidades do presente sen comprometer as das xeracións futuras. Ex.: reutilizar e reciclar, apagar as luces, ir andando ou en bici.</div></details>
+</div>
+</div></div>
+
+</section>
+<!-- ===================== BLOQUE 2 ===================== -->
+<section class="exbanner ex2" id="b2">
+<span class="exn">2.º EXAME</span><span class="ext">Lingua galega · Historia</span>
 </section>
 <!-- ===================== GALEGO 1 ===================== -->
 <section class="sheet" id="g1">
@@ -806,43 +826,28 @@ table.mini td{padding:3px 8px}
 </div>
 <span class="pg">páx. 13</span>
 </section>
-<!-- ===================== AUTOEXAME ===================== -->
-<section class="sheet" id="aut">
-<div class="hd"><h2 class="tema">Autoexame <small>contesto en voz alta ou nunha folla, e despois miro a resposta</small></h2><div class="cols">
+<!-- ===================== 2.º exame ===================== -->
+<section class="sheet" id="aut2">
+<div class="hd"><h2 class="tema">Autoexame · 2.º exame <small>contesto en voz alta ou nunha folla, e despois miro a resposta</small></h2><div class="cols">
 <div>
-<p class="note red" style="margin:.2em 0 0">1.º exame</p>
-<h4 class="tagh t-cas">Lengua Castellana</h4>
-<details><summary>1. ¿Qué relación semántica hay? planta (vegetal / piso) · vaca / baca · vino (bebida / de venir) · empezar / comenzar · vivo / muerto</summary><div class="ans">polisemia · homónimas homófonas · homónimas homógrafas · sinonimia · antonimia</div></details>
-<details><summary>2. ¿En qué se diferencian la polisemia y la homonimia?</summary><div class="ans">Polisemia: una sola palabra con varios significados (una entrada en el diccionario). Homonimia: dos palabras distintas con el mismo significante (entradas diferentes).</div></details>
-<details><summary>3. En el Lazarillo, ¿quiénes son el emisor externo, el interno y el receptor interno?</summary><div class="ans">Externo: autor anónimo. Interno: Lázaro, que cuenta su vida. Receptor interno: «Vuestra Merced».</div></details>
-<details><summary>4. ¿Qué figura es? a) Tus dientes son perlas. b) Del salón en el ángulo oscuro. c) Te lo he dicho un millón de veces. d) ¡Oh, mar!</summary><div class="ans">a) metáfora · b) hipérbaton · c) hipérbole · d) apóstrofe</div></details>
-<details><summary>5. ¿Qué significan carpe diem, tempus fugit y ubi sunt?</summary><div class="ans">Aprovecha el momento · el tiempo huye · ¿dónde están los del pasado?</div></details>
-<details><summary>6. ¿Por qué con Carlos I hay optimismo y en el siglo XVII desengaño?</summary><div class="ans">Con Carlos I: España imperial, apertura y riqueza de América. En el XVII: reyes débiles con validos, guerras, epidemias, expulsión de los moriscos, ruina y pobreza: el mundo parece un engaño.</div></details>
-<details><summary>7. ¿Renacimiento o Barroco? claroscuro · equilibrio · validos · antropocentrismo · Garcilaso · Quevedo</summary><div class="ans">Barroco · Renacimiento · Barroco · Renacimiento · Renacimiento · Barroco</div></details>
-<h4 class="tagh t-xeo">Xeografía</h4>
-<details><summary>8. Sector? pescador · fábrica de conservas · profesora · camioneiro</summary><div class="ans">primario · secundario · terciario · terciario</div></details>
-<details><summary>9. Cales son os tres axentes económicos e que fai cada un?</summary><div class="ans">Familias (consomen e traballan), empresas (producen para gañar diñeiro) e o Estado (leis, impostos e servizos).</div></details>
-<details><summary>10. Que é o desenvolvemento sostible? Di dúas accións de consumo responsable.</summary><div class="ans">Satisfacer as necesidades do presente sen comprometer as das xeracións futuras. Ex.: reutilizar e reciclar, apagar as luces, ir andando ou en bici.</div></details>
+<h4 class="tagh t-gal">Lingua Galega</h4>
+<details><summary>1. Analiza: pasteleiras · subsolo · inxusto</summary><div class="ans">pastel- (lexema) -eir- (sufixo) -a (xénero) -s (número) · sub- (prefixo) sol- (lexema) -o · in- (prefixo) xust- (lexema) -o</div></details>
+<details><summary>2. Morfemas flexivos e derivativos: diferenza.</summary><div class="ans">Flexivos (xénero e número) non crean palabras novas; derivativos (prefixos e sufixos) si.</div></details>
+<details><summary>3. Quen mandaba de verdade na Galicia feudal? Que era o foro?</summary><div class="ans">A nobreza (os Traba, os Castro) e os mosteiros. O foro: contrato polo que o campesiño traballaba a terra do señor a cambio dunha renda.</div></details>
+<details><summary>4. Etapas da lírica medieval e os reis trobadores.</summary><div class="ans">Primitiva, florecemento e decadencia. Afonso X, Afonso III e don Dinís (florecemento).</div></details>
+<details><summary>5. Trobador, xograr, menestrel e soldadeira: que fai cada un?</summary><div class="ans">Compón · recita · toca instrumentos · canta e baila.</div></details>
+<details><summary>6. Que é a coita de amor? E a senhor e a mesura?</summary><div class="ans">Coita: sufrimento por non ser correspondido. Senhor: a dama casada e nobre. Mesura: discreción, non dicir o nome.</div></details>
 </div>
 <div>
-<p class="note red" style="margin:.2em 0 0">2.º exame</p>
-<h4 class="tagh t-gal">Lingua Galega</h4>
-<details><summary>11. Analiza: pasteleiras · subsolo · inxusto</summary><div class="ans">pastel- (lexema) -eir- (sufixo) -a (xénero) -s (número) · sub- (prefixo) sol- (lexema) -o · in- (prefixo) xust- (lexema) -o</div></details>
-<details><summary>12. Morfemas flexivos e derivativos: diferenza.</summary><div class="ans">Flexivos (xénero e número) non crean palabras novas; derivativos (prefixos e sufixos) si.</div></details>
-<details><summary>13. Quen mandaba de verdade na Galicia feudal? Que era o foro?</summary><div class="ans">A nobreza (os Traba, os Castro) e os mosteiros. O foro: contrato polo que o campesiño traballaba a terra do señor a cambio dunha renda.</div></details>
-<details><summary>14. Etapas da lírica medieval e os reis trobadores.</summary><div class="ans">Primitiva, florecemento e decadencia. Afonso X, Afonso III e don Dinís (florecemento).</div></details>
-<details><summary>15. Trobador, xograr, menestrel e soldadeira: que fai cada un?</summary><div class="ans">Compón · recita · toca instrumentos · canta e baila.</div></details>
-<details><summary>16. Que é a coita de amor? E a senhor e a mesura?</summary><div class="ans">Coita: sufrimento por non ser correspondido. Senhor: a dama casada e nobre. Mesura: discreción, non dicir o nome.</div></details>
 <h4 class="tagh t-his">Historia</h4>
-<details><summary>17. Catro orixes da arte renacentista.</summary><div class="ans">Ruínas de Roma, crecemento da burguesía, caída de Constantinopla e humanismo.</div></details>
-<details><summary>18. Quattrocento e Cinquecento: século, cidade e artistas.</summary><div class="ans">Quattrocento: s. XV, Florencia (Medici, Brunelleschi, Ghiberti, Botticelli). Cinquecento: s. XVI, Roma (Miguel Anxo, Leonardo, Rafael, Bramante).</div></details>
-<details><summary>19. Autor? Moisés · A Gioconda · A Escola de Atenas · O nacemento de Venus · Portas do Paraíso</summary><div class="ans">Miguel Anxo · Leonardo · Rafael · Botticelli · Ghiberti</div></details>
-<details><summary>20. Que é o sfumato? E a perspectiva?</summary><div class="ans">Sfumato: técnica de Leonardo na que os contornos se esvaecen. Perspectiva: dar sensación de profundidade; todas as liñas van a un punto de fuga.</div></details>
+<details><summary>7. Catro orixes da arte renacentista.</summary><div class="ans">Ruínas de Roma, crecemento da burguesía, caída de Constantinopla e humanismo.</div></details>
+<details><summary>8. Quattrocento e Cinquecento: século, cidade e artistas.</summary><div class="ans">Quattrocento: s. XV, Florencia (Medici, Brunelleschi, Ghiberti, Botticelli). Cinquecento: s. XVI, Roma (Miguel Anxo, Leonardo, Rafael, Bramante).</div></details>
+<details><summary>9. Autor? Moisés · A Gioconda · A Escola de Atenas · O nacemento de Venus · Portas do Paraíso</summary><div class="ans">Miguel Anxo · Leonardo · Rafael · Botticelli · Ghiberti</div></details>
+<details><summary>10. Que é o sfumato? E a perspectiva?</summary><div class="ans">Sfumato: técnica de Leonardo na que os contornos se esvaecen. Perspectiva: dar sensación de profundidade; todas as liñas van a un punto de fuga.</div></details>
 </div>
 </div></div>
 
 <p class="firma" style="margin-top:1.2em">Ánimo! Se o entendo, non teño que memorizalo coma un papagaio ★</p>
-<span class="pg">páx. 14</span>
 </section>
 </main>
 
