@@ -1,0 +1,890 @@
+<title>Apuntes segundo examen</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@400;700&family=Permanent+Marker&display=swap">
+<style>
+/* Concepto: cuaderno cuadriculado de un alumno aplicado, una hoja por tema sobre la mesa; bolígrafo azul, boli rojo para notas y fosforitos. Un solo aspecto (papel), sin modo oscuro. */
+:root{
+  --desk:#cfd6df; --paper:#fffefa; --grid:#dbe5f0; --margin:#ef9c9c;
+  --ink:#1c3b8c; --text:#24262b; --red:#cf2a2a; --green:#17744a; --purple:#6a3d9e;
+  --hy:#fff176; --hg:#b9f3c6; --hp:#ffc4e2; --hb:#bde4ff; --ho:#ffd29e;
+  --post:#fff59a; --post2:#ffd3dd; --post3:#cdeffd;
+  --f-hand:'Kalam','Comic Sans MS','Segoe Print',cursive;
+  --f-note:'Caveat','Segoe Print','Bradley Hand',cursive;
+  --f-mark:'Permanent Marker','Caveat','Segoe Print',cursive;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--desk);color:var(--text);font-family:var(--f-hand);font-size:19px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 60px}
+.stack{display:flex;flex-direction:column;gap:34px;width:100%}
+.sheet{position:relative;background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px;padding:44px 44px 56px 96px;border-radius:3px;
+  box-shadow:0 1px 2px rgba(30,40,60,.15),0 10px 28px rgba(30,40,60,.18)}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:74px;width:2px;background:var(--margin)}
+.sheet::after{content:"";position:absolute;top:10px;bottom:10px;left:16px;width:26px;
+  background:radial-gradient(circle at 13px 13px,var(--desk) 7px,rgba(0,0,0,.18) 8px,transparent 9px) 0 0/26px 46px repeat-y}
+.pg{position:absolute;right:26px;bottom:14px;font-family:var(--f-note);font-size:1.3rem;color:var(--ink)}
+.fecha{position:absolute;right:28px;top:14px;font-family:var(--f-note);font-size:1.3rem;color:var(--ink)}
+p,li{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+p{margin:.35em 0}
+ul,ol{margin:.3em 0;padding-left:1.4em}
+li{margin:.2em 0}
+ul.dash{list-style:none;padding-left:1.2em}
+ul.dash>li::before{content:"–";color:var(--ink);display:inline-block;width:1em;margin-left:-1em;font-weight:700}
+b,strong{color:var(--ink)}
+h2.tema{font-family:var(--f-mark);font-weight:400;font-size:2.3rem;line-height:1.15;color:var(--red);margin:.1em 0 .5em;text-wrap:balance}
+h2.tema small{display:block;font-family:var(--f-note);font-size:1.45rem;color:var(--ink);font-weight:700;letter-spacing:.02em}
+h3{font-family:var(--f-note);font-weight:700;font-size:2rem;line-height:1.1;color:var(--ink);margin:1.1em 0 .35em;
+  text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:6px;text-wrap:balance}
+h4{font-family:var(--f-hand);font-weight:700;font-size:1.15rem;color:var(--green);margin:.8em 0 .2em}
+/* fosforitos y subrayados */
+.hy,.hg,.hp,.hb,.ho{padding:0 .15em;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:2px}
+.hy{background:linear-gradient(176deg,transparent 18%,var(--hy) 22%,var(--hy) 88%,transparent 92%)}
+.hg{background:linear-gradient(176deg,transparent 18%,var(--hg) 22%,var(--hg) 88%,transparent 92%)}
+.hp{background:linear-gradient(176deg,transparent 18%,var(--hp) 22%,var(--hp) 88%,transparent 92%)}
+.hb{background:linear-gradient(176deg,transparent 18%,var(--hb) 22%,var(--hb) 88%,transparent 92%)}
+.ho{background:linear-gradient(176deg,transparent 18%,var(--ho) 22%,var(--ho) 88%,transparent 92%)}
+.ur{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2.5px;text-underline-offset:4px}
+.ub{text-decoration:underline;text-decoration-color:var(--ink);text-decoration-thickness:2px;text-underline-offset:4px}
+.uw{text-decoration:underline wavy var(--red);text-decoration-thickness:1.5px;text-underline-offset:5px}
+.ud{text-decoration:underline double var(--red);text-underline-offset:4px}
+.circ{border:2.5px solid var(--red);border-radius:52% 46% 55% 44%/58% 50% 48% 44%;padding:0 .35em}
+.tach{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;color:#777}
+.red{color:var(--red)} .green{color:var(--green)} .blue{color:var(--ink)} .purple{color:var(--purple)}
+/* notas y cajas */
+.note{font-family:var(--f-note);font-size:1.45rem;line-height:1.15;color:var(--red);font-weight:700}
+.note.blue{color:var(--ink)} .note.green{color:var(--green)}
+.tilt{display:inline-block;transform:rotate(-2deg)}
+.box{border:2.5px solid var(--ink);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;padding:14px 20px;margin:.6em 0;background:rgba(255,255,255,.55)}
+.box.red{border-color:var(--red)} .box.green{border-color:var(--green)}
+.def{position:relative;border-left:5px solid var(--ink);padding:6px 14px;margin:.6em 0;background:rgba(189,228,255,.25)}
+.def::before{content:"DEF.";font-family:var(--f-mark);color:var(--ink);font-size:.9rem;margin-right:.5em}
+.post{position:relative;background:var(--post);padding:22px 20px 16px;box-shadow:0 6px 14px rgba(0,0,0,.18);transform:rotate(1.3deg);margin:1em .4em}
+.post.pink{background:var(--post2);transform:rotate(-1.2deg)} .post.blue{background:var(--post3);transform:rotate(-.8deg)}
+.post::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:24px;margin-left:-48px;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.06);transform:rotate(-3deg)}
+.post h4{margin-top:0;color:var(--text);font-family:var(--f-note);font-size:1.6rem}
+.stamp{display:inline-block;font-family:var(--f-mark);color:var(--red);border:3px solid var(--red);border-radius:6px;padding:2px 10px;transform:rotate(-5deg);font-size:1rem;letter-spacing:.04em;line-height:1.3;background:rgba(255,255,255,.6)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:22px;align-items:start}
+.cols>*{min-width:0}
+.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.cols3>*{min-width:0}
+.arr{width:2.2em;height:1.1em;vertical-align:-.2em;color:var(--red);overflow:visible}
+.arr.blue{color:var(--ink)} .arrdown{width:1.4em;height:2em;color:var(--red);display:block;margin:2px auto}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+/* tablas a mano */
+.tw{overflow-x:auto;margin:.6em 0}
+table{border-collapse:collapse;width:100%;background:rgba(255,255,255,.6)}
+th,td{border:1.6px solid var(--ink);padding:6px 10px;vertical-align:top;text-align:left}
+td{text-align:justify}
+th{font-family:var(--f-note);font-size:1.4rem;color:var(--red);font-weight:700;background:rgba(255,241,118,.35)}
+/* esquema flechas */
+.flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:.6em 0}
+.flow .n{flex:1 1 140px;min-width:0;border:2.5px solid var(--ink);border-radius:20px 8px 22px 9px/9px 22px 8px 20px;padding:8px 12px;text-align:center;background:rgba(255,255,255,.7)}
+.flow .n b{display:block;font-family:var(--f-note);font-size:1.5rem}
+.flow .op{font-family:var(--f-mark);color:var(--red);font-size:2rem;line-height:1}
+/* barras */
+.bar{display:grid;grid-template-columns:8.5em 1fr;gap:10px;align-items:center;margin:.25em 0}
+.bar span.l{text-align:right}
+.bar span.v{display:block;height:1.35em;background:var(--hy);border-radius:3px 9px 4px 10px;font-family:var(--f-note);font-size:1.2rem;padding-left:8px;line-height:1.35em;white-space:nowrap}
+/* checklist */
+.plan tr.r0 td{background:var(--hb)} .plan tr.r1 td{background:var(--hg)} .plan tr.r2 td{background:var(--hp)}
+.printbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin:0 0 .2em}
+.printbar>*{min-width:0}
+@media (max-width:640px){.printbar{grid-template-columns:1fr;justify-items:center}.printbar>span{display:none}}
+.check{list-style:none;padding-left:0;font-size:1.15em}
+.check li{margin:.35em 0}
+.check li{display:flex;gap:10px;align-items:flex-start;text-align:left}
+.check input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:22px;height:22px;margin-top:5px;border:2.2px solid var(--ink);border-radius:3px 6px 4px 5px;background:#fff;cursor:pointer;position:relative}
+.check input:checked::after{content:"✓";position:absolute;left:1px;top:-12px;font-family:var(--f-mark);font-size:26px;color:var(--green)}
+.check input:focus-visible{outline:3px solid var(--hb);outline-offset:2px}
+.check input:checked+label{color:#6b6f77}
+.check label{cursor:pointer;flex:1;text-align:left}
+/* portada */
+.cover-title{font-family:var(--f-mark);font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;color:var(--ink);margin:.1em 0}
+.cover-title span{color:var(--red)}
+.index a{color:var(--ink);text-decoration:none;border-bottom:2px dashed var(--red)}
+.index a:hover,.index a:focus-visible{background:var(--hy);outline:none}
+/* vocabulario */
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin:.6em 0 1em}
+.btn{font-family:var(--f-note);font-weight:700;font-size:1.35rem;color:var(--ink);background:var(--post);border:2px solid var(--ink);border-radius:14px 5px 16px 6px/6px 16px 5px 14px;padding:4px 16px;cursor:pointer;box-shadow:2px 3px 0 rgba(28,59,140,.25)}
+.btn[aria-pressed="true"]{background:var(--hg)}
+.btn:focus-visible{outline:3px solid var(--hb);outline-offset:2px}
+.voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.vcard{position:relative;min-width:0;background:#fff;border:1px solid #c9d3df;border-top:3px solid var(--margin);padding:12px 16px 12px;box-shadow:0 2px 6px rgba(0,0,0,.08);
+  background-image:repeating-linear-gradient(transparent 0 29px,#e3ebf5 29px 30px);background-position:0 40px;cursor:pointer}
+.vcard:nth-child(3n){transform:rotate(.5deg)} .vcard:nth-child(3n+1){transform:rotate(-.4deg)}
+.vnum{position:absolute;top:8px;right:12px;font-family:var(--f-note);font-size:1.25rem;color:var(--red);border:2px solid var(--red);border-radius:50%;width:1.8em;height:1.8em;display:grid;place-items:center;line-height:1}
+.vword{font-family:var(--f-hand);font-weight:700;font-size:1.6rem;color:var(--text);line-height:1.2;padding-right:2.2em}
+.vword em{font-style:normal;color:var(--red);text-decoration:underline;text-decoration-thickness:2.5px;text-underline-offset:3px}
+.vsig{margin:.25em 0;text-align:justify}
+.vsyn{color:var(--green);font-weight:700}
+.vtip{font-family:var(--f-note);font-size:1.3rem;line-height:1.15;color:var(--red);font-weight:700;margin-top:.35em;text-align:justify}
+.vorig{font-family:var(--f-note);font-size:1.05rem;color:var(--ink)}
+.hide-sig .vcard:not(.ver) .vsig,.hide-sig .vcard:not(.ver) .vsyn,.hide-sig .vcard:not(.ver) .vtip{filter:blur(7px);user-select:none}
+.hide-word .vcard:not(.ver) .vword{filter:blur(9px);user-select:none}
+/* ejemplo resumen */
+.texto{background:#fff;border:1px solid #c9d3df;padding:16px 22px;box-shadow:0 2px 6px rgba(0,0,0,.08);font-family:Georgia,'Times New Roman',serif;font-size:1.02rem;line-height:1.6}
+.texto h5{font-family:Georgia,serif;font-size:1.15rem;margin:.2em 0 .5em;text-align:center}
+.texto p{position:relative}
+.mnote{font-family:var(--f-note);font-size:1.25rem;font-weight:700;color:var(--red);display:block;line-height:1.1;margin:.15em 0 .5em}
+details{border-bottom:1.5px dashed var(--ink);padding:6px 0}
+summary{cursor:pointer;font-weight:700;color:var(--text);text-align:justify}
+summary::marker{color:var(--red)}
+details .ans{font-family:var(--f-note);font-size:1.4rem;line-height:1.2;color:var(--green);font-weight:700;padding:6px 0 4px 1.2em;text-align:justify}
+.mapfre{font-family:var(--f-mark);font-size:2.2rem;letter-spacing:.12em;color:var(--ink)}
+.mapfre i{font-style:normal;color:var(--red)}
+.firma{font-family:var(--f-note);font-size:1.7rem;color:var(--ink);text-align:right;font-weight:700}
+/* añadidos segundo examen */
+.mods td.lt{font-family:var(--f-mark);color:var(--red);font-size:1.4rem;text-align:center;width:2em;vertical-align:middle}
+.mods td{vertical-align:middle}
+ol.tech{padding-left:1.5em;margin:.5em 0 0}
+ol.tech li{margin:.35em 0}
+ol.tech li::marker{font-family:var(--f-mark);color:var(--red)}
+.vueltas .n{flex-basis:120px;font-size:.92em;line-height:1.3}
+.diac td{padding:3px 10px}
+.texto .hb,.texto .ho,.texto .hy,.texto .hg{padding:0 .1em}
+@media (max-width:640px){
+  body{font-size:17.5px}
+  .sheet{padding:40px 18px 50px 50px}
+  .sheet::before{left:38px}
+  .sheet::after{left:6px;width:22px;background-size:22px 40px;background-image:radial-gradient(circle at 11px 11px,var(--desk) 5px,rgba(0,0,0,.18) 6px,transparent 7px)}
+  h2.tema{font-size:1.85rem}
+  h3{font-size:1.7rem}
+  .bar{grid-template-columns:6.5em 1fr}
+  .fecha{right:14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@page{size:A4;margin:9mm 9mm 10mm}
+@media print{
+  html,body{background:#fff}
+  body{padding:0!important;font-size:11pt;line-height:1.34}
+  .stack{gap:3mm}
+  p{margin:.25em 0} li{margin:.12em 0} ul,ol{margin:.2em 0}
+  .sheet{box-shadow:none;padding:4mm 5mm 5mm 14mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet::before{left:11mm}
+  .sheet::after{left:2mm;width:6mm;background:radial-gradient(circle at 3mm 3mm,#fff 1.6mm,rgba(0,0,0,.25) 1.9mm,transparent 2.1mm) 0 0/6mm 12mm repeat-y}
+  .brk{break-before:page}
+  .pg,.fecha,.tools,.printbtn{display:none}
+  .printbar{display:block}
+  .check{font-size:13pt;line-height:1.3}
+  .check li{gap:2mm;margin:.3em 0}
+  .check input{width:4mm;height:4mm;margin-top:.8mm;border-width:1.5px}
+  .index a{border-bottom-width:1.5px}
+  h2.tema{font-size:20pt;margin:0 0 .25em}
+  h2.tema small{font-size:13pt}
+  h3{font-size:15.5pt;margin:.45em 0 .15em;text-underline-offset:3px}
+  h4{font-size:12pt;margin:.3em 0 .1em}
+  .note,.vtip{font-size:13pt!important;line-height:1.12}
+  .cover-title{font-size:28pt}
+  .box{padding:2.5mm 3.5mm;margin:.35em 0}
+  .post{padding:3.5mm 4mm 2.5mm;margin:.5em .2em;box-shadow:none;border:1px solid rgba(0,0,0,.08)}
+  .post::before{height:4mm;top:-2mm}
+  .def{padding:1.2mm 3mm;margin:.35em 0}
+  th,td{padding:1.1mm 2.2mm}
+  th{font-size:13pt}
+  .cols{gap:5mm;grid-template-columns:1fr 1fr!important}
+  .cols3{gap:3mm;grid-template-columns:repeat(3,1fr)}
+  .flow .n{padding:1.2mm 2mm}
+  .flow .n b{font-size:13pt}
+  .voc{grid-template-columns:repeat(3,1fr);gap:2.5mm}
+  .vcard{padding:2mm 3mm;transform:none!important;box-shadow:none;background-image:none}
+  .vword{font-size:14pt}
+  .vnum{width:1.6em;height:1.6em;font-size:11pt;top:1.4mm;right:2mm}
+  .vsig{margin:.15em 0;line-height:1.3}
+  .vtip{font-size:12pt!important;line-height:1.08}
+  .vorig{display:none}
+  .hide-sig .vcard .vsig,.hide-sig .vcard .vsyn,.hide-sig .vcard .vtip,.hide-word .vcard .vword{filter:none!important}
+  .texto{font-size:11pt;line-height:1.45;padding:3mm 4mm;box-shadow:none}
+  .mnote{font-size:13pt;margin:0 0 .2em}
+  details{padding:1.2mm 0;break-inside:avoid}
+  .ans{font-size:12.5pt!important;padding:.6mm 0 0 1em!important}
+  .box,.post,.vcard,.def,tr,.flow{break-inside:avoid}
+  h3{break-after:avoid}
+  .firma{display:none}
+  #t6{break-before:page}
+  #t6 details{padding:.8mm 0}
+  #t6 summary{font-size:10.5pt;line-height:1.28}
+  #t6 .ans{font-size:11.5pt!important;line-height:1.1}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="ar" viewBox="0 0 60 30"><path d="M3 18 C 18 9, 34 9, 52 15" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M42 6 L54 15 L41 23" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ad" viewBox="0 0 30 60"><path d="M14 3 C 9 18, 19 32, 15 52" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M6 42 L15 54 L23 41" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<main class="stack">
+
+<!-- ===================== PORTADA ===================== -->
+<section class="sheet" id="portada">
+  <div class="printbar"><p class="note blue" style="margin:0">Lengua Castellana y Literatura · 1.º ESO</p><button class="btn printbtn" type="button" id="btnPrint">Imprimir los apuntes</button><span></span></div>
+  <h1 class="cover-title">Apuntes de repaso <span>· 2.º examen</span></h1>
+  <div class="row" style="margin:.4em 0 1em">
+    <span class="stamp" style="font-size:1.25rem">2.º PARCIAL · 1.ª EVALUACIÓN</span>
+    <span class="note tilt">una semana antes <svg class="arr"><use href="#ar"/></svg> tres vueltas a todo, sin atracones</span>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h3 style="margin-top:.2em">¿Qué entra?</h3>
+      <p class="note green" style="margin:0 0 .3em">(voy marcando cuando me lo sé sin mirar)</p>
+      <ul class="check index" id="entra">
+        <li><input type="checkbox" id="c1"><label for="c1"><a href="#t1">Los tipos de texto y la narración</a></label></li>
+        <li><input type="checkbox" id="c2"><label for="c2"><a href="#t2">La descripción</a></label></li>
+        <li><input type="checkbox" id="c3"><label for="c3"><a href="#t3">Cómo se hace un resumen</a> (con otro ejemplo)</label></li>
+        <li><input type="checkbox" id="c4"><label for="c4"><a href="#t4">Ortografía: las tildes</a></label></li>
+        <li><input type="checkbox" id="c5"><label for="c5"><a href="#t5">Vocabulario: las 36 palabras, con significado y sinónimos</a></label></li>
+        <li><input type="checkbox" id="c6"><label for="c6"><a href="#t6">Autoexamen final</a></label></li>
+      </ul>
+      <div class="post pink" style="margin-top:1.2em">
+        <h4>Trucos de memoria de esta parte</h4>
+        <ul class="dash">
+          <li><b>DEP ADN</b> <svg class="arr blue"><use href="#ar"/></svg> «<b class="red">D</b>escanse <b class="red">E</b>n <b class="red">P</b>az el <b class="red">ADN</b>»: las seis modalidades de texto.</li>
+          <li><b>PETAN</b> <svg class="arr blue"><use href="#ar"/></svg> los cinco elementos de la narración: <b class="red">P</b>ersonajes, <b class="red">E</b>spacio, <b class="red">T</b>iempo, <b class="red">A</b>cción, <b class="red">N</b>arrador.</li>
+          <li><b>La liebre y la tortuga</b> <svg class="arr blue"><use href="#ar"/></svg> mi ejemplo de planteamiento, nudo y desenlace.</li>
+          <li><b>La cámara de fotos</b> <svg class="arr blue"><use href="#ar"/></svg> la descripción: plano general, zoom con orden y pie de foto.</li>
+          <li><b>Las 5 fases</b> del resumen <svg class="arr blue"><use href="#ar"/></svg> leo, ideas, partes, tema, redacto.</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <h3 style="margin-top:.2em">Cómo estudio la semana antes</h3>
+      <p class="note blue" style="margin:0 0 .3em;font-size:1.25rem">Leer y releer da la sensación de que lo sé, pero se olvida enseguida. Lo que funciona es <u>intentar recordar sin mirar</u> y <u>repasar varias veces dejando días entre medias</u>.</p>
+      <div class="flow vueltas">
+        <div class="n" style="border-color:#2f7fc1"><b>1.ª vuelta</b>días 1-3<br>entiendo, subrayo y hago mis esquemas</div>
+        <svg class="arr" style="width:2.4em;height:1.3em"><use href="#ar"/></svg>
+        <div class="n" style="border-color:var(--green)"><b class="green">2.ª vuelta</b>días 4-5<br>repaso activo: hoja en blanco y preguntas</div>
+        <svg class="arr" style="width:2.4em;height:1.3em"><use href="#ar"/></svg>
+        <div class="n" style="border-color:var(--red)"><b class="red">3.ª vuelta</b>días 6-7<br>simulacro de examen y repaso de mis fallos</div>
+      </div>
+      <ol class="tech">
+        <li><b>La hoja en blanco.</b> Cierro los apuntes y escribo todo lo que recuerdo de un apartado. Después comparo y añado <span class="red">en rojo</span> lo que me faltaba: eso es lo que tengo que repasar.</li>
+        <li><b>Me hago preguntas.</b> Convierto cada apartado en preguntas («¿qué es…?», «¿en qué se diferencian…?») y las contesto en voz alta. Las que fallo, vuelven al montón.</li>
+        <li><b>Se lo explico a alguien.</b> Si puedo explicar la narración o la descripción a alguien de casa con mis palabras y un ejemplo mío, lo sé. Si me atasco, ahí está el hueco.</li>
+        <li><b>Mira, tapa, escribe, comprueba.</b> Para las palabras: las miro, las tapo, las escribo y compruebo letra a letra. Hago un dictado con alguien de casa y apunto mis <span class="hp">faltas enemigas</span>.</li>
+        <li><b>Practico como en el examen.</b> Hago el modelo de examen en 40 minutos, sin mirar nada. Después lo corrijo y repaso solo lo que fallé.</li>
+        <li><b>Ratos cortos y sin móvil.</b> Bloques de 25 minutos con 5 de descanso, el móvil en otra habitación. Y la noche antes, a dormir pronto: mientras duermo, el cerebro guarda lo que he estudiado.</li>
+      </ol>
+    </div>
+  </div>
+  <span class="pg">pág. 0</span>
+</section>
+
+<!-- ===================== TIPOS DE TEXTO Y NARRACIÓN ===================== -->
+<section class="sheet" id="t1">
+  <h2 class="tema">Los tipos de texto y la narración</h2>
+
+  <div class="def"><b>Texto:</b> <span class="hy">mensaje con sentido completo en una situación comunicativa concreta</span> (alguien lo dice a alguien, en un momento y un lugar). Puede ser <b>oral</b> o <b>escrito</b>: una conversación, un audio, un cartel, un libro…</div>
+  <p class="note blue" style="font-size:1.25rem">Recuerda del examen anterior: todo texto tiene coherencia, cohesión y adecuación.</p>
+
+  <h3>Las seis modalidades textuales: DEP ADN</h3>
+  <p>Según su <span class="hp">intención</span> (para qué se escribe), un texto pertenece a una modalidad u otra:</p>
+  <div class="tw"><table class="mods">
+    <tr><th></th><th>Modalidad</th><th>Intención: sirve para…</th><th>Ejemplo de texto</th><th>Así suena</th></tr>
+    <tr><td class="lt">D</td><td><b>Descripción</b></td><td>decir <span class="ur">cómo es</span> alguien o algo</td><td>un retrato</td><td><span class="hg">«Tiene los ojos verdes y el pelo rizado».</span></td></tr>
+    <tr><td class="lt">E</td><td><b>Exposición</b></td><td><span class="ur">informar</span> sobre un tema</td><td>una definición</td><td><span class="hg">«El agua hierve a cien grados».</span></td></tr>
+    <tr><td class="lt">P</td><td><b>Prescripción</b></td><td>decir <span class="ur">qué hacer</span> y cómo hacerlo</td><td>una receta</td><td><span class="hg">«Bate dos huevos y añade la harina».</span></td></tr>
+    <tr><td class="lt">A</td><td><b>Argumentación</b></td><td><span class="ur">convencer</span> de algo</td><td>un debate</td><td><span class="hg">«Necesitamos más recreo porque…»</span></td></tr>
+    <tr><td class="lt">D</td><td><b>Diálogo</b></td><td>reproducir una <span class="ur">conversación</span></td><td>una entrevista</td><td><span class="hg">«—¿Vienes? —¡Claro!»</span></td></tr>
+    <tr><td class="lt">N</td><td><b>Narración</b></td><td><span class="ur">contar sucesos</span></td><td>un cuento</td><td><span class="hg">«Había una vez un dragón…»</span></td></tr>
+  </table></div>
+  <div class="cols">
+    <p class="note"><span class="stamp">¡OJO!</span> Exposición y argumentación se confunden: la exposición <u>informa</u> con datos; la argumentación da <u>su opinión</u> y quiere convencerme («en mi opinión», «deberíamos»).</p>
+    <p class="note blue">Pista: mira los verbos. Pasado y sucesos → narración. Imperativos («dobla», «bate») → prescripción. «Es», «tiene» + adjetivos → descripción.</p>
+  </div>
+
+  <h3>La narración</h3>
+  <div class="def"><b>Narración:</b> <span class="hy">relato de unos sucesos reales o imaginarios que les ocurren a unos personajes en un espacio y durante un tiempo determinados</span>.</div>
+  <div class="flow">
+    <div class="n"><b>sucesos</b>reales o imaginarios</div><div class="op">+</div>
+    <div class="n"><b>personajes</b></div><div class="op">+</div>
+    <div class="n"><b>espacio</b></div><div class="op">+</div>
+    <div class="n"><b>tiempo</b></div><div class="op">=</div>
+    <div class="n" style="border-color:var(--red)"><b class="red">NARRACIÓN</b></div>
+  </div>
+  <p><span class="ub">SÍ narran:</span> <span class="hg">cuentos, novelas, anécdotas, noticias, cómics, películas, videojuegos, chistes</span>. <span class="ub">NO narran:</span> una receta, una definición, las normas de un deporte, una guía de viajes, un esquema.</p>
+
+  <div class="cols">
+    <div>
+      <h3>Los cinco elementos: PETAN</h3>
+      <ul class="dash">
+        <li><b><span class="red">P</span>ersonajes:</b> quienes hacen o viven los hechos. <span class="hp">Protagonistas</span> (los más importantes), <span class="hp">secundarios</span> (menos importantes) y <span class="hp">antagonista</span> (el que pone obstáculos al protagonista: <span class="hg">el lobo</span>).</li>
+        <li><b><span class="red">E</span>spacio:</b> los lugares. <span class="hg">el bosque, el parque</span></li>
+        <li><b><span class="red">T</span>iempo:</b> los momentos. <span class="hg">un día, el sábado, en 1934</span></li>
+        <li><b><span class="red">A</span>cción:</b> los hechos, contados en un orden.</li>
+        <li><b><span class="red">N</span>arrador:</b> quien cuenta los hechos.</li>
+      </ul>
+      <p class="note tilt">Truco: los elementos de la narración «PETAN» <svg class="arr"><use href="#ar"/></svg> Personajes, Espacio, Tiempo, Acción y Narrador.</p>
+    </div>
+    <div class="box">
+      <h4 style="margin-top:0">Narrador interno o externo</h4>
+      <p><b>Interno · 1.ª persona</b> <svg class="arr blue"><use href="#ar"/></svg> es un personaje y cuenta lo que vive: <i>yo, nosotros</i>.<br><span class="hg">«Somos cinco hermanos. Vivimos en distintas ciudades…»</span></p>
+      <p><b>Externo · 3.ª persona</b> <svg class="arr blue"><use href="#ar"/></svg> no participa; lo cuenta desde fuera: <i>él, ella, ellos</i>.<br><span class="hg">«Raskólnikov llevaba muchos meses angustiado…»</span></p>
+      <p class="note" style="font-size:1.25rem">¡OJO! Los diálogos no cuentan: si los personajes dicen «yo» entre comillas o tras raya, pero el narrador dice «dijo», «llegó»… el narrador es externo.</p>
+    </div>
+  </div>
+
+  <h3>La estructura: planteamiento <svg class="arr"><use href="#ar"/></svg> nudo <svg class="arr"><use href="#ar"/></svg> desenlace</h3>
+  <div class="cols">
+    <div>
+      <ol>
+        <li><b>Planteamiento</b> (situación inicial): presenta a los personajes, el lugar y el tiempo.</li>
+        <li><b>Nudo</b>, con <span class="circ">dos partes</span>:
+          <ul class="dash">
+            <li><span class="hp">conflicto</span>: el problema que pone en marcha la historia;</li>
+            <li><span class="hp">acciones desencadenadas</span>: lo que pasa por culpa de ese problema.</li>
+          </ul></li>
+        <li><b>Desenlace</b> (situación final): cómo se resuelve.</li>
+      </ol>
+    </div>
+    <div class="texto ej-liebre">
+      <h5>La liebre y la tortuga</h5>
+      <span class="mnote">planteamiento</span>
+      <p><span class="hb">En el bosque vivía una liebre muy vanidosa que presumía de ser el animal más veloz.</span></p>
+      <span class="mnote">nudo · conflicto</span>
+      <p><span class="ho">Un día se burló de lo despacio que andaba la tortuga, y esta la retó a una carrera.</span></p>
+      <span class="mnote">nudo · acciones desencadenadas</span>
+      <p><span class="hy">La liebre salió corriendo, se confió y se quedó dormida debajo de un árbol.</span></p>
+      <span class="mnote">desenlace</span>
+      <p><span class="hg">Cuando despertó, la tortuga ya había ganado la carrera.</span></p>
+    </div>
+  </div>
+  <span class="pg">pág. 1</span>
+</section>
+
+<!-- ===================== DESCRIPCIÓN ===================== -->
+<section class="sheet" id="t2">
+  <h2 class="tema">La descripción</h2>
+  <div class="def"><b>Descripción:</b> texto que <span class="hy">explica cómo son las personas, los animales, los objetos o los paisajes</span>. <span class="hg">«Mi hermano tiene 15 años. Es alto y delgado, tiene el pelo castaño y es muy bromista».</span></div>
+
+  <div class="cols">
+    <div>
+      <h3>La estructura</h3>
+      <div class="flow">
+        <div class="n"><b>1. Introducción</b>qué voy a describir</div>
+        <svg class="arr" style="width:2em;height:1.2em"><use href="#ar"/></svg>
+        <div class="n"><b>2. Características</b>cómo es, con orden</div>
+        <svg class="arr" style="width:2em;height:1.2em"><use href="#ar"/></svg>
+        <div class="n"><b>3. Cierre</b>impresión final</div>
+      </div>
+      <p>Las características van <span class="ur">siguiendo un orden</span>: de lo general a lo particular, de arriba abajo, de lo próximo a lo alejado, de izquierda a derecha…</p>
+      <p class="note blue" style="font-size:1.25rem">Para una imagen: «En la imagen aparece…» · al fondo, en primer plano, a la izquierda, junto a, detrás de… · «La escena transmite…»</p>
+    </div>
+    <div>
+      <h3>Los tipos: ¿lo que hay o lo que veo?</h3>
+      <div class="tw"><table>
+        <tr><th>Objetiva</th><th>Subjetiva</th></tr>
+        <tr><td>Describe <span class="ur">sin valoraciones</span>, con datos precisos.</td><td>Muestra el <span class="ur">punto de vista, las sensaciones o los sentimientos</span> de quien escribe.</td></tr>
+        <tr><td><span class="hg">diccionario, atlas, ficha técnica de una lavadora, noticia</span></td><td><span class="hg">novela, anuncio de un coche, recuerdos, tu plato favorito</span></td></tr>
+        <tr><td><i>Nube: agregado visible de gotitas de agua suspendido en la atmósfera.</i> (RAE)</td><td><i>Las hay de carmín y de oro en los ocasos… profundamente melancólicos.</i> (Azorín)</td></tr>
+      </table></div>
+    </div>
+  </div>
+
+  <h3>El lenguaje: mirando con lupa</h3>
+  <div class="cols">
+    <ul class="dash">
+      <li><span class="hp">Sustantivos</span>: nombran los elementos. <span class="hg">vestíbulo, escalera, antorchas</span></li>
+      <li><span class="hp">Adjetivos</span> y <span class="hp">frases preposicionales</span>: dicen cómo son. <span class="hg">magnífica · de mármol · de piedra</span></li>
+      <li><span class="hp">Enumeraciones</span>: listas de elementos. <span class="hg">una ventana, una cama, una mesilla y una silla</span></li>
+      <li><span class="hp">Comparación</span>: relaciona con algo conocido mediante <b>como</b>, <b>tan… que</b>, <b>parecer</b>. <span class="hg">blanco como la nieve</span></li>
+      <li><span class="hp">Metáfora</span>: identifica dos cosas como iguales, <u>sin</u> «como». <span class="hg">el sol era una gota de oro · ese mar petrificado</span> (el campo de Castilla)</li>
+    </ul>
+    <div>
+      <div class="box red">
+        <h4 style="margin-top:0;color:var(--red)">¡OJO! Comparación o metáfora</h4>
+        <p><b>Comparación</b> = <i>A como B</i> <svg class="arr"><use href="#ar"/></svg> se ven las dos cosas y el nexo.<br><b>Metáfora</b> = <i>A es B</i>, o solo <i>B</i> <svg class="arr"><use href="#ar"/></svg> sin nexo.<br><span class="hg">Sus ojos brillaban como dos estrellas</span> (comparación) · <span class="hg">dos estrellas en su cara</span> (metáfora).</p>
+        <p class="note blue" style="font-size:1.2rem">Las comparaciones y metáforas se usan mucho más en las descripciones subjetivas.</p>
+      </div>
+      <div class="box">
+        <h4 style="margin-top:0">Evita repetir <i>haber</i> y <i>tener</i></h4>
+        <p><span class="tach">hay</span> <svg class="arr blue"><use href="#ar"/></svg> se encuentra, se ve, aparece, se alza, cuelga<br><span class="tach">tiene</span> <svg class="arr blue"><use href="#ar"/></svg> cuenta con, posee, dispone de, luce, presenta</p>
+        <p class="note blue" style="font-size:1.2rem">«<span class="tach">Hay</span> un cartel que <span class="tach">tiene</span> letras rojas» <svg class="arr blue"><use href="#ar"/></svg> «Cuelga un cartel con letras rojas».</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="post blue">
+    <h4>Truco: la descripción es una cámara de fotos</h4>
+    <div class="flow">
+      <div class="n"><b>Plano general</b>introducción: qué es y dónde está</div>
+      <svg class="arr" style="width:2em;height:1.2em"><use href="#ar"/></svg>
+      <div class="n"><b>Zoom</b>características, una a una y con orden (de arriba abajo, de lo general a lo particular…)</div>
+      <svg class="arr" style="width:2em;height:1.2em"><use href="#ar"/></svg>
+      <div class="n"><b>Pie de foto</b>cierre: la impresión final</div>
+    </div>
+    <p><b>¿Objetiva o subjetiva?</b> Me pregunto: <span class="hy">¿lo diría igual cualquier persona?</span> <svg class="arr blue"><use href="#ar"/></svg> objetiva (la cámara solo fotografía lo que hay). <span class="hp">¿Hay sentimientos, opiniones o «me parece»?</span> <svg class="arr blue"><use href="#ar"/></svg> subjetiva (es la foto vista a través de mis gafas).</p>
+  </div>
+  <span class="pg">pág. 2</span>
+</section>
+
+<!-- ===================== RESUMEN ===================== -->
+<section class="sheet" id="t3">
+  <h2 class="tema">Cómo se hace un resumen <small>otra vez, con un ejemplo nuevo</small></h2>
+  <div class="def"><b>Resumir</b> es contar, <span class="hy">con mis propias palabras</span> y de forma <span class="hy">breve, ordenada y clara</span>, lo esencial de un texto <span class="hy">en un único párrafo</span>. Quien no haya leído el original debe entenderlo. Extensión: <span class="circ">25-30 %</span> del texto.</div>
+
+  <div class="cols">
+    <div>
+      <h3>Las cinco fases</h3>
+      <ol>
+        <li><b>Leo</b> dos veces: una rápida (¿de qué va?) y otra despacio, <span class="ub">subrayando</span> lo importante: quién, qué hace, dónde, cuándo y por qué.</li>
+        <li><b>Saco la idea principal de cada párrafo</b> como <span class="hp">frase nominal</span>: un sustantivo con sus complementos, <span class="ur">sin verbos conjugados</span>. <span class="hg">«Llegada de un forastero al pueblo»</span>, no <span class="tach">«Un forastero llega al pueblo»</span>.</li>
+        <li><b>Divido el texto en tres partes</b>: planteamiento, nudo y desenlace.</li>
+        <li><b>Escribo el tema</b>: <span class="hp">sustantivo + modificadores</span>, en una línea. Tiene que decir qué pasa, no solo de quién habla.</li>
+        <li><b>Redacto el resumen</b> en un párrafo, siguiendo el orden de los hechos y uniendo las ideas con <span class="hy">conectores</span>: <i>al principio, entonces, después, por eso, finalmente…</i></li>
+      </ol>
+    </div>
+    <div>
+      <h3>Las cuatro claves</h3>
+      <div class="tw"><table>
+        <tr><td><b>Brevedad</b></td><td>más corto que el original</td></tr>
+        <tr><td><b>Concisión</b></td><td>solo lo esencial: fuera fechas exactas, cifras, anécdotas y diálogos</td></tr>
+        <tr><td><b>Claridad</b></td><td>ideas bien unidas, con conectores</td></tr>
+        <tr><td><b>Novedad</b></td><td>texto nuevo, con mis palabras: no copio frases</td></tr>
+      </table></div>
+      <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px">
+        <div class="box green"><h4 style="margin-top:0">SÍ</h4><ul class="dash"><li>3.ª persona</li><li>el mismo tiempo verbal todo el rato</li><li>sinónimos de las palabras clave</li><li>orden de los hechos</li></ul></div>
+        <div class="box red"><h4 style="margin-top:0;color:var(--red)">NO</h4><ul class="dash"><li>«yo creo», «me parece»</li><li>«Este texto trata de…»</li><li>copiar frases o diálogos</li><li>mi opinión</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Ejemplo resuelto paso a paso</h3>
+  <div class="cols" style="align-items:start">
+    <div class="texto">
+      <h5>La última noche del farero</h5>
+      <span class="mnote">① Presentación de Anselmo, un farero solitario y experto en el mar</span>
+      <p><span class="hy">En un pueblo de la costa gallega vivía Anselmo, un farero solitario</span> <span class="tach">que llevaba cuarenta años encendiendo la luz del faro cada atardecer</span>. Los vecinos decían que <span class="hy">conocía el mar mejor que nadie</span> <span class="tach">y que era capaz de adivinar una tormenta solo por el olor del viento</span>.</p>
+      <span class="mnote">② Apagón del faro en una tormenta y peligro de un barco perdido</span>
+      <p><span class="tach">Una noche de noviembre,</span> <span class="hy">una tormenta terrible dejó sin luz a todo el pueblo y el faro se apagó.</span> Anselmo oyó <span class="tach">a lo lejos la sirena de</span> <span class="hy">un pesquero que buscaba el puerto a ciegas</span>, sin saber dónde estaban las rocas.</p>
+      <span class="mnote">③ Esfuerzo del anciano para guiar al barco con una hoguera</span>
+      <p>Sin pensarlo dos veces, <span class="hy">el anciano subió</span> <span class="tach">los ciento veinte escalones con un farol de aceite en la mano</span>. Arriba, <span class="tach">empapado y casi sin fuerzas,</span> <span class="hy">encendió una hoguera y la mantuvo viva durante horas</span>, <span class="tach">mientras las olas golpeaban la torre</span>.</p>
+      <span class="mnote">④ Llegada del barco a salvo y homenaje al farero</span>
+      <p><span class="hy">Al amanecer, el pesquero entró en el puerto sano y salvo.</span> <span class="tach">Los marineros subieron a darle las gracias, pero Anselmo dormía tranquilamente en una silla.</span> <span class="hy">Desde aquel día, el faro lleva su nombre.</span></p>
+    </div>
+    <div>
+      <p class="note blue" style="margin-top:0">Amarillo = lo que subrayo · tachado = detalles que no van (años, escalones, el farol, las olas…).</p>
+      <div class="tw"><table>
+        <tr><th>Parte</th><th>Párrafos</th></tr>
+        <tr><td><b>Planteamiento</b></td><td>① quién es Anselmo</td></tr>
+        <tr><td><b>Nudo</b></td><td>② conflicto: el faro se apaga · ③ acciones: la hoguera</td></tr>
+        <tr><td><b>Desenlace</b></td><td>④ el barco se salva</td></tr>
+      </table></div>
+      <p><b>Tema:</b> <span class="hp">El valor de un viejo farero para salvar a un barco en plena tormenta.</span></p>
+      <div class="box" style="background:#fff">
+        <h4 style="margin-top:0">Mi resumen <span class="note blue" style="font-size:1.1rem">(50 palabras de 167: un 30 %)</span></h4>
+        <p>Anselmo, un viejo farero solitario, conocía el mar como nadie. <span class="ub">Una noche</span>, una tormenta apagó el faro y un pesquero se perdió cerca de las rocas. <span class="ub">Entonces</span>, Anselmo mantuvo una hoguera encendida en la torre durante horas para guiarlo. <span class="ub">Finalmente</span>, el barco se salvó y el faro recibió su nombre.</p>
+      </div>
+      <p class="note">Truco: un buen resumen de una narración responde a <u>¿quién?</u> + <u>¿qué problema?</u> + <u>¿qué hace?</u> + <u>¿cómo acaba?</u></p>
+    </div>
+  </div>
+  <span class="pg">pág. 3</span>
+</section>
+
+<!-- ===================== ORTOGRAFÍA ===================== -->
+<section class="sheet" id="t4">
+  <h2 class="tema">Ortografía <small>lo que practicamos con «¿Por qué tiene que ser todo tan difícil?»</small></h2>
+  <p class="note tilt" style="font-size:1.6rem">Paso 1: busco la sílaba tónica (la digo como si llamara a alguien: ¡mú-si-ca!). Paso 2: aplico la regla.</p>
+
+  <div class="tw"><table class="acc">
+    <tr><th>Palabra</th><th>Sílaba tónica</th><th>¿Cuándo lleva tilde?</th><th>Ejemplos</th></tr>
+    <tr><td><b>Aguda</b></td><td>la última</td><td>si acaba en <b>vocal, -n o -s</b></td><td>ba<u>lón</u>, so<u>fá</u>, es<u>trés</u> · sin tilde: re<u>loj</u>, pa<u>pel</u></td></tr>
+    <tr><td><b>Llana</b></td><td>la penúltima</td><td>si <b>no</b> acaba en vocal, -n ni -s</td><td><u>mó</u>vil, di<u>fí</u>cil · sin tilde: e<u>xa</u>men, vo<u>lu</u>men</td></tr>
+    <tr><td><b>Esdrújula</b> y <b>sobresdrújula</b></td><td>antepenúltima o antes</td><td><b>siempre</b></td><td><u>mú</u>sica, <u>rá</u>pido, <u>cuén</u>tanoslo</td></tr>
+  </table></div>
+  <p class="note blue" style="font-size:1.25rem">Los monosílabos no llevan tilde (fue, dio, vio, pie), salvo la tilde diacrítica (tú, él, sí, sé…).</p>
+
+  <div class="cols">
+    <div>
+      <h3>Tildes con truco</h3>
+      <ul class="dash">
+        <li><b>Adverbios en -mente</b>: tilde solo si el adjetivo ya la tenía. <span class="hg">rápido → rápidamente · fácil → fácilmente · lento → lentamente · suave → suavemente</span></li>
+        <li><b>Pronombres pegados</b>: la palabra crece y puede volverse esdrújula. <span class="hg">corrigiendo + la → corrigiéndola · cuenta + nos + lo → cuéntanoslo</span><br><span class="note" style="font-size:1.2rem">¡OJO! dime, dale, vete: llanas acabadas en vocal, sin tilde.</span></li>
+        <li><b>Hiato</b> con <b>i</b> o <b>u</b> tónica: <span class="ur">tilde siempre</span>, aunque rompa la regla. <span class="hg">tí-o, ha-bí-a, o-í-mos, a-ún, re-ír</span></li>
+        <li><b>Diptongo</b> (dos vocales en la misma sílaba): sigue las <span class="ur">reglas generales</span>. <span class="hg">mie-do, au-dio, can-ción</span></li>
+        <li><b>ui / iu</b>: siempre son diptongo, así que también siguen las reglas generales. La tilde va en la <u>segunda</u> vocal.
+          <ul class="dash">
+            <li><span class="hg">rui-do, jui-cio, ciu-dad</span>: sin tilde (llanas en vocal; aguda en -d).</li>
+            <li><span class="hg">a-<b>cuí</b>-fe-ro, ca-su-<b>ís</b>-ti-ca</span>: con tilde (esdrújulas).</li>
+            <li><span class="hg">cons-tru-<b>í</b>, de-rru-<b>í</b></span>: con tilde (agudas en vocal) · <span class="hg">cons-truir, je-sui-ta</span>: sin tilde.</li>
+          </ul></li>
+        <li><b>Trampa</b>: en <i>gue, gui, que, qui</i> la u no suena, así que no hay diptongo. <span class="hg">gui-ta-rra, si-gue, Gui-lle</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Tilde diacrítica</h3>
+      <div class="tw"><table class="diac">
+        <tr><th>Con tilde</th><th>Sin tilde</th></tr>
+        <tr><td><b>tú</b> (persona)</td><td><b>tu</b> guitarra</td></tr>
+        <tr><td><b>él</b> (persona)</td><td><b>el</b> audio</td></tr>
+        <tr><td>a <b>mí</b></td><td><b>mi</b> móvil</td></tr>
+        <tr><td><b>sí</b> (afirmación)</td><td><b>si</b> vienes…</td></tr>
+        <tr><td>yo <b>sé</b> (saber)</td><td><b>se</b> ríen</td></tr>
+        <tr><td>que me <b>dé</b> (dar)</td><td>la tienda <b>de</b>…</td></tr>
+        <tr><td>un <b>té</b> (bebida)</td><td><b>te</b> veo</td></tr>
+        <tr><td><b>más</b> (cantidad)</td><td><b>mas</b> (= pero)</td></tr>
+        <tr><td><b>aún</b> (= todavía)</td><td><b>aun</b> (= incluso)</td></tr>
+      </table></div>
+      <p><b>qué, cómo, dónde, cuándo, quién, cuánto</b>: tilde si <span class="ur">preguntan o exclaman</span>, aunque no haya signos. <span class="hg">No sé dónde meterme. ¡Qué difícil!</span> · sin tilde: <span class="hg">Es el rincón donde se esconde.</span></p>
+    </div>
+  </div>
+
+  <span class="pg">pág. 4</span>
+</section>
+
+<!-- ===================== VOCABULARIO ===================== -->
+<section class="sheet" id="t5">
+  <h2 class="tema">Vocabulario <small>las 36 palabras de las semanas 1, 2 y 3: cómo se escriben, qué significan y sus sinónimos</small></h2>
+  <p class="note blue">Cómo estudiar: tapo el significado y digo qué es; luego tapo la palabra y la escribo. (O pulso los botones y voy tocando cada ficha para destapar.)</p>
+  <div class="tools">
+    <button class="btn" id="btnSig" type="button" aria-pressed="false">Tapar significados</button>
+    <button class="btn" id="btnWord" type="button" aria-pressed="false">Tapar palabras</button>
+  </div>
+  <div class="voc" id="voc"></div>
+  <div class="box red" style="margin-top:1em">
+    <h4 style="margin-top:0;color:var(--red)">Las parejas trampa del vocabulario</h4>
+    <div class="cols3" style="gap:6px 18px">
+      <p><b>valla</b> (cerca) · <b>vaya</b> (ir) · <b>baya</b> (fruto)</p>
+      <p><b>halla</b> (hallar) · <b>haya</b> (haber) · <b>aya</b> (niñera)</p>
+      <p><b>rayado</b> (rayas) · <b>rallado</b> (rallar)</p>
+      <p><b>actitud</b> (postura) · <b>aptitud</b> (capacidad)</p>
+      <p><b>rehusar</b> sin tilde · pero <b>rehúso</b>, <b>rehúsa</b></p>
+      <p><b>exigir</b>, <b>corregir</b> · pero <b>exijo</b>, <b>corrijo</b></p>
+    </div>
+  </div>
+  <span class="pg">pág. 5</span>
+</section>
+
+<!-- ===================== AUTOEXAMEN ===================== -->
+<section class="sheet" id="t6">
+  <h2 class="tema">Autoexamen <small>contesto en voz alta o en una hoja, y luego miro la respuesta</small></h2>
+  <div class="cols">
+    <div>
+      <details><summary>1. ¿Qué es un texto? Di las seis modalidades con el truco.</summary><div class="ans">Un mensaje con sentido completo en una situación comunicativa concreta, oral o escrito. DEP ADN: descripción, exposición, prescripción, argumentación, diálogo y narración.</div></details>
+      <details><summary>2. ¿Qué modalidad es? «Primero, dobla la hoja por la mitad y pliega los bordes hacia el centro».</summary><div class="ans">Prescripción: dice qué hacer y cómo (verbos en imperativo: dobla, pliega).</div></details>
+      <details><summary>3. ¿En qué se diferencian la exposición y la argumentación?</summary><div class="ans">La exposición informa con datos objetivos; la argumentación da una opinión y quiere convencer.</div></details>
+      <details><summary>4. ¿Qué es una narración y cuáles son sus cinco elementos?</summary><div class="ans">El relato de unos sucesos reales o imaginarios que les ocurren a unos personajes en un espacio y un tiempo. Elementos: narrador, personajes, acción, espacio y tiempo.</div></details>
+      <details><summary>5. «Aquella mañana, Lucía abrió la puerta y gritó: —¡Yo no he sido!». ¿Narrador interno o externo?</summary><div class="ans">Externo (3.ª persona: abrió, gritó). El «yo» está en el diálogo del personaje, no lo dice el narrador.</div></details>
+      <details><summary>6. ¿Qué diferencia hay entre protagonista y antagonista?</summary><div class="ans">El protagonista es el personaje más importante; el antagonista intenta impedir que logre su objetivo.</div></details>
+      <details><summary>7. Partes de la estructura narrativa. ¿Qué dos partes tiene el nudo?</summary><div class="ans">Planteamiento, nudo y desenlace. El nudo tiene el conflicto (el problema) y las acciones desencadenadas.</div></details>
+      <details><summary>8. ¿Qué es una descripción y qué estructura tiene?</summary><div class="ans">Un texto que explica cómo son personas, animales, objetos o paisajes. Introducción, características (con orden) y cierre.</div></details>
+      <details><summary>9. ¿Qué descripción usarías para la ficha técnica de una lavadora? ¿Y para tu plato favorito?</summary><div class="ans">Objetiva para la lavadora (datos sin valorar); subjetiva para el plato favorito (sensaciones y sentimientos).</div></details>
+    </div>
+    <div>
+      <details><summary>10. ¿Comparación o metáfora? a) «Sus manos eran dos témpanos». b) «Tenía las manos frías como el hielo».</summary><div class="ans">a) metáfora (sin «como»). b) comparación (con «como»).</div></details>
+      <details><summary>11. Reescribe sin repetir: «En la plaza hay una fuente que tiene peces y hay bancos».</summary><div class="ans">Por ejemplo: «En la plaza se alza una fuente con peces, rodeada de bancos».</div></details>
+      <details><summary>12. ¿Cuáles son las cinco fases del resumen? ¿Cómo se escribe una idea principal?</summary><div class="ans">Leer y subrayar, idea principal de cada párrafo, dividir en tres partes, tema y redactar. La idea principal va como frase nominal, sin verbos conjugados.</div></details>
+      <details><summary>13. Cuatro cosas que NO van en un resumen.</summary><div class="ans">Mi opinión, frases copiadas o diálogos, fechas y cifras exactas o anécdotas, y empezar con «Este texto trata de…».</div></details>
+      <details><summary>14. Pon tilde si hace falta: facilmente, comodamente, dimelo, dame, oido, cuentaselo, guitarra.</summary><div class="ans">fácilmente, cómodamente, dímelo, dame, oído, cuéntaselo, guitarra.</div></details>
+      <details><summary>15. ¿Llevan tilde? ruido, acuifero, construi, ciudad, casuistica. Elige: Yo no (se / sé) nada · Es para (tu / tú) hermano.</summary><div class="ans">ruido, acuífero, construí, ciudad, casuística (ui/iu siguen las reglas generales) · sé · tu</div></details>
+      <details><summary>16. Escribe: a) la palabra que significa «que no ofrece condiciones para vivir»; b) dos sinónimos de «obstinado»; c) qué significa «vigente».</summary><div class="ans">a) inhóspito · b) terco, tenaz · c) que está en vigor (actual, válido).</div></details>
+      <details><summary>17. ¿En qué se diferencian «actitud» y «aptitud»? ¿Y «halla» y «haya»?</summary><div class="ans">Actitud es la postura ante algo; aptitud, la capacidad. Halla es de «hallar» (encuentra); haya, de «haber».</div></details>
+    </div>
+  </div>
+  <p class="firma" style="margin-top:1.2em">¡Ánimo! Tres vueltas y el examen es una vuelta más ★</p>
+  <span class="pg">pág. 6</span>
+</section>
+
+</main>
+
+
+<script>
+(function(){
+  var V = [
+    [
+    "perspica[z]",
+    "Que tiene agudeza e ingenio para comprender las cosas con rapidez.",
+    "agudo, sagaz",
+    "Z final → plural perspicaces.",
+    1
+    ],
+    [
+    "[h]ip[é]r[b]ole",
+    "Figura retórica que consiste en exagerar aquello de lo que se habla.",
+    "exageración, ponderación",
+    "H inicial, b y tilde (esdrújula).",
+    1
+    ],
+    [
+    "desa[h]o[g]o",
+    "Alivio de una pena, un trabajo o una necesidad.",
+    "alivio, descanso",
+    "H intercalada: des + ahogo.",
+    1
+    ],
+    [
+    "ad[v]er[b]io",
+    "Categoría gramatical que modifica el significado del verbo, del adjetivo o de otro adverbio.",
+    "modificador, partícula",
+    "Primero v, después b.",
+    1
+    ],
+    [
+    "in[h][ó]spito",
+    "Que no ofrece condiciones agradables o de seguridad para vivir.",
+    "hostil, inhabitable",
+    "H intercalada y tilde (esdrújula).",
+    1
+    ],
+    [
+    "[y]a[c]imiento",
+    "Lugar donde se hallan naturalmente minerales, rocas o restos arqueológicos.",
+    "depósito, filón",
+    "De yacer: y inicial, c ante i.",
+    1
+    ],
+    [
+    "es[b]elto",
+    "Que tiene un cuerpo alto, delgado y de proporciones armoniosas.",
+    "delgado, estilizado",
+    "¡con b, no con v!.",
+    1
+    ],
+    [
+    "ur[g]en[c]ia",
+    "Cualidad de urgente, es decir, que necesita atención o solución inmediata.",
+    "emergencia, premura",
+    "Ge con g; -encia con c.",
+    1
+    ],
+    [
+    "apo[g]eo",
+    "Punto culminante o momento de mayor esplendor de algo.",
+    "culminación, esplendor",
+    "Ge con g, no con j.",
+    1
+    ],
+    [
+    "[v]a[ll]a",
+    "Cercado de tablas, estacas u otro material que delimita un terreno.",
+    "cercado, vallado",
+    "Valla (cerca) ≠ vaya (ir) ≠ baya (fruto).",
+    1
+    ],
+    [
+    "[v]islum[b]rar",
+    "Ver algo de forma confusa o a lo lejos, o intuirlo por indicios.",
+    "entrever, atisbar",
+    "V inicial; tras m, siempre b.",
+    1
+    ],
+    [
+    "e[s]par[c]ir",
+    "Extender o separar lo que estaba junto o amontonado.",
+    "dispersar, difundir",
+    "S, no x; verbos en -cir: con c.",
+    1
+    ],
+    [
+    "e[x]pl[í]cito",
+    "Dicho con claridad.",
+    "claro, expreso",
+    "Ex + pl → con x; esdrújula: tilde.",
+    2
+    ],
+    [
+    "[ps]ic[ó]logo",
+    "Profesional que estudia la mente y la conducta.",
+    "terapeuta, especialista",
+    "Psico- = mente: la p no suena, pero se escribe.",
+    2
+    ],
+    [
+    "[y]a[c]er",
+    "Estar tendido.",
+    "reposar, descansar",
+    "Y inicial; familia: yace, yacimiento.",
+    2
+    ],
+    [
+    "conser[j]e",
+    "Persona que cuida y vigila un edificio.",
+    "portero, vigilante",
+    "Acaba en -je → con j (garaje, viaje).",
+    2
+    ],
+    [
+    "e[x]traescolar",
+    "Que se hace fuera del horario de clases.",
+    "complementario, voluntario",
+    "Extra- (= fuera de) siempre con x.",
+    2
+    ],
+    [
+    "obstru[cc]i[ó]n",
+    "Hecho de impedir el paso.",
+    "bloqueo, atasco",
+    "Obstructor tiene -ct- → -cción; aguda en -n: tilde.",
+    2
+    ],
+    [
+    "e[x]i[g]ir",
+    "Pedir con fuerza algo a lo que se tiene derecho.",
+    "reclamar, demandar",
+    "Verbos en -gir con g; pero: exijo, exija.",
+    2
+    ],
+    [
+    "co[h]esi[ó]n",
+    "Unión fuerte entre las partes.",
+    "unión, adhesión",
+    "H intercalada, como adhesión.",
+    2
+    ],
+    [
+    "[o]quedad",
+    "Espacio hueco en una superficie.",
+    "hueco, cavidad",
+    "¡trampa! hueco lleva h, oquedad NO.",
+    2
+    ],
+    [
+    "bu[h]ardilla",
+    "Habitación en el último piso, bajo el tejado.",
+    "desván, ático",
+    "Bu- con b; h intercalada; -illa con ll.",
+    2
+    ],
+    [
+    "atra[y]ente",
+    "Que atrae.",
+    "atractivo, seductor",
+    "De atraer: y, como en atrayendo.",
+    2
+    ],
+    [
+    "in[v]ersi[ó]n",
+    "Dinero que se pone en un negocio para ganar más.",
+    "desembolso, aportación",
+    "N + v; -sión porque existe inversor.",
+    2
+    ],
+    [
+    "[h]onesto",
+    "Que actúa con rectitud y sinceridad.",
+    "honrado, íntegro",
+    "H inicial, como honrado y honor.",
+    3
+    ],
+    [
+    "[h]a[ll]a",
+    "Forma del verbo «hallar».",
+    "encuentra, descubre",
+    "Halla (hallar) ≠ haya (haber) ≠ aya (niñera).",
+    3
+    ],
+    [
+    "re[h]usar",
+    "No aceptar algo.",
+    "rechazar, declinar",
+    "H intercalada; sin tilde, pero rehúso.",
+    3
+    ],
+    [
+    "a[v]er[í]a",
+    "Daño que impide que una máquina funcione.",
+    "fallo, desperfecto",
+    "Con v; tilde en la í (hiato).",
+    3
+    ],
+    [
+    "e[s]qui[v]ar",
+    "Evitar algo con habilidad.",
+    "eludir, sortear",
+    "Es-, no ex-; después, v.",
+    3
+    ],
+    [
+    "ra[y]ado",
+    "Con rayas.",
+    "listado, marcado",
+    "Rayado (rayas) ≠ rallado (rallar queso).",
+    3
+    ],
+    [
+    "o[b]stinado",
+    "Que se mantiene firme en una idea.",
+    "terco, tenaz",
+    "Obs- con b.",
+    3
+    ],
+    [
+    "corre[g]ir",
+    "Quitar los errores de algo.",
+    "rectificar, enmendar",
+    "Verbos en -gir con g; pero: corrijo, corrija.",
+    3
+    ],
+    [
+    "[v]i[g]ente",
+    "Que está en vigor.",
+    "actual, válido",
+    "V, como vigor; -gente con g.",
+    3
+    ],
+    [
+    "a[ct]itud",
+    "Postura o disposición de ánimo ante algo.",
+    "postura, talante",
+    "Actitud (postura) ≠ aptitud (capacidad).",
+    3
+    ],
+    [
+    "a[b]stenerse",
+    "Privarse voluntariamente de hacer algo.",
+    "privarse, renunciar",
+    "Abs- con b.",
+    3
+    ],
+    [
+    "estr[é]s",
+    "Tensión nerviosa por exceso de trabajo o de preocupaciones.",
+    "agobio, tensión",
+    "Aguda acabada en -s: lleva tilde.",
+    3
+    ]];
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function mark(w){return esc(w).replace(/\[([^\]]+)\]/g,"<em>$1</em>");}
+  var box=document.getElementById("voc"), h="";
+  V.forEach(function(v,i){
+    h+='<article class="vcard" tabindex="0"><span class="vnum">'+(i+1)+'</span>'+
+       '<div class="vword">'+mark(v[0])+'</div>'+
+       '<div class="vorig">semana '+v[4]+'</div>'+
+       '<p class="vsig">'+esc(v[1])+'</p>'+
+       '<div class="vsyn">= '+esc(v[2])+'</div>'+
+       '<div class="vtip">→ '+esc(v[3])+'</div></article>';
+  });
+  box.innerHTML=h;
+  box.addEventListener("click",function(e){var c=e.target.closest(".vcard");if(c)c.classList.toggle("ver");});
+  box.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("vcard")){e.preventDefault();e.target.classList.toggle("ver");}});
+  function tog(btn,cls,other,ocls){
+    btn.addEventListener("click",function(){
+      var on=btn.getAttribute("aria-pressed")!=="true";
+      btn.setAttribute("aria-pressed",on?"true":"false");
+      box.classList.toggle(cls,on);
+      if(on){other.setAttribute("aria-pressed","false");box.classList.remove(ocls);}
+      Array.prototype.forEach.call(box.querySelectorAll(".ver"),function(c){c.classList.remove("ver");});
+    });
+  }
+  var b1=document.getElementById("btnSig"), b2=document.getElementById("btnWord");
+  tog(b1,"hide-sig",b2,"hide-word"); tog(b2,"hide-word",b1,"hide-sig");
+  var bp=document.getElementById("btnPrint");
+  if(bp)bp.addEventListener("click",function(){try{window.print();}catch(e){}});
+  var opened=[];
+  window.addEventListener("beforeprint",function(){opened=[];Array.prototype.forEach.call(document.querySelectorAll("details:not([open])"),function(d){d.open=true;opened.push(d);});});
+  window.addEventListener("afterprint",function(){opened.forEach(function(d){d.open=false;});});
+  // checklist recordada en este navegador
+  var KEY="apuntes1eso_entra_2";
+  var st={}; try{st=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){st={};}
+  Array.prototype.forEach.call(document.querySelectorAll("#entra input"),function(cb){
+    cb.checked=!!st[cb.id];
+    cb.addEventListener("change",function(){st[cb.id]=cb.checked;try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}});
+  });
+})();
+</script>
+<a id="volverPanel" href="../../../01_ESO/index.html" title="Volver al panel de recursos" style="position:fixed;left:8px;bottom:8px;z-index:2147483647;font:600 13px/1 system-ui,Arial,sans-serif;padding:7px 10px;border-radius:999px;background:rgba(20,28,48,.72);color:#fff;text-decoration:none;opacity:.6;box-shadow:0 1px 4px rgba(0,0,0,.25)" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.6" onclick="var u=this.href,p=null;try{var m=u.split('?')[0].match(/([^\/]+)\/(index\.html)?$/);p=m&amp;&amp;localStorage.getItem('panel:'+m[1])}catch(e){}if(p)u=p;if((window.opener&amp;&amp;!window.opener.closed)||history.length===1){try{window.opener&amp;&amp;window.opener.focus();window.close()}catch(e){}setTimeout(function(){location.href=u},300);return false}if(p&amp;&amp;document.referrer&amp;&amp;document.referrer.split('#')[0]===p&amp;&amp;history.length&gt;1){history.back();return false}location.href=u;return false">⌂ Panel</a><style>@media print{#volverPanel{display:none!important}}</style>
