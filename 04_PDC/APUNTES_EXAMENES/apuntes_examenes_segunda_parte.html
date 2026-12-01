@@ -152,7 +152,7 @@ details .ans{font-family:var(--f-note);font-size:1.4rem;line-height:1.2;color:va
   .fecha{right:14px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@page{size:A4;margin:0}
+@page{size:A4;margin:9mm 9mm 12mm;@top-center{content:"\00a0"}@bottom-center{content:counter(page) "/" counter(pages);font:10pt/1 Arial,sans-serif;color:#555}}
 @media print{
   html,body{background:#fff}
   body{padding:0!important;font-size:8.8pt;line-height:1.24}
@@ -240,19 +240,17 @@ table.mini td{padding:3px 8px}
 .tc p{margin:0}
 .flow .n{overflow-wrap:anywhere}
 @media print{
-  body{padding:0!important}
-  .stack{gap:0}
-  .sheet{break-before:page;min-height:288mm;padding:7mm 8mm 8mm 16mm!important;border-radius:0}
-  .sheet:has(.materia){padding-top:9mm!important}
-  .sheet:first-child{break-before:auto}
-  .sheet::before{left:12mm}
-  .materia{left:18mm}
-  .pg{display:block!important;right:8mm;bottom:3mm;font-size:10pt}
+  .sheet{padding:4mm 5mm 5mm 14mm!important}
+  .sheet:has(.materia){padding-top:8mm!important}
+  .materia{left:16mm}
+  .stack{gap:3mm}
   .tec{gap:2.5mm;grid-template-columns:repeat(4,1fr)}
   .tc{padding:1.5mm 2.5mm;transform:none!important}
   .tc h4{font-size:11pt}
   .tc .ti{font-size:11pt;top:1mm;right:2mm}
-  .tc,.texto,.post{break-inside:avoid}
+  .hd{break-inside:avoid}
+  .tc,.texto,.post,.box,table,tr,.flow,details{break-inside:avoid}
+  h2.tema,h3,h4{break-after:avoid}
 }
 </style>
 
@@ -264,641 +262,587 @@ table.mini td{padding:3px 8px}
 </svg>
 
 <main class="stack">
-
 <!-- ===================== PORTADA ===================== -->
 <section class="sheet" id="portada">
-  <div class="printbar"><p class="note blue" style="margin:0">Ámbito lingüístico e social · 3.º ESO PDC</p><button class="btn printbtn" type="button" id="btnPrint">Imprimir os apuntes</button><span></span></div>
-  <h1 class="cover-title">Apuntes de repaso <span>· 2.ª parte</span></h1>
-  <div class="row" style="margin:.4em 0 1em">
-    <span class="stamp" style="font-size:1.15rem">1.º EXAME: castelán + xeografía</span>
-    <span class="stamp" style="font-size:1.15rem;transform:rotate(3deg)">2.º EXAME: galego + historia</span>
-    <span class="note tilt">empezo unha semana antes <svg class="arr"><use href="#ar"/></svg> un pouco cada día</span>
-  </div>
-
-  <div class="cols">
-    <div>
-      <h3 style="margin-top:.2em">Que entra?</h3>
-      <p class="note green" style="margin:0 0 .3em">(vou marcando cando xa o sei)</p>
-      <ul class="check index" id="entra">
-        <li class="blk"><span class="note red">1.º exame: castelán e xeografía</span></li>
-        <li><input type="checkbox" id="e1"><label for="e1"><span class="tag t-cas">Castellano</span> <a href="#c1">Las relaciones semánticas</a></label></li>
-        <li><input type="checkbox" id="e2"><label for="e2"><span class="tag t-cas">Castellano</span> <a href="#c2">La literatura, un acto de comunicación</a> (géneros, tópicos y figuras)</label></li>
-        <li><input type="checkbox" id="e3"><label for="e3"><span class="tag t-cas">Castellano</span> <a href="#c3">El Siglo de Oro: Renacimiento y Barroco</a></label></li>
-        <li><input type="checkbox" id="e4"><label for="e4"><span class="tag t-cas">Castellano</span> <a href="#c4">Vocabulario 2: 12 palabras</a></label></li>
-        <li><input type="checkbox" id="e5"><label for="e5"><span class="tag t-xeo">Xeografía</span> <a href="#x1">A actividade económica</a></label></li>
-        <li><input type="checkbox" id="e6"><label for="e6"><span class="tag t-xeo">Xeografía</span> <a href="#x2">Os sistemas económicos</a></label></li>
-        <li><input type="checkbox" id="e7"><label for="e7"><span class="tag t-xeo">Xeografía</span> <a href="#x3">O desenvolvemento sostible</a></label></li>
-        <li class="blk"><span class="note red">2.º exame: galego e historia</span></li>
-        <li><input type="checkbox" id="e8"><label for="e8"><span class="tag t-gal">Galego</span> <a href="#g1">A formación de palabras</a></label></li>
-        <li><input type="checkbox" id="e9"><label for="e9"><span class="tag t-gal">Galego</span> <a href="#g2">Galicia na Idade Media</a></label></li>
-        <li><input type="checkbox" id="e10"><label for="e10"><span class="tag t-gal">Galego</span> <a href="#g3">A lírica medieval e a cantiga de amor</a></label></li>
-        <li><input type="checkbox" id="e11"><label for="e11"><span class="tag t-his">Historia</span> <a href="#h1">A arte renacentista</a> (orixe e Quattrocento)</label></li>
-        <li><input type="checkbox" id="e12"><label for="e12"><span class="tag t-his">Historia</span> <a href="#h2">O Cinquecento</a></label></li>
-        <li class="blk"><span class="note red">e ao final…</span></li>
-        <li><input type="checkbox" id="e13"><label for="e13"><a href="#aut">Autoexame</a> dos dous exames</label></li>
-      </ul>
-    </div>
-    <div>
-      <h3 style="margin-top:.2em">Antes de empezar</h3>
-      <p>Na seguinte folla tes <a href="#tec" style="color:var(--red)"><b>as técnicas de estudo</b></a> e o plan para a semana anterior a cada exame. Léea primeiro: non se trata de estudar máis horas, senón de estudar mellor.</p>
-      <div class="box red">
-        <h4 style="margin-top:0;color:var(--red)">Cada materia na súa lingua</h4>
-        <p><b>Lengua castellana</b> está en castelán; <b>Xeografía</b>, <b>Lingua galega</b> e <b>Historia</b>, en galego, como nas presentacións.</p>
-      </div>
-      <div class="box green">
-        <h4 style="margin-top:0">Tamén tes…</h4>
-        <ul class="dash"><li>os <b>esquemas da segunda parte</b> no panel (🗺️), para copiar e repasar;</li><li>os <b>boletíns</b> de cada tema, cos exercicios feitos en clase;</li><li>os <b>modelos de exame</b>, para ensaiar con reloxo.</li></ul>
-      </div>
-    </div>
-  </div>
-
-  <div class="post" style="max-width:none">
-    <h4>Como uso estes apuntes</h4>
-    <p><span class="hy">Amarelo</span> = idea clave · <span class="hg">verde</span> = exemplo · <span class="hp">rosa</span> = palabra técnica que teño que usar no exame · <span class="red note" style="font-size:1.25rem">boli vermello</span> = trucos e avisos do profe. O que está en <span class="stamp" style="font-size:.75rem">OLLO!</span> é o que máis se confunde.</p>
-  </div>
-  <span class="pg">páx. 0</span>
+<div class="printbar"><p class="note blue" style="margin:0">Ámbito lingüístico e social · 3.º ESO PDC</p><button class="btn printbtn" id="btnPrint" type="button">Imprimir os apuntes</button><span></span></div>
+<h1 class="cover-title">Apuntes de repaso <span>· 2.ª parte</span></h1>
+<div class="row" style="margin:.4em 0 1em">
+<span class="stamp" style="font-size:1.15rem">1.º EXAME: castelán + xeografía</span>
+<span class="stamp" style="font-size:1.15rem;transform:rotate(3deg)">2.º EXAME: galego + historia</span>
+<span class="note tilt">empezo unha semana antes <svg class="arr"><use href="#ar"></use></svg> un pouco cada día</span>
+</div>
+<div class="cols">
+<div>
+<h3 style="margin-top:.2em">Que entra?</h3>
+<p class="note green" style="margin:0 0 .3em">(vou marcando cando xa o sei)</p>
+<ul class="check index" id="entra">
+<li class="blk"><span class="note red">1.º exame: castelán e xeografía</span></li>
+<li><input id="e1" type="checkbox"/><label for="e1"><span class="tag t-cas">Castellano</span> <a href="#c1">Las relaciones semánticas</a></label></li>
+<li><input id="e2" type="checkbox"/><label for="e2"><span class="tag t-cas">Castellano</span> <a href="#c2">La literatura, un acto de comunicación</a> (géneros, tópicos y figuras)</label></li>
+<li><input id="e3" type="checkbox"/><label for="e3"><span class="tag t-cas">Castellano</span> <a href="#c3">El Siglo de Oro: Renacimiento y Barroco</a></label></li>
+<li><input id="e4" type="checkbox"/><label for="e4"><span class="tag t-cas">Castellano</span> <a href="#c4">Vocabulario 2: 12 palabras</a></label></li>
+<li><input id="e5" type="checkbox"/><label for="e5"><span class="tag t-xeo">Xeografía</span> <a href="#x1">A actividade económica</a></label></li>
+<li><input id="e6" type="checkbox"/><label for="e6"><span class="tag t-xeo">Xeografía</span> <a href="#x2">Os sistemas económicos</a></label></li>
+<li><input id="e7" type="checkbox"/><label for="e7"><span class="tag t-xeo">Xeografía</span> <a href="#x3">O desenvolvemento sostible</a></label></li>
+<li class="blk"><span class="note red">2.º exame: galego e historia</span></li>
+<li><input id="e8" type="checkbox"/><label for="e8"><span class="tag t-gal">Galego</span> <a href="#g1">A formación de palabras</a></label></li>
+<li><input id="e9" type="checkbox"/><label for="e9"><span class="tag t-gal">Galego</span> <a href="#g2">Galicia na Idade Media</a></label></li>
+<li><input id="e10" type="checkbox"/><label for="e10"><span class="tag t-gal">Galego</span> <a href="#g3">A lírica medieval e a cantiga de amor</a></label></li>
+<li><input id="e11" type="checkbox"/><label for="e11"><span class="tag t-his">Historia</span> <a href="#h1">A arte renacentista</a> (orixe e Quattrocento)</label></li>
+<li><input id="e12" type="checkbox"/><label for="e12"><span class="tag t-his">Historia</span> <a href="#h2">O Cinquecento</a></label></li>
+<li class="blk"><span class="note red">e ao final…</span></li>
+<li><input id="e13" type="checkbox"/><label for="e13"><a href="#aut">Autoexame</a> dos dous exames</label></li>
+</ul>
+</div>
+<div>
+<h3 style="margin-top:.2em">Antes de empezar</h3>
+<p>Na seguinte folla tes <a href="#tec" style="color:var(--red)"><b>as técnicas de estudo</b></a> e o plan para a semana anterior a cada exame. Léea primeiro: non se trata de estudar máis horas, senón de estudar mellor.</p>
+<div class="box red">
+<h4 style="margin-top:0;color:var(--red)">Cada materia na súa lingua</h4>
+<p><b>Lengua castellana</b> está en castelán; <b>Xeografía</b>, <b>Lingua galega</b> e <b>Historia</b>, en galego, como nas presentacións.</p>
+</div>
+<div class="box green">
+<h4 style="margin-top:0">Tamén tes…</h4>
+<ul class="dash"><li>os <b>esquemas da segunda parte</b> no panel (🗺️), para copiar e repasar;</li><li>os <b>boletíns</b> de cada tema, cos exercicios feitos en clase;</li><li>os <b>modelos de exame</b>, para ensaiar con reloxo.</li></ul>
+</div>
+</div>
+</div>
+<div class="post" style="max-width:none">
+<h4>Como uso estes apuntes</h4>
+<p><span class="hy">Amarelo</span> = idea clave · <span class="hg">verde</span> = exemplo · <span class="hp">rosa</span> = palabra técnica que teño que usar no exame · <span class="red note" style="font-size:1.25rem">boli vermello</span> = trucos e avisos do profe. O que está en <span class="stamp" style="font-size:.75rem">OLLO!</span> é o que máis se confunde.</p>
+</div>
+<span class="pg">páx. 0</span>
 </section>
-
 <!-- ===================== TÉCNICAS ===================== -->
 <section class="sheet" id="tec">
-  <h2 class="tema">Unha semana antes: así estudo <small>técnicas que funcionan (e outras que só o parecen)</small></h2>
-  <p><span class="stamp">OLLO!</span> <span class="note">Ler e reler os apuntes dá a sensación de que xa o sei, pero esquécese axiña. O que de verdade funciona é <u>obrigar o cerebro a lembrar</u>.</span></p>
+<div class="hd"><h2 class="tema">Unha semana antes: así estudo <small>técnicas que funcionan (e outras que só o parecen)</small></h2><p><span class="stamp">OLLO!</span> <span class="note">Ler e reler os apuntes dá a sensación de que xa o sei, pero esquécese axiña. O que de verdade funciona é <u>obrigar o cerebro a lembrar</u>.</span></p></div>
 
-  <div class="tec">
-    <div class="tc"><span class="ti">🧠</span><h4>1. Lembro sen mirar</h4><p>Leo un apartado, <span class="hy">pecho os apuntes</span> e escribo ou digo todo o que lembro. Despois comparo e completo en <span class="red">vermello</span> o que faltaba.</p></div>
-    <div class="tc"><span class="ti">📅</span><h4>2. Repaso espaciado</h4><p>Mellor <span class="hy">30 minutos cada día</span> ca tres horas o último día. Volvo a cada tema dúas ou tres veces na semana, deixando días polo medio.</p></div>
-    <div class="tc"><span class="ti">🗺️</span><h4>3. O esquema en branco</h4><p>Nunha folla baleira debuxo <span class="hy">de memoria</span> o esquema dun tema. Despois comparo co esquema da clase e marco o que esquecín.</p></div>
-    <div class="tc"><span class="ti">🗣️</span><h4>4. Explícallo a alguén</h4><p>Se llo podo explicar <span class="hy">coas miñas palabras</span> a alguén da casa, é que o entendo. Se me atasco, aí está o que teño que repasar.</p></div>
-    <div class="tc"><span class="ti">🃏</span><h4>5. Tarxetas</h4><p>Para o vocabulario, as datas, os autores e as obras: pregunta por un lado e resposta polo outro. <span class="hy">As que fallo volven</span> ao montón.</p></div>
-    <div class="tc"><span class="ti">⏱️</span><h4>6. Ensaio con reloxo</h4><p>Fago o <span class="hy">modelo de exame</span> en 50 minutos, sen mirar, e corríxoo eu. Escribir as redaccións de verdade é a mellor práctica.</p></div>
-    <div class="tc"><span class="ti">❌</span><h4>7. A miña lista de fallos</h4><p>Apunto cada erro do autoexame ou do modelo. Ao día seguinte <span class="hy">empezo por ela</span>: é o que máis nota sobe.</p></div>
-    <div class="tc"><span class="ti">🍅</span><h4>8. Bloques de 25 minutos</h4><p>25 minutos concentrado e <span class="hy">sen móbil</span> (noutro cuarto) + 5 de descanso. Cada catro bloques, un descanso longo.</p></div>
-  </div>
+<div class="tec">
+<div class="tc"><span class="ti">🧠</span><h4>1. Lembro sen mirar</h4><p>Leo un apartado, <span class="hy">pecho os apuntes</span> e escribo ou digo todo o que lembro. Despois comparo e completo en <span class="red">vermello</span> o que faltaba.</p></div>
+<div class="tc"><span class="ti">📅</span><h4>2. Repaso espaciado</h4><p>Mellor <span class="hy">30 minutos cada día</span> ca tres horas o último día. Volvo a cada tema dúas ou tres veces na semana, deixando días polo medio.</p></div>
+<div class="tc"><span class="ti">🗺️</span><h4>3. O esquema en branco</h4><p>Nunha folla baleira debuxo <span class="hy">de memoria</span> o esquema dun tema. Despois comparo co esquema da clase e marco o que esquecín.</p></div>
+<div class="tc"><span class="ti">🗣️</span><h4>4. Explícallo a alguén</h4><p>Se llo podo explicar <span class="hy">coas miñas palabras</span> a alguén da casa, é que o entendo. Se me atasco, aí está o que teño que repasar.</p></div>
+<div class="tc"><span class="ti">🃏</span><h4>5. Tarxetas</h4><p>Para o vocabulario, as datas, os autores e as obras: pregunta por un lado e resposta polo outro. <span class="hy">As que fallo volven</span> ao montón.</p></div>
+<div class="tc"><span class="ti">⏱️</span><h4>6. Ensaio con reloxo</h4><p>Fago o <span class="hy">modelo de exame</span> en 50 minutos, sen mirar, e corríxoo eu. Escribir as redaccións de verdade é a mellor práctica.</p></div>
+<div class="tc"><span class="ti">❌</span><h4>7. A miña lista de fallos</h4><p>Apunto cada erro do autoexame ou do modelo. Ao día seguinte <span class="hy">empezo por ela</span>: é o que máis nota sobe.</p></div>
+<div class="tc"><span class="ti">🍅</span><h4>8. Bloques de 25 minutos</h4><p>25 minutos concentrado e <span class="hy">sen móbil</span> (noutro cuarto) + 5 de descanso. Cada catro bloques, un descanso longo.</p></div>
+</div>
+<div class="hd"><h3>A miña semana antes de cada exame</h3><div class="tw"><table class="plan">
+<tr><th style="width:8.5em">Cando</th><th>1.º exame: castelán + xeografía</th><th>2.º exame: galego + historia</th></tr>
+<tr class="r0"><td colspan="3"><b>Aprendo</b> (entender, subliñar e facer os meus esquemas)</td></tr>
+<tr><td>Faltan 7 días</td><td>Relaciones semánticas + tarxetas do vocabulario</td><td>A formación de palabras</td></tr>
+<tr><td>Faltan 6 días</td><td>La literatura: elementos, géneros, tópicos y figuras</td><td>Galicia na Idade Media</td></tr>
+<tr><td>Faltan 5 días</td><td>El Siglo de Oro</td><td>A lírica medieval e a cantiga de amor</td></tr>
+<tr><td>Faltan 4 días</td><td>Xeografía: actividade económica e sistemas</td><td>A arte renacentista: orixe e Quattrocento</td></tr>
+<tr class="r1"><td colspan="3"><b>Repaso</b> (primeiro sen mirar; despois comprobo)</td></tr>
+<tr><td>Faltan 3 días</td><td>Desenvolvemento sostible + esquemas en branco de todo + ditado</td><td>O Cinquecento + tarxetas de obras e autores</td></tr>
+<tr><td>Faltan 2 días</td><td colspan="2"><b>Modelo de exame</b> con reloxo e corríxoo. Apunto os meus fallos.</td></tr>
+<tr class="r2"><td colspan="3"><b>Último repaso</b> (lixeiro)</td></tr>
+<tr><td>O día antes</td><td colspan="2">Autoexame da última folla + a miña lista de fallos + tarxetas que aínda fallo. E a durmir cedo!</td></tr>
+</table></div></div>
 
-  <h3>A miña semana antes de cada exame</h3>
-  <div class="tw"><table class="plan">
-    <tr><th style="width:8.5em">Cando</th><th>1.º exame: castelán + xeografía</th><th>2.º exame: galego + historia</th></tr>
-    <tr class="r0"><td colspan="3"><b>Aprendo</b> (entender, subliñar e facer os meus esquemas)</td></tr>
-    <tr><td>Faltan 7 días</td><td>Relaciones semánticas + tarxetas do vocabulario</td><td>A formación de palabras</td></tr>
-    <tr><td>Faltan 6 días</td><td>La literatura: elementos, géneros, tópicos y figuras</td><td>Galicia na Idade Media</td></tr>
-    <tr><td>Faltan 5 días</td><td>El Siglo de Oro</td><td>A lírica medieval e a cantiga de amor</td></tr>
-    <tr><td>Faltan 4 días</td><td>Xeografía: actividade económica e sistemas</td><td>A arte renacentista: orixe e Quattrocento</td></tr>
-    <tr class="r1"><td colspan="3"><b>Repaso</b> (primeiro sen mirar; despois comprobo)</td></tr>
-    <tr><td>Faltan 3 días</td><td>Desenvolvemento sostible + esquemas en branco de todo + ditado</td><td>O Cinquecento + tarxetas de obras e autores</td></tr>
-    <tr><td>Faltan 2 días</td><td colspan="2"><b>Modelo de exame</b> con reloxo e corríxoo. Apunto os meus fallos.</td></tr>
-    <tr class="r2"><td colspan="3"><b>Último repaso</b> (lixeiro)</td></tr>
-    <tr><td>O día antes</td><td colspan="2">Autoexame da última folla + a miña lista de fallos + tarxetas que aínda fallo. E a durmir cedo!</td></tr>
-  </table></div>
-  <p class="note blue" style="font-size:1.3rem">Durmir ben non é perder o tempo: mentres durmo, o cerebro garda o que estudei. Estudar toda a noite antes do exame fai que esqueza máis.</p>
-  <span class="pg">páx. 1</span>
+<p class="note blue" style="font-size:1.3rem">Durmir ben non é perder o tempo: mentres durmo, o cerebro garda o que estudei. Estudar toda a noite antes do exame fai que esqueza máis.</p>
+<span class="pg">páx. 1</span>
 </section>
-
 <!-- ===================== CASTELLANO 1: RELACIONES SEMÁNTICAS ===================== -->
-<section class="sheet brk" id="c1">
-  <span class="materia t-cas">Lengua Castellana</span>
-  <h2 class="tema">Las relaciones semánticas <small>el significado de las palabras</small></h2>
+<section class="sheet" id="c1">
+<div class="hd"><span class="materia t-cas">Lengua Castellana</span><h2 class="tema">Las relaciones semánticas <small>el significado de las palabras</small></h2><div class="cols">
+<div class="box">
+<h4 style="margin-top:0">SIGNIFICANTE</h4>
+<p>La <span class="hy">forma</span>: cómo suena o cómo se escribe la palabra.</p>
+<p><span class="hg">s + i + ll + ó + n</span></p>
+</div>
+<div class="box red">
+<h4 style="margin-top:0;color:var(--red)">SIGNIFICADO</h4>
+<p>Lo que <span class="hy">quiere decir</span>. Está formado por unidades mínimas de significado: los <span class="hp">semas</span>.</p>
+<p><span class="hg">sillón = «asiento» + «con respaldo» + «con brazos» + «para una persona»</span></p>
+</div>
+</div></div>
 
-  <div class="cols">
-    <div class="box">
-      <h4 style="margin-top:0">SIGNIFICANTE</h4>
-      <p>La <span class="hy">forma</span>: cómo suena o cómo se escribe la palabra.</p>
-      <p><span class="hg">s + i + ll + ó + n</span></p>
-    </div>
-    <div class="box red">
-      <h4 style="margin-top:0;color:var(--red)">SIGNIFICADO</h4>
-      <p>Lo que <span class="hy">quiere decir</span>. Está formado por unidades mínimas de significado: los <span class="hp">semas</span>.</p>
-      <p><span class="hg">sillón = «asiento» + «con respaldo» + «con brazos» + «para una persona»</span></p>
-    </div>
-  </div>
 
-  <div class="tw"><table>
-    <tr><th>Relación</th><th>Qué es</th><th>Ejemplos</th></tr>
-    <tr><td colspan="3" style="background:rgba(189,228,255,.4)"><b>🟰 El mismo significante</b> (una sola forma)</td></tr>
-    <tr><td><b>Monosemia</b></td><td>Un significante → <span class="hy">un solo significado</span>.</td><td><span class="hg">hematíes, ecuación, termómetro, oxígeno</span></td></tr>
-    <tr><td><b>Polisemia</b></td><td>Un significante → <span class="hy">varios significados</span>. Es <u>una sola palabra</u>: una entrada en el diccionario.</td><td><span class="hg">planta (vegetal / piso) · pendiente (cuesta / joya) · ratón (animal / del ordenador)</span></td></tr>
-    <tr><td><b>Homonimia</b></td><td>Coinciden los significantes, pero son <u>palabras distintas</u>: entradas diferentes en el diccionario.<br>· <b>Homófonas</b>: suenan igual y se escriben distinto.<br>· <b>Homógrafas</b>: se escriben igual.</td><td>Homófonas: <span class="hg">vaca / baca · bello / vello · tubo / tuvo</span><br>Homógrafas: <span class="hg">vino (bebida / de venir) · llama (fuego / animal / de llamar)</span></td></tr>
-    <tr><td colspan="3" style="background:rgba(255,196,226,.4)"><b>↔️ Significantes diferentes</b> (varias formas)</td></tr>
-    <tr><td><b>Sinonimia</b></td><td>Significados <span class="hy">parecidos</span>.</td><td><span class="hg">perro / can · alegre / contento · empezar / comenzar</span></td></tr>
-    <tr><td><b>Antonimia</b></td><td>Significados <span class="hy">opuestos</span>.</td><td><span class="hg">vivo / muerto · rico / pobre · rápido / lento</span></td></tr>
-  </table></div>
-
-  <p><span class="stamp">¡OJO!</span> <span class="note">¿Una palabra o dos? <u>Polisemia</u> = la misma palabra con varios significados (una entrada). <u>Homonimia</u> = dos palabras que se parecen por casualidad (dos entradas).</span></p>
-  <span class="pg">pág. 2</span>
+<div class="tw"><table>
+<tr><th>Relación</th><th>Qué es</th><th>Ejemplos</th></tr>
+<tr><td colspan="3" style="background:rgba(189,228,255,.4)"><b>🟰 El mismo significante</b> (una sola forma)</td></tr>
+<tr><td><b>Monosemia</b></td><td>Un significante → <span class="hy">un solo significado</span>.</td><td><span class="hg">hematíes, ecuación, termómetro, oxígeno</span></td></tr>
+<tr><td><b>Polisemia</b></td><td>Un significante → <span class="hy">varios significados</span>. Es <u>una sola palabra</u>: una entrada en el diccionario.</td><td><span class="hg">planta (vegetal / piso) · pendiente (cuesta / joya) · ratón (animal / del ordenador)</span></td></tr>
+<tr><td><b>Homonimia</b></td><td>Coinciden los significantes, pero son <u>palabras distintas</u>: entradas diferentes en el diccionario.<br/>· <b>Homófonas</b>: suenan igual y se escriben distinto.<br/>· <b>Homógrafas</b>: se escriben igual.</td><td>Homófonas: <span class="hg">vaca / baca · bello / vello · tubo / tuvo</span><br/>Homógrafas: <span class="hg">vino (bebida / de venir) · llama (fuego / animal / de llamar)</span></td></tr>
+<tr><td colspan="3" style="background:rgba(255,196,226,.4)"><b>↔️ Significantes diferentes</b> (varias formas)</td></tr>
+<tr><td><b>Sinonimia</b></td><td>Significados <span class="hy">parecidos</span>.</td><td><span class="hg">perro / can · alegre / contento · empezar / comenzar</span></td></tr>
+<tr><td><b>Antonimia</b></td><td>Significados <span class="hy">opuestos</span>.</td><td><span class="hg">vivo / muerto · rico / pobre · rápido / lento</span></td></tr>
+</table></div>
+<p><span class="stamp">¡OJO!</span> <span class="note">¿Una palabra o dos? <u>Polisemia</u> = la misma palabra con varios significados (una entrada). <u>Homonimia</u> = dos palabras que se parecen por casualidad (dos entradas).</span></p>
+<span class="pg">pág. 2</span>
 </section>
-
 <!-- ===================== CASTELLANO 2: LITERATURA ===================== -->
 <section class="sheet" id="c2">
-  <span class="materia t-cas">Lengua Castellana</span>
-  <h2 class="tema">La literatura, un acto de comunicación <small>mensajes que nos llegan desde hace más de 400 años</small></h2>
-  <div class="def">La <b>literatura</b> es el conjunto de obras escritas a lo largo de la historia. Son un <span class="hy">reflejo de su época</span> y, ante todo, un <span class="hy">acto de comunicación</span>.</div>
+<div class="hd"><span class="materia t-cas">Lengua Castellana</span><h2 class="tema">La literatura, un acto de comunicación <small>mensajes que nos llegan desde hace más de 400 años</small></h2><div class="def">La <b>literatura</b> es el conjunto de obras escritas a lo largo de la historia. Son un <span class="hy">reflejo de su época</span> y, ante todo, un <span class="hy">acto de comunicación</span>.</div></div>
 
-  <div class="flow">
-    <div class="n"><b>medieval</b>s. XI-XV</div><svg class="arr"><use href="#ar"/></svg>
-    <div class="n" style="border-color:var(--red);background:var(--post)"><b class="red">renacentista</b>s. XVI</div><svg class="arr"><use href="#ar"/></svg>
-    <div class="n" style="border-color:var(--red);background:var(--post)"><b class="red">barroca</b>s. XVII</div><svg class="arr"><use href="#ar"/></svg>
-    <div class="n"><b>neoclásica</b>s. XVIII</div><svg class="arr"><use href="#ar"/></svg>
-    <div class="n"><b>romántica</b>s. XIX</div>
-  </div>
-  <p class="note tilt">Renacimiento + Barroco = Siglo de Oro</p>
 
-  <h3>Los elementos de la comunicación literaria</h3>
-  <div class="tw"><table>
-    <tr><th>Elemento</th><th>Qué es</th><th>Ejemplo: el <i>Lazarillo</i></th></tr>
-    <tr><td><b>Emisor</b></td><td><b>Externo</b>: el escritor (a veces, anónimo). <b>Interno</b>: quien habla dentro del texto.</td><td>externo: anónimo · interno: Lázaro, que cuenta su vida</td></tr>
-    <tr><td><b>Receptor</b></td><td><b>Externo</b>: el lector, de cualquier época. <b>Interno</b>: a quien se dirige el texto.</td><td>externo: tú, que lo lees · interno: «Vuestra Merced»</td></tr>
-    <tr><td><b>Mensaje</b></td><td><span class="hp">Temas universales</span>, que interesan siempre: amor, muerte, paso del tiempo, soledad, Dios…</td><td>la vida difícil de un niño pobre</td></tr>
-    <tr><td><b>Código</b></td><td>La lengua usada de forma <span class="hy">artística</span>: ritmo, figuras literarias, palabras sugerentes.</td><td>el castellano del siglo XVI</td></tr>
-    <tr><td><b>Canal</b></td><td>Escrito (libro impreso o digital). El <b>teatro</b>, oral y visual.</td><td>un libro</td></tr>
-    <tr><td><b>Contexto</b></td><td>La <b>época</b> y la vida del autor: hay que conocerla para entender el texto.</td><td>la España pobre del siglo XVI</td></tr>
-  </table></div>
-  <p><span class="stamp">¡OJO!</span> <span class="note">El emisor interno no siempre es el autor: en el <i>Lazarillo</i> el autor es anónimo y quien cuenta es Lázaro.</span></p>
+<div class="flow">
+<div class="n"><b>medieval</b>s. XI-XV</div><svg class="arr"><use href="#ar"></use></svg>
+<div class="n" style="border-color:var(--red);background:var(--post)"><b class="red">renacentista</b>s. XVI</div><svg class="arr"><use href="#ar"></use></svg>
+<div class="n" style="border-color:var(--red);background:var(--post)"><b class="red">barroca</b>s. XVII</div><svg class="arr"><use href="#ar"></use></svg>
+<div class="n"><b>neoclásica</b>s. XVIII</div><svg class="arr"><use href="#ar"></use></svg>
+<div class="n"><b>romántica</b>s. XIX</div>
+</div>
+<p class="note tilt">Renacimiento + Barroco = Siglo de Oro</p>
+<div class="hd"><h3>Los elementos de la comunicación literaria</h3><div class="tw"><table>
+<tr><th>Elemento</th><th>Qué es</th><th>Ejemplo: el <i>Lazarillo</i></th></tr>
+<tr><td><b>Emisor</b></td><td><b>Externo</b>: el escritor (a veces, anónimo). <b>Interno</b>: quien habla dentro del texto.</td><td>externo: anónimo · interno: Lázaro, que cuenta su vida</td></tr>
+<tr><td><b>Receptor</b></td><td><b>Externo</b>: el lector, de cualquier época. <b>Interno</b>: a quien se dirige el texto.</td><td>externo: tú, que lo lees · interno: «Vuestra Merced»</td></tr>
+<tr><td><b>Mensaje</b></td><td><span class="hp">Temas universales</span>, que interesan siempre: amor, muerte, paso del tiempo, soledad, Dios…</td><td>la vida difícil de un niño pobre</td></tr>
+<tr><td><b>Código</b></td><td>La lengua usada de forma <span class="hy">artística</span>: ritmo, figuras literarias, palabras sugerentes.</td><td>el castellano del siglo XVI</td></tr>
+<tr><td><b>Canal</b></td><td>Escrito (libro impreso o digital). El <b>teatro</b>, oral y visual.</td><td>un libro</td></tr>
+<tr><td><b>Contexto</b></td><td>La <b>época</b> y la vida del autor: hay que conocerla para entender el texto.</td><td>la España pobre del siglo XVI</td></tr>
+</table></div></div>
 
-  <div class="cols">
-    <div class="box">
-      <h4 style="margin-top:0">Los géneros literarios</h4>
-      <ul class="dash">
-        <li><b>Narrativo</b>: se <span class="hy">cuentan hechos</span>.</li>
-        <li><b>Lírico</b>: se <span class="hy">expresan sentimientos</span>.</li>
-        <li><b>Dramático</b>: <span class="hy">hablan los personajes</span> (teatro).</li>
-      </ul>
-      <p>Pueden estar escritos en <b>verso</b> o en <b>prosa</b>.</p>
-    </div>
-    <div class="box red">
-      <h4 style="margin-top:0;color:var(--red)">Los tópicos (en latín)</h4>
-      <ul class="dash">
-        <li><b>Carpe diem</b>: «aprovecha el día». <span class="hg">Disfruta de la juventud.</span></li>
-        <li><b>Tempus fugit</b>: «el tiempo huye». <span class="hg">La juventud se acaba.</span></li>
-        <li><b>Ubi sunt</b>: «¿dónde están?». <span class="hg">¿Qué fue de los del pasado?</span></li>
-      </ul>
-    </div>
-  </div>
+<p><span class="stamp">¡OJO!</span> <span class="note">El emisor interno no siempre es el autor: en el <i>Lazarillo</i> el autor es anónimo y quien cuenta es Lázaro.</span></p>
+<div class="cols">
+<div class="box">
+<h4 style="margin-top:0">Los géneros literarios</h4>
+<ul class="dash">
+<li><b>Narrativo</b>: se <span class="hy">cuentan hechos</span>.</li>
+<li><b>Lírico</b>: se <span class="hy">expresan sentimientos</span>.</li>
+<li><b>Dramático</b>: <span class="hy">hablan los personajes</span> (teatro).</li>
+</ul>
+<p>Pueden estar escritos en <b>verso</b> o en <b>prosa</b>.</p>
+</div>
+<div class="box red">
+<h4 style="margin-top:0;color:var(--red)">Los tópicos (en latín)</h4>
+<ul class="dash">
+<li><b>Carpe diem</b>: «aprovecha el día». <span class="hg">Disfruta de la juventud.</span></li>
+<li><b>Tempus fugit</b>: «el tiempo huye». <span class="hg">La juventud se acaba.</span></li>
+<li><b>Ubi sunt</b>: «¿dónde están?». <span class="hg">¿Qué fue de los del pasado?</span></li>
+</ul>
+</div>
+</div>
+<div class="hd"><h3>Las figuras literarias: la caja de herramientas</h3><div class="tw"><table>
+<tr><th>Semánticas (juegan con el significado)</th><th>Sintácticas (juegan con el orden)</th></tr>
+<tr><td>
+<b>metáfora</b>: llama a una cosa con el nombre de otra. <span class="hg">Tus dientes son perlas.</span><br/>
+<b>comparación</b>: relaciona dos cosas con <i>como</i>. <span class="hg">Blanco como la nieve.</span><br/>
+<b>personificación</b>: da rasgos humanos a cosas o animales. <span class="hg">El mar responde.</span><br/>
+<b>hipérbole</b>: exagera mucho. <span class="hg">Te lo he dicho un millón de veces.</span><br/>
+<b>antítesis</b>: enfrenta ideas contrarias. <span class="hg">Yo velo cuando tú duermes.</span><br/>
+<b>apóstrofe</b>: se dirige con emoción a alguien o algo. <span class="hg">¡Oh, mar!</span>
+</td><td>
+<b>hipérbaton</b>: cambia el orden normal. <span class="hg">Del salón en el ángulo oscuro.</span><br/>
+<b>paralelismo</b>: repite la misma estructura en varios versos.<br/>
+<b>anáfora</b>: repite una palabra al principio de varios versos. <span class="hg">Yo velo… / yo lloro…</span><br/>
+<b>enumeración</b>: acumula palabras seguidas. <span class="hg">Desmayarse, atreverse, estar furioso…</span>
+</td></tr>
+</table></div></div>
 
-  <h3>Las figuras literarias: la caja de herramientas</h3>
-  <div class="tw"><table>
-    <tr><th>Semánticas (juegan con el significado)</th><th>Sintácticas (juegan con el orden)</th></tr>
-    <tr><td>
-      <b>metáfora</b>: llama a una cosa con el nombre de otra. <span class="hg">Tus dientes son perlas.</span><br>
-      <b>comparación</b>: relaciona dos cosas con <i>como</i>. <span class="hg">Blanco como la nieve.</span><br>
-      <b>personificación</b>: da rasgos humanos a cosas o animales. <span class="hg">El mar responde.</span><br>
-      <b>hipérbole</b>: exagera mucho. <span class="hg">Te lo he dicho un millón de veces.</span><br>
-      <b>antítesis</b>: enfrenta ideas contrarias. <span class="hg">Yo velo cuando tú duermes.</span><br>
-      <b>apóstrofe</b>: se dirige con emoción a alguien o algo. <span class="hg">¡Oh, mar!</span>
-    </td><td>
-      <b>hipérbaton</b>: cambia el orden normal. <span class="hg">Del salón en el ángulo oscuro.</span><br>
-      <b>paralelismo</b>: repite la misma estructura en varios versos.<br>
-      <b>anáfora</b>: repite una palabra al principio de varios versos. <span class="hg">Yo velo… / yo lloro…</span><br>
-      <b>enumeración</b>: acumula palabras seguidas. <span class="hg">Desmayarse, atreverse, estar furioso…</span>
-    </td></tr>
-  </table></div>
-  <span class="pg">pág. 3</span>
+<span class="pg">pág. 3</span>
 </section>
-
 <!-- ===================== CASTELLANO 3: SIGLO DE ORO ===================== -->
 <section class="sheet" id="c3">
-  <span class="materia t-cas">Lengua Castellana</span>
-  <h2 class="tema">El Siglo de Oro <small>esplendor de las artes y la literatura en los siglos XVI y XVII</small></h2>
-  <p>Aunque se llame «siglo», dura <span class="hy">casi doscientos años</span>: todo el siglo XVI y gran parte del XVII. Coincide con dos corrientes: el <b>Renacimiento</b> y el <b>Barroco</b>.</p>
+<div class="hd"><span class="materia t-cas">Lengua Castellana</span><h2 class="tema">El Siglo de Oro <small>esplendor de las artes y la literatura en los siglos XVI y XVII</small></h2><p>Aunque se llame «siglo», dura <span class="hy">casi doscientos años</span>: todo el siglo XVI y gran parte del XVII. Coincide con dos corrientes: el <b>Renacimiento</b> y el <b>Barroco</b>.</p></div>
 
-  <div class="flow">
-    <div class="n" style="background:#fff8cf"><b>Carlos I</b>1516-1556 · España imperial</div>
-    <div class="n" style="background:#fff8cf"><b>Felipe II</b>1556-1598 · empieza la decadencia</div>
-    <div class="n" style="background:#e5e9f3"><b>Felipe III</b>1598-1621 · validos</div>
-    <div class="n" style="background:#e5e9f3"><b>Felipe IV</b>1621-1665 · más guerras</div>
-    <div class="n" style="background:#e5e9f3"><b>Carlos II</b>1665-1700 · después, Felipe V</div>
-  </div>
 
-  <div class="tw"><table>
-    <tr><th style="width:7em"></th><th>☀️ RENACIMIENTO · siglo XVI</th><th>🌑 BARROCO · siglo XVII</th></tr>
-    <tr><td><b>Contexto</b></td><td><b>Carlos I</b>: conquista de América, España imperial, apertura y prosperidad (oro y plata de América).<br><b>Felipe II</b>: guerras muy caras, el país se cierra y <span class="hy">empieza la decadencia</span>. Contrarreforma: mucha literatura religiosa.</td><td><b>Felipe III, Felipe IV y Carlos II</b> no saben gobernar: mandan los <span class="hp">validos</span> (primeros ministros). Más guerras, país arruinado. <b>1700</b>: guerra de Sucesión → llegan los <b>Borbones</b> (Felipe V).</td></tr>
-    <tr><td><b>Sociedad</b></td><td>Monarquía autoritaria · nobleza con privilegios (no paga impuestos ni trabaja) e <b>hidalgos</b> pobres · <b>burguesía</b> rica que quiere ser noble · <b>Iglesia</b> e Inquisición (limpieza de sangre: cristianos viejos y cristianos nuevos) · pueblo pobre: mendigos y <b>pícaros</b>.</td><td>Fuerte <b>descenso de la población</b>: guerras, epidemias y <b>expulsión de los moriscos (1609)</b>. Decadencia económica: pobreza y miseria para la mayoría.</td></tr>
-    <tr><td><b>Visión</b></td><td><span class="hy">Optimismo</span>. <b>Antropocentrismo</b>: el ser humano en el centro (humanismo).</td><td><span class="hy">Pesimismo y desengaño</span>: el mundo es un engaño y la vida es fugaz.</td></tr>
-    <tr><td><b>Arte y cultura</b></td><td>Imitación de Grecia y Roma, influencia italiana: <b>sencillez, equilibrio, belleza</b>, perfección y elegancia.</td><td>Apariencia y contraste: <b>claroscuro</b> en la pintura, figuras retorcidas, lenguaje culto y retorcido. Ciencia: <b>Galileo y Newton</b>.</td></tr>
-    <tr><td><b>Autores</b></td><td><span class="hg">Garcilaso de la Vega: «coged de vuestra alegre primavera el dulce fruto» (carpe diem)</span></td><td><span class="hg">Quevedo: «poderoso caballero es don Dinero» · Góngora · Lope de Vega · Murillo (pintor)</span></td></tr>
-  </table></div>
-  <p class="note">Cervantes (1547-1616) vive entre los dos: en el <i>Quijote</i> añora una «edad dorada» en la que nadie decía «tuyo» y «mío».</p>
-
-  <div class="cols">
-    <div class="post">
-      <h4>Truco para no confundirlos</h4>
-      <p><b>Renacimiento</b> = ☀️ equilibrio y optimismo. <b>Barroco</b> = 🌑 contraste y desengaño.</p>
-    </div>
-    <div class="box green">
-      <h4 style="margin-top:0">El hombre barroco ante la vida…</h4>
-      <p>se <b>rebela</b>, se <b>conforma</b>, se <b>evade</b>, la <b>idealiza</b> o se <b>ríe</b> de ella. Estas actitudes aparecen en todas las artes.</p>
-    </div>
-  </div>
-  <span class="pg">pág. 4</span>
+<div class="flow">
+<div class="n" style="background:#fff8cf"><b>Carlos I</b>1516-1556 · España imperial</div>
+<div class="n" style="background:#fff8cf"><b>Felipe II</b>1556-1598 · empieza la decadencia</div>
+<div class="n" style="background:#e5e9f3"><b>Felipe III</b>1598-1621 · validos</div>
+<div class="n" style="background:#e5e9f3"><b>Felipe IV</b>1621-1665 · más guerras</div>
+<div class="n" style="background:#e5e9f3"><b>Carlos II</b>1665-1700 · después, Felipe V</div>
+</div>
+<div class="tw"><table>
+<tr><th style="width:7em"></th><th>☀️ RENACIMIENTO · siglo XVI</th><th>🌑 BARROCO · siglo XVII</th></tr>
+<tr><td><b>Contexto</b></td><td><b>Carlos I</b>: conquista de América, España imperial, apertura y prosperidad (oro y plata de América).<br/><b>Felipe II</b>: guerras muy caras, el país se cierra y <span class="hy">empieza la decadencia</span>. Contrarreforma: mucha literatura religiosa.</td><td><b>Felipe III, Felipe IV y Carlos II</b> no saben gobernar: mandan los <span class="hp">validos</span> (primeros ministros). Más guerras, país arruinado. <b>1700</b>: guerra de Sucesión → llegan los <b>Borbones</b> (Felipe V).</td></tr>
+<tr><td><b>Sociedad</b></td><td>Monarquía autoritaria · nobleza con privilegios (no paga impuestos ni trabaja) e <b>hidalgos</b> pobres · <b>burguesía</b> rica que quiere ser noble · <b>Iglesia</b> e Inquisición (limpieza de sangre: cristianos viejos y cristianos nuevos) · pueblo pobre: mendigos y <b>pícaros</b>.</td><td>Fuerte <b>descenso de la población</b>: guerras, epidemias y <b>expulsión de los moriscos (1609)</b>. Decadencia económica: pobreza y miseria para la mayoría.</td></tr>
+<tr><td><b>Visión</b></td><td><span class="hy">Optimismo</span>. <b>Antropocentrismo</b>: el ser humano en el centro (humanismo).</td><td><span class="hy">Pesimismo y desengaño</span>: el mundo es un engaño y la vida es fugaz.</td></tr>
+<tr><td><b>Arte y cultura</b></td><td>Imitación de Grecia y Roma, influencia italiana: <b>sencillez, equilibrio, belleza</b>, perfección y elegancia.</td><td>Apariencia y contraste: <b>claroscuro</b> en la pintura, figuras retorcidas, lenguaje culto y retorcido. Ciencia: <b>Galileo y Newton</b>.</td></tr>
+<tr><td><b>Autores</b></td><td><span class="hg">Garcilaso de la Vega: «coged de vuestra alegre primavera el dulce fruto» (carpe diem)</span></td><td><span class="hg">Quevedo: «poderoso caballero es don Dinero» · Góngora · Lope de Vega · Murillo (pintor)</span></td></tr>
+</table></div>
+<p class="note">Cervantes (1547-1616) vive entre los dos: en el <i>Quijote</i> añora una «edad dorada» en la que nadie decía «tuyo» y «mío».</p>
+<div class="cols">
+<div class="post">
+<h4>Truco para no confundirlos</h4>
+<p><b>Renacimiento</b> = ☀️ equilibrio y optimismo. <b>Barroco</b> = 🌑 contraste y desengaño.</p>
+</div>
+<div class="box green">
+<h4 style="margin-top:0">El hombre barroco ante la vida…</h4>
+<p>se <b>rebela</b>, se <b>conforma</b>, se <b>evade</b>, la <b>idealiza</b> o se <b>ríe</b> de ella. Estas actitudes aparecen en todas las artes.</p>
+</div>
+</div>
+<span class="pg">pág. 4</span>
 </section>
-
 <!-- ===================== CASTELLANO 4: VOCABULARIO 2 ===================== -->
 <section class="sheet" id="c4">
-  <span class="materia t-cas">Lengua Castellana</span>
-  <h2 class="tema">Vocabulario 2 <small>12 palabras: cómo se escriben, qué significan y sus sinónimos</small></h2>
-  <p class="note blue">Cómo estudiar: tapo el significado y digo qué es; luego tapo la palabra y la escribo. En el examen me dictarán cinco palabras y tendré que escribirlas bien y dar <u>un sinónimo</u> de cada una.</p>
-  <div class="tools">
-    <button class="btn" data-hide="hide-sig" data-box="vocCas" type="button" aria-pressed="false">Tapar significados</button>
-    <button class="btn" data-hide="hide-word" data-box="vocCas" type="button" aria-pressed="false">Tapar palabras</button>
-  </div>
-  <div class="voc" id="vocCas"></div>
-  <p style="margin-top:.8em"><span class="stamp">¡OJO!</span> <span class="note">Trampas: <u>oquedad</u> sin h (aunque hueco la lleve) · <u>exigir</u> con g, pero exijo, exija · <u>obstrucción</u> con -cc- porque existe obstructor.</span></p>
-  <span class="pg">pág. 5</span>
-</section>
+<div class="hd"><span class="materia t-cas">Lengua Castellana</span><h2 class="tema">Vocabulario 2 <small>12 palabras: cómo se escriben, qué significan y sus sinónimos</small></h2><p class="note blue">Cómo estudiar: tapo el significado y digo qué es; luego tapo la palabra y la escribo. En el examen me dictarán cinco palabras y tendré que escribirlas bien y dar <u>un sinónimo</u> de cada una.</p></div>
 
+
+<div class="tools">
+<button aria-pressed="false" class="btn" data-box="vocCas" data-hide="hide-sig" type="button">Tapar significados</button>
+<button aria-pressed="false" class="btn" data-box="vocCas" data-hide="hide-word" type="button">Tapar palabras</button>
+</div>
+<div class="voc" id="vocCas"></div>
+<p style="margin-top:.8em"><span class="stamp">¡OJO!</span> <span class="note">Trampas: <u>oquedad</u> sin h (aunque hueco la lleve) · <u>exigir</u> con g, pero exijo, exija · <u>obstrucción</u> con -cc- porque existe obstructor.</span></p>
+<span class="pg">pág. 5</span>
+</section>
 <!-- ===================== XEOGRAFÍA 1 ===================== -->
 <section class="sheet" id="x1">
-  <span class="materia t-xeo">Xeografía</span>
-  <h2 class="tema">A actividade económica <small>quen produce o que consumimos?</small></h2>
-  <div class="def">A <b>actividade económica</b> son todos os <span class="hy">traballos que fan as persoas para conseguir o que necesitan</span>: comida, roupa, casa, saúde…</div>
+<div class="hd"><span class="materia t-xeo">Xeografía</span><h2 class="tema">A actividade económica <small>quen produce o que consumimos?</small></h2><div class="def">A <b>actividade económica</b> son todos os <span class="hy">traballos que fan as persoas para conseguir o que necesitan</span>: comida, roupa, casa, saúde…</div></div>
 
-  <div class="flow">
-    <div class="n"><b>1. Materia prima</b>🌾 trigo</div><svg class="arr"><use href="#ar"/></svg>
-    <div class="n"><b>2. Transformación</b>👐 fariña → pan</div><svg class="arr"><use href="#ar"/></svg>
-    <div class="n"><b>3. Transporte e venda</b>🚚 camión → tenda</div>
-  </div>
 
-  <div class="cols3">
-    <div class="box"><h4 style="margin-top:0">🌾 Sector primario</h4><p>Obtén os recursos da <span class="hy">natureza</span>.</p><p><span class="hg">agricultura, gandaría, pesca, minaría</span></p></div>
-    <div class="box"><h4 style="margin-top:0">🏭 Sector secundario</h4><p><span class="hy">Transforma</span> as materias primas.</p><p><span class="hg">industria, construción</span></p></div>
-    <div class="box"><h4 style="margin-top:0">🏪 Sector terciario</h4><p>Ofrece <span class="hy">servizos</span>.</p><p><span class="hg">comercio, transporte, sanidade, educación</span></p></div>
-  </div>
+<div class="flow">
+<div class="n"><b>1. Materia prima</b>🌾 trigo</div><svg class="arr"><use href="#ar"></use></svg>
+<div class="n"><b>2. Transformación</b>👐 fariña → pan</div><svg class="arr"><use href="#ar"></use></svg>
+<div class="n"><b>3. Transporte e venda</b>🚚 camión → tenda</div>
+</div>
+<div class="cols3">
+<div class="box"><h4 style="margin-top:0">🌾 Sector primario</h4><p>Obtén os recursos da <span class="hy">natureza</span>.</p><p><span class="hg">agricultura, gandaría, pesca, minaría</span></p></div>
+<div class="box"><h4 style="margin-top:0">🏭 Sector secundario</h4><p><span class="hy">Transforma</span> as materias primas.</p><p><span class="hg">industria, construción</span></p></div>
+<div class="box"><h4 style="margin-top:0">🏪 Sector terciario</h4><p>Ofrece <span class="hy">servizos</span>.</p><p><span class="hg">comercio, transporte, sanidade, educación</span></p></div>
+</div>
+<div class="hd"><h3>Quen participa? Os tres axentes económicos</h3><div class="tw"><table>
+<tr><th>Axente</th><th>Que fai</th><th>Exemplo</th></tr>
+<tr><td><b>👨‍👩‍👧 As familias</b></td><td>Compran produtos (consomen) e traballan para producilos.</td><td><span class="hg">A túa nai compra pan e traballa nunha tenda.</span></td></tr>
+<tr><td><b>🏭 As empresas</b></td><td>Producen e venden bens e servizos para <span class="hy">gañar diñeiro</span>.</td><td><span class="hg">unha panadaría, un supermercado, unha fábrica</span></td></tr>
+<tr><td><b>🏛️ O Estado</b></td><td>Fai as <b>leis</b>, cobra <b>impostos</b> e con ese diñeiro ofrece <b>servizos</b>.</td><td><span class="hg">o centro de saúde, o teu instituto</span></td></tr>
+</table></div></div>
 
-  <h3>Quen participa? Os tres axentes económicos</h3>
-  <div class="tw"><table>
-    <tr><th>Axente</th><th>Que fai</th><th>Exemplo</th></tr>
-    <tr><td><b>👨‍👩‍👧 As familias</b></td><td>Compran produtos (consomen) e traballan para producilos.</td><td><span class="hg">A túa nai compra pan e traballa nunha tenda.</span></td></tr>
-    <tr><td><b>🏭 As empresas</b></td><td>Producen e venden bens e servizos para <span class="hy">gañar diñeiro</span>.</td><td><span class="hg">unha panadaría, un supermercado, unha fábrica</span></td></tr>
-    <tr><td><b>🏛️ O Estado</b></td><td>Fai as <b>leis</b>, cobra <b>impostos</b> e con ese diñeiro ofrece <b>servizos</b>.</td><td><span class="hg">o centro de saúde, o teu instituto</span></td></tr>
-  </table></div>
-
-  <div class="cols">
-    <div>
-      <h3 style="margin-top:.4em">Que se necesita para producir?</h3>
-      <p class="note blue" style="margin:0;font-size:1.2rem">Os factores de produción:</p>
-      <ul class="dash">
-        <li><b>Recursos naturais</b>: materias primas e enerxía. <span class="hg">auga, terra, peixe, madeira</span></li>
-        <li><b>Traballo</b>: o esforzo das persoas, coas mans ou coa cabeza.</li>
-        <li><b>Capital</b>:
+<div class="cols">
+<div>
+<h3 style="margin-top:.4em">Que se necesita para producir?</h3>
+<p class="note blue" style="margin:0;font-size:1.2rem">Os factores de produción:</p>
+<ul class="dash">
+<li><b>Recursos naturais</b>: materias primas e enerxía. <span class="hg">auga, terra, peixe, madeira</span></li>
+<li><b>Traballo</b>: o esforzo das persoas, coas mans ou coa cabeza.</li>
+<li><b>Capital</b>:
           <ul class="dash"><li><span class="hp">físico</span>: máquinas e edificios;</li><li><span class="hp">humano</span>: as persoas e o que saben;</li><li><span class="hp">financeiro</span>: o diñeiro.</li></ul></li>
-      </ul>
-      <p class="note" style="font-size:1.2rem">Na panadaría: trigo (recurso) + panadeiro (traballo) + forno (capital físico) + o que sabe facer (capital humano) + diñeiro (capital financeiro).</p>
-    </div>
-    <div>
-      <p><span class="stamp">OLLO!</span> <span class="note">Unha <u>empresa</u> produce bens ou servizos para gañar diñeiro. O teu instituto público non é unha empresa: é un servizo do Estado.</span></p>
-    </div>
-  </div>
-  <span class="pg">páx. 6</span>
+</ul>
+<p class="note" style="font-size:1.2rem">Na panadaría: trigo (recurso) + panadeiro (traballo) + forno (capital físico) + o que sabe facer (capital humano) + diñeiro (capital financeiro).</p>
+</div>
+<div>
+<p><span class="stamp">OLLO!</span> <span class="note">Unha <u>empresa</u> produce bens ou servizos para gañar diñeiro. O teu instituto público non é unha empresa: é un servizo do Estado.</span></p>
+</div>
+</div>
+<span class="pg">páx. 6</span>
 </section>
-
 <!-- ===================== XEOGRAFÍA 2 ===================== -->
 <section class="sheet" id="x2">
-  <span class="materia t-xeo">Xeografía</span>
-  <h2 class="tema">Os sistemas económicos <small>que producir? como? para quen?</small></h2>
-  <div class="def">Un <b>sistema económico</b> é a forma que ten un país de organizar a súa economía. Todos responden <span class="hy">tres preguntas</span>: <b>que producir?</b>, <b>como producilo?</b> e <b>para quen?</b></div>
+<div class="hd"><span class="materia t-xeo">Xeografía</span><h2 class="tema">Os sistemas económicos <small>que producir? como? para quen?</small></h2><div class="def">Un <b>sistema económico</b> é a forma que ten un país de organizar a súa economía. Todos responden <span class="hy">tres preguntas</span>: <b>que producir?</b>, <b>como producilo?</b> e <b>para quen?</b></div></div>
 
-  <div class="tw"><table>
-    <tr><th>Sistema</th><th>Quen decide</th><th>Características</th></tr>
-    <tr><td><b>🏹 Subsistencia</b></td><td>cada familia</td><td>Prodúcese só o necesario para vivir. Case non sobra nada (<span class="hp">excedente</span> = o que sobra), por iso hai <b>pouco comercio</b>. <span class="hg">Os prehistóricos; unha familia coa súa horta e as súas galiñas.</span></td></tr>
-    <tr><td><b>🛒 Mercado</b><br><span class="note" style="font-size:1.1rem">capitalismo</span></td><td>a oferta e a demanda</td><td>O máis habitual. Os <b>prezos</b> dependen da <span class="hp">oferta</span> (o que as empresas teñen para vender) e da <span class="hp">demanda</span> (o que a xente quere comprar). Teórico: <b>Adam Smith</b> (1776).</td></tr>
-    <tr><td><b>🏛️ Planificada</b></td><td>o Estado</td><td>O Estado é dono dos recursos e das empresas, decide que se produce, canto e a que prezo. <span class="hg">Hoxe: Corea do Norte, Cuba e a China.</span></td></tr>
-    <tr><td><b>⚖️ Mixto</b></td><td>mercado + Estado</td><td>Mercado, pero o Estado axuda e controla un pouco. <span class="hg">O de Europa.</span></td></tr>
-  </table></div>
 
-  <div class="box">
-      <h4 style="margin-top:0">As crises</h4>
-      <div class="flow" style="gap:4px">
-        <div class="n"><b>💸</b>soben os prezos (inflación)</div>
-        <div class="n"><b>🏚️</b>as empresas pechan</div>
-        <div class="n"><b>🧑‍💼</b>paro</div>
-        <div class="n"><b>🏛️</b>o Estado axuda</div>
-      </div>
-  </div>
-
-  <p><span class="stamp">OLLO!</span> <span class="note"><u>Oferta</u> = o que hai para vender. <u>Demanda</u> = o que se quere comprar. Non os confundas!</span></p>
-  <span class="pg">páx. 7</span>
+<div class="tw"><table>
+<tr><th>Sistema</th><th>Quen decide</th><th>Características</th></tr>
+<tr><td><b>🏹 Subsistencia</b></td><td>cada familia</td><td>Prodúcese só o necesario para vivir. Case non sobra nada (<span class="hp">excedente</span> = o que sobra), por iso hai <b>pouco comercio</b>. <span class="hg">Os prehistóricos; unha familia coa súa horta e as súas galiñas.</span></td></tr>
+<tr><td><b>🛒 Mercado</b><br/><span class="note" style="font-size:1.1rem">capitalismo</span></td><td>a oferta e a demanda</td><td>O máis habitual. Os <b>prezos</b> dependen da <span class="hp">oferta</span> (o que as empresas teñen para vender) e da <span class="hp">demanda</span> (o que a xente quere comprar). Teórico: <b>Adam Smith</b> (1776).</td></tr>
+<tr><td><b>🏛️ Planificada</b></td><td>o Estado</td><td>O Estado é dono dos recursos e das empresas, decide que se produce, canto e a que prezo. <span class="hg">Hoxe: Corea do Norte, Cuba e a China.</span></td></tr>
+<tr><td><b>⚖️ Mixto</b></td><td>mercado + Estado</td><td>Mercado, pero o Estado axuda e controla un pouco. <span class="hg">O de Europa.</span></td></tr>
+</table></div>
+<div class="box">
+<h4 style="margin-top:0">As crises</h4>
+<div class="flow" style="gap:4px">
+<div class="n"><b>💸</b>soben os prezos (inflación)</div>
+<div class="n"><b>🏚️</b>as empresas pechan</div>
+<div class="n"><b>🧑‍💼</b>paro</div>
+<div class="n"><b>🏛️</b>o Estado axuda</div>
+</div>
+</div>
+<p><span class="stamp">OLLO!</span> <span class="note"><u>Oferta</u> = o que hai para vender. <u>Demanda</u> = o que se quere comprar. Non os confundas!</span></p>
+<span class="pg">páx. 7</span>
 </section>
-
 <!-- ===================== XEOGRAFÍA 3 ===================== -->
 <section class="sheet" id="x3">
-  <span class="materia t-xeo">Xeografía</span>
-  <h2 class="tema">O desenvolvemento sostible <small>unha economía máis xusta coas persoas e co planeta</small></h2>
+<div class="hd"><span class="materia t-xeo">Xeografía</span><h2 class="tema">O desenvolvemento sostible <small>unha economía máis xusta coas persoas e co planeta</small></h2><h3 style="margin-top:.2em">Que é?</h3></div>
 
-<h3 style="margin-top:.2em">Que é?</h3>
-  <div class="def"><b>Desenvolvemento sostible</b>: usar hoxe o que necesitamos <span class="hy">sen deixar sen recursos as persoas do futuro</span>. Aparece en 1987 (Informe Brundtland, ONU).</div>
-  <div class="flow">
-    <div class="n"><b>🙋 social</b>bo para as persoas</div><span class="op">+</span>
-    <div class="n"><b>💶 económico</b>bo para a economía</div><span class="op">+</span>
-    <div class="n"><b>🌳 medioambiental</b>bo para o planeta</div>
-  </div>
 
-  <div class="cols">
-    <div>
-      <h4>As tres regras</h4>
-      <ul class="dash">
-        <li>Non gastar os recursos <b>renovables</b> máis rápido do que se renovan.</li>
-        <li>Non <b>contaminar</b> máis do que a natureza pode limpar ou reciclar.</li>
-        <li>Non gastar os recursos <b>non renovables</b> máis rápido do que tardamos en cambialos por renovables.</li>
-      </ul>
-      <p>E ademais: <b>traballos dignos</b> (bo salario, horario xusto e seguridade).</p>
-    </div>
-    <div>
-      <h4>Como conseguilo?</h4>
-      <ul class="dash">
-        <li><b>Menos contaminación</b> e transporte máis limpo.</li>
-        <li><b>Enerxías renovables</b>: <span class="hg">solar, eólica</span>.</li>
-        <li><b>Consumo responsable</b>: <span class="hg">reutilizar, reciclar, comprar só o necesario, apagar luces, ir andando ou en bici</span>.</li>
-        <li><b>Educación</b>: os <span class="hp">ODS</span> da ONU (2015) contra a pobreza, a fame e o cambio climático.</li>
-      </ul>
-    </div>
-  </div>
-  <p><span class="stamp">OLLO!</span> <span class="note">Sostible = que se pode manter no tempo sen esgotar o planeta. Nas redaccións uso as palabras: <u>necesidades, presente, xeracións futuras</u>.</span></p>
-  <span class="pg">páx. 8</span>
+<div class="def"><b>Desenvolvemento sostible</b>: usar hoxe o que necesitamos <span class="hy">sen deixar sen recursos as persoas do futuro</span>. Aparece en 1987 (Informe Brundtland, ONU).</div>
+<div class="flow">
+<div class="n"><b>🙋 social</b>bo para as persoas</div><span class="op">+</span>
+<div class="n"><b>💶 económico</b>bo para a economía</div><span class="op">+</span>
+<div class="n"><b>🌳 medioambiental</b>bo para o planeta</div>
+</div>
+<div class="cols">
+<div>
+<h4>As tres regras</h4>
+<ul class="dash">
+<li>Non gastar os recursos <b>renovables</b> máis rápido do que se renovan.</li>
+<li>Non <b>contaminar</b> máis do que a natureza pode limpar ou reciclar.</li>
+<li>Non gastar os recursos <b>non renovables</b> máis rápido do que tardamos en cambialos por renovables.</li>
+</ul>
+<p>E ademais: <b>traballos dignos</b> (bo salario, horario xusto e seguridade).</p>
+</div>
+<div>
+<h4>Como conseguilo?</h4>
+<ul class="dash">
+<li><b>Menos contaminación</b> e transporte máis limpo.</li>
+<li><b>Enerxías renovables</b>: <span class="hg">solar, eólica</span>.</li>
+<li><b>Consumo responsable</b>: <span class="hg">reutilizar, reciclar, comprar só o necesario, apagar luces, ir andando ou en bici</span>.</li>
+<li><b>Educación</b>: os <span class="hp">ODS</span> da ONU (2015) contra a pobreza, a fame e o cambio climático.</li>
+</ul>
+</div>
+</div>
+<p><span class="stamp">OLLO!</span> <span class="note">Sostible = que se pode manter no tempo sen esgotar o planeta. Nas redaccións uso as palabras: <u>necesidades, presente, xeracións futuras</u>.</span></p>
+<span class="pg">páx. 8</span>
 </section>
-
 <!-- ===================== GALEGO 1 ===================== -->
 <section class="sheet brk" id="g1">
-  <span class="materia t-gal">Lingua Galega</span>
-  <h2 class="tema">A formación de palabras <small>puzzles con palabras: lexema e morfemas</small></h2>
+<div class="hd"><span class="materia t-gal">Lingua Galega</span><h2 class="tema">A formación de palabras <small>puzzles con palabras: lexema e morfemas</small></h2><div class="cols">
+<div class="box">
+<h4 style="margin-top:0">LEXEMA ou RAÍZ</h4>
+<p>Achega o <span class="hy">significado léxico</span>. Está en <b>todas</b> as palabras.</p>
+<p><span class="hg"><u>pastel</u>eiro · <u>lat</u>a · <u>cabez</u>a</span></p>
+</div>
+<div class="box red">
+<h4 style="margin-top:0;color:var(--red)">MORFEMA</h4>
+<p>Achega <span class="hy">significado gramatical</span> (xénero, número…) ou completa o significado léxico.</p>
+<p><span class="hg"><u>in</u>mortal → in- = ‘negación’</span></p>
+</div>
+</div></div>
 
-  <div class="cols">
-    <div class="box">
-      <h4 style="margin-top:0">LEXEMA ou RAÍZ</h4>
-      <p>Achega o <span class="hy">significado léxico</span>. Está en <b>todas</b> as palabras.</p>
-      <p><span class="hg"><u>pastel</u>eiro · <u>lat</u>a · <u>cabez</u>a</span></p>
-    </div>
-    <div class="box red">
-      <h4 style="margin-top:0;color:var(--red)">MORFEMA</h4>
-      <p>Achega <span class="hy">significado gramatical</span> (xénero, número…) ou completa o significado léxico.</p>
-      <p><span class="hg"><u>in</u>mortal → in- = ‘negación’</span></p>
-    </div>
-  </div>
 
-  <h3>Tipos de morfemas</h3>
-  <div class="cols">
-    <div class="box green">
-      <h4 style="margin-top:0">FLEXIVOS</h4>
-      <p>Son os de <span class="hy">xénero e número</span>. <b>Non crean palabras novas</b>: só cambian a forma da mesma palabra.</p>
-      <p><span class="hg">pasteleir<u>o</u> / pasteleir<u>a</u> · lata<u>s</u></span></p>
-    </div>
-    <div class="box" style="border-color:var(--purple)">
-      <h4 style="margin-top:0;color:var(--purple)">DERIVATIVOS</h4>
-      <p>Ligados ao lexema, <span class="hy">forman palabras novas</span>:</p>
-      <ul class="dash"><li><b>prefixos</b>: antes do lexema → <span class="hg"><u>en</u>latar</span></li><li><b>sufixos</b>: despois do lexema → <span class="hg">pastel<u>eir</u>o</span></li></ul>
-    </div>
-  </div>
+<div class="hd"><h3>Tipos de morfemas</h3><div class="cols">
+<div class="box green">
+<h4 style="margin-top:0">FLEXIVOS</h4>
+<p>Son os de <span class="hy">xénero e número</span>. <b>Non crean palabras novas</b>: só cambian a forma da mesma palabra.</p>
+<p><span class="hg">pasteleir<u>o</u> / pasteleir<u>a</u> · lata<u>s</u></span></p>
+</div>
+<div class="box" style="border-color:var(--purple)">
+<h4 style="margin-top:0;color:var(--purple)">DERIVATIVOS</h4>
+<p>Ligados ao lexema, <span class="hy">forman palabras novas</span>:</p>
+<ul class="dash"><li><b>prefixos</b>: antes do lexema → <span class="hg"><u>en</u>latar</span></li><li><b>sufixos</b>: despois do lexema → <span class="hg">pastel<u>eir</u>o</span></li></ul>
+</div>
+</div></div>
 
-  <div class="post blue">
-    <h4>Así se analiza: en·cabez·on·ad·iñ·a</h4>
-    <p><b>en-</b> prefixo · <b>cabez-</b> lexema · <b>-on-, -ad-, -iñ-</b> sufixos · <b>-a</b> morfema flexivo de xénero. <span class="note" style="font-size:1.2rem">Outro: rapos-eir-a = lexema + sufixo + xénero.</span></p>
-  </div>
-
-  <div class="cols">
-    <div>
-      <h3 style="margin-top:.4em">Os prefixos</h3>
-      <p>Crean palabras novas, pero <span class="hy">non cambian a categoría</span>: <span class="hg">director (s.) → vicedirector (s.) · dicir (v.) → contradicir (v.)</span></p>
-      <div class="tw"><table class="mini">
-        <tr><th>Prefixo</th><th>Significado</th><th>Exemplo</th></tr>
-        <tr><td>in- / des-</td><td>negación</td><td>inútil, desfacer</td></tr>
-        <tr><td>pre- / ante-</td><td>antes, diante</td><td>prever, antesala</td></tr>
-        <tr><td>re-</td><td>repetición</td><td>reler</td></tr>
-        <tr><td>sub- / so- / infra-</td><td>debaixo de</td><td>subsolo, submarino</td></tr>
-        <tr><td>super- / sobre-</td><td>por riba de</td><td>superpoñer</td></tr>
-        <tr><td>extra-</td><td>fóra de</td><td>extraordinario</td></tr>
-        <tr><td>trans-</td><td>a través de</td><td>transportar</td></tr>
-        <tr><td>anti- / contra-</td><td>oposición</td><td>antirroubo</td></tr>
-      </table></div>
-    </div>
-    <div>
-      <h3 style="margin-top:.4em">Os sufixos</h3>
-      <p>Forman palabras novas e <span class="hy">poden cambiar ou non a categoría</span>.</p>
-      <ul class="dash">
-        <li><b>Non cambia</b>: <span class="hg">area (s.) → areal (s.) · mozo (s.) → mociño, mozote (s.)</span></li>
-        <li><b>Cambia</b>: <span class="hg">preguiza (s.) → preguiceiro (adx.) · xogar (v.) → xogador (s.)</span></li>
-      </ul>
-      <p>Frecuentes: <i>-eiro/-eira, -ada, -al, -dor/-dora, -nte, -ble, -idade, -iño/-iña, -ón/-ona, -azo/-aza, -ucho/-ucha</i>.</p>
-      <p><span class="stamp">OLLO!</span> <span class="note">Truco para a raíz: busco a parte que se repite en toda a familia: <u>libr</u>o, <u>libr</u>aría, <u>libr</u>eiro.</span></p>
-    </div>
-  </div>
-  <span class="pg">páx. 9</span>
+<div class="post blue">
+<h4>Así se analiza: en·cabez·on·ad·iñ·a</h4>
+<p><b>en-</b> prefixo · <b>cabez-</b> lexema · <b>-on-, -ad-, -iñ-</b> sufixos · <b>-a</b> morfema flexivo de xénero. <span class="note" style="font-size:1.2rem">Outro: rapos-eir-a = lexema + sufixo + xénero.</span></p>
+</div>
+<div class="cols">
+<div>
+<h3 style="margin-top:.4em">Os prefixos</h3>
+<p>Crean palabras novas, pero <span class="hy">non cambian a categoría</span>: <span class="hg">director (s.) → vicedirector (s.) · dicir (v.) → contradicir (v.)</span></p>
+<div class="tw"><table class="mini">
+<tr><th>Prefixo</th><th>Significado</th><th>Exemplo</th></tr>
+<tr><td>in- / des-</td><td>negación</td><td>inútil, desfacer</td></tr>
+<tr><td>pre- / ante-</td><td>antes, diante</td><td>prever, antesala</td></tr>
+<tr><td>re-</td><td>repetición</td><td>reler</td></tr>
+<tr><td>sub- / so- / infra-</td><td>debaixo de</td><td>subsolo, submarino</td></tr>
+<tr><td>super- / sobre-</td><td>por riba de</td><td>superpoñer</td></tr>
+<tr><td>extra-</td><td>fóra de</td><td>extraordinario</td></tr>
+<tr><td>trans-</td><td>a través de</td><td>transportar</td></tr>
+<tr><td>anti- / contra-</td><td>oposición</td><td>antirroubo</td></tr>
+</table></div>
+</div>
+<div>
+<h3 style="margin-top:.4em">Os sufixos</h3>
+<p>Forman palabras novas e <span class="hy">poden cambiar ou non a categoría</span>.</p>
+<ul class="dash">
+<li><b>Non cambia</b>: <span class="hg">area (s.) → areal (s.) · mozo (s.) → mociño, mozote (s.)</span></li>
+<li><b>Cambia</b>: <span class="hg">preguiza (s.) → preguiceiro (adx.) · xogar (v.) → xogador (s.)</span></li>
+</ul>
+<p>Frecuentes: <i>-eiro/-eira, -ada, -al, -dor/-dora, -nte, -ble, -idade, -iño/-iña, -ón/-ona, -azo/-aza, -ucho/-ucha</i>.</p>
+<p><span class="stamp">OLLO!</span> <span class="note">Truco para a raíz: busco a parte que se repite en toda a familia: <u>libr</u>o, <u>libr</u>aría, <u>libr</u>eiro.</span></p>
+</div>
+</div>
+<span class="pg">páx. 9</span>
 </section>
-
 <!-- ===================== GALEGO 2 ===================== -->
 <section class="sheet" id="g2">
-  <span class="materia t-gal">Lingua Galega</span>
-  <h2 class="tema">Galicia na Idade Media <small>señores, vasalos, mosteiros… e trobadores</small></h2>
-  <div class="def">O <b>feudalismo</b> é un réxime <span class="hy">económico, social e político</span> que regulaba as relacións de poder entre os <b>señores</b> e os seus <b>vasalos</b>. En Galicia, <span class="hy">desde o século VIII</span>; máximo esplendor nos <b>séculos XII e XIII</b>, o mesmo momento no que florece a lírica medieval.</div>
+<div class="hd"><span class="materia t-gal">Lingua Galega</span><h2 class="tema">Galicia na Idade Media <small>señores, vasalos, mosteiros… e trobadores</small></h2><div class="def">O <b>feudalismo</b> é un réxime <span class="hy">económico, social e político</span> que regulaba as relacións de poder entre os <b>señores</b> e os seus <b>vasalos</b>. En Galicia, <span class="hy">desde o século VIII</span>; máximo esplendor nos <b>séculos XII e XIII</b>, o mesmo momento no que florece a lírica medieval.</div></div>
 
-  <div class="cols">
-    <div>
-      <h4>Palabras clave</h4>
-      <ul class="dash">
-        <li><b>Señor</b>: persoa poderosa, dona de terras, que protexe os seus vasalos a cambio de servizos e tributos.</li>
-        <li><b>Vasalo</b>: depende dun señor; tráballe as terras ou sérveo e débelle obediencia.</li>
-        <li><b>Estamento</b>: cada grupo social; pertencíase a el por nacemento.</li>
-        <li><b>Privilexio</b>: vantaxe só para algúns grupos (non pagar impostos).</li>
-      </ul>
-    </div>
-    <div class="post blue">
-      <h4>Por que nos interesa?</h4>
-      <p>Porque as cantigas imitan esta forma de vida: o trobador fala da súa dama <span class="hy">como un vasalo fala do seu señor</span>.</p>
-    </div>
-  </div>
 
-  <h3>A pirámide feudal en Galicia</h3>
-  <div class="tw"><table>
-    <tr><th>Grupo</th><th>Como era</th></tr>
-    <tr><td><b>👑 Rei</b></td><td>Máxima autoridade… pero o seu poder era <span class="hy">máis teórico ca real</span>: os nobres mandaban de verdade nas súas terras.</td></tr>
-    <tr><td><b>🛡️ Nobreza laica</b></td><td>Grandes familias con case todo o poder: <span class="hg">os Traba e os Castro</span>.</td></tr>
-    <tr><td><b>⛪ Nobreza eclesiástica</b></td><td>Deus era o centro do mundo: moitos <b>mosteiros</b>, sobre todo do <b>Císter</b> (<span class="hg">Oseira, Sobrado, Armenteira, Monfero…</span>). Gardaban documentos, <b>copiaban libros</b> no <i>scriptorium</i> e introduciron <b>novas técnicas agrarias</b>.</td></tr>
-    <tr><td><b>🌾 Campesiñado</b></td><td>Arredor do <span class="hy">90 % da poboación</span>. Soportaba todas as cargas (traballo e impostos). Unido ao señor polo <span class="hp">foro</span>.</td></tr>
-    <tr><td><b>🛍️ Burguesía</b></td><td><b>Artesáns e comerciantes</b> que viven nas <b>cidades e burgos</b>. Opóñense aos privilexios dos señores: <span class="hg">revoltas dos burgueses de Santiago contra o bispo</span>.</td></tr>
-  </table></div>
-  <p><span class="stamp">OLLO!</span> <span class="note">O <u>foro</u> era o contrato polo que o campesiño traballaba unha terra do señor a cambio de pagarlle unha renda. En Galicia durou ata o século XX.</span></p>
-  <span class="pg">páx. 10</span>
+<div class="cols">
+<div>
+<h4>Palabras clave</h4>
+<ul class="dash">
+<li><b>Señor</b>: persoa poderosa, dona de terras, que protexe os seus vasalos a cambio de servizos e tributos.</li>
+<li><b>Vasalo</b>: depende dun señor; tráballe as terras ou sérveo e débelle obediencia.</li>
+<li><b>Estamento</b>: cada grupo social; pertencíase a el por nacemento.</li>
+<li><b>Privilexio</b>: vantaxe só para algúns grupos (non pagar impostos).</li>
+</ul>
+</div>
+<div class="post blue">
+<h4>Por que nos interesa?</h4>
+<p>Porque as cantigas imitan esta forma de vida: o trobador fala da súa dama <span class="hy">como un vasalo fala do seu señor</span>.</p>
+</div>
+</div>
+<div class="hd"><h3>A pirámide feudal en Galicia</h3><div class="tw"><table>
+<tr><th>Grupo</th><th>Como era</th></tr>
+<tr><td><b>👑 Rei</b></td><td>Máxima autoridade… pero o seu poder era <span class="hy">máis teórico ca real</span>: os nobres mandaban de verdade nas súas terras.</td></tr>
+<tr><td><b>🛡️ Nobreza laica</b></td><td>Grandes familias con case todo o poder: <span class="hg">os Traba e os Castro</span>.</td></tr>
+<tr><td><b>⛪ Nobreza eclesiástica</b></td><td>Deus era o centro do mundo: moitos <b>mosteiros</b>, sobre todo do <b>Císter</b> (<span class="hg">Oseira, Sobrado, Armenteira, Monfero…</span>). Gardaban documentos, <b>copiaban libros</b> no <i>scriptorium</i> e introduciron <b>novas técnicas agrarias</b>.</td></tr>
+<tr><td><b>🌾 Campesiñado</b></td><td>Arredor do <span class="hy">90 % da poboación</span>. Soportaba todas as cargas (traballo e impostos). Unido ao señor polo <span class="hp">foro</span>.</td></tr>
+<tr><td><b>🛍️ Burguesía</b></td><td><b>Artesáns e comerciantes</b> que viven nas <b>cidades e burgos</b>. Opóñense aos privilexios dos señores: <span class="hg">revoltas dos burgueses de Santiago contra o bispo</span>.</td></tr>
+</table></div></div>
+
+<p><span class="stamp">OLLO!</span> <span class="note">O <u>foro</u> era o contrato polo que o campesiño traballaba unha terra do señor a cambio de pagarlle unha renda. En Galicia durou ata o século XX.</span></p>
+<span class="pg">páx. 10</span>
 </section>
-
 <!-- ===================== GALEGO 3 ===================== -->
 <section class="sheet" id="g3">
-  <span class="materia t-gal">Lingua Galega</span>
-  <h2 class="tema">A lírica medieval galego-portuguesa <small>cantigas para cantar, bailar e escoitar na corte</small></h2>
-  <div class="def">Textos sobre todo líricos (<b>cantigas</b>) desde <span class="hy">finais do século XII ata mediados do XIV</span>. Era un lecer das clases altas: non se lían, <b>cantábanse</b> nunha corte con música.</div>
+<div class="hd"><span class="materia t-gal">Lingua Galega</span><h2 class="tema">A lírica medieval galego-portuguesa <small>cantigas para cantar, bailar e escoitar na corte</small></h2><div class="def">Textos sobre todo líricos (<b>cantigas</b>) desde <span class="hy">finais do século XII ata mediados do XIV</span>. Era un lecer das clases altas: non se lían, <b>cantábanse</b> nunha corte con música.</div></div>
 
-  <div class="cols">
-    <div>
-      <h4>⏳ As tres etapas</h4>
-      <div class="tw"><table class="mini">
-        <tr><th>Etapa</th><th>Cando e quen</th></tr>
-        <tr><td><b>1. Primitiva</b></td><td>fins s. XII – 1.ª metade s. XIII. Texto fundacional: «Ora faz ost’o senhor de Navarra» (Johán Soarez de Paiva).</td></tr>
-        <tr><td><b>2. Florecemento</b></td><td>2.ª met. s. XIII – 1.ª met. s. XIV. Os reis trobadores: <b>Afonso X o Sabio, Afonso III e don Dinís</b>.</td></tr>
-        <tr><td><b>3. Decadencia</b></td><td>2.ª met. s. XIV – s. XV: perde forza e desaparece.</td></tr>
-      </table></div>
-    </div>
-    <div>
-      <h4>📜 Textos e autores</h4>
-      <p>Primeiro <b>orais</b> → despois <b>manuscritos</b>, recollidos en <span class="hp">cancioneiros</span>.</p>
-      <ul class="dash">
-        <li><b>Trobadores</b>: nobres que <span class="hy">compoñen</span>.</li>
-        <li><b>Xograres</b>: <span class="hy">recitan</span> as cantigas.</li>
-        <li><b>Menestreis</b>: <span class="hy">tocan</span> os instrumentos.</li>
-        <li><b>Soldadeiras</b>: <span class="hy">cantan e bailan</span>.</li>
-      </ul>
-    </div>
-  </div>
 
-  <h4>🗂️ Os xéneros</h4>
-  <div class="cols3">
-    <div class="box"><b>Profanos</b><ul class="dash"><li><b>de amor</b>: fala un <span class="hy">home</span> (<i>mia senhor</i>)</li><li><b>de amigo</b>: fala unha <span class="hy">muller</span> (<i>meu amigo</i>)</li><li><b>de escarnio e maldicir</b>: sátira, burla</li></ul></div>
-    <div class="box"><b>Relixiosos</b><p><b>Cantigas de Santa María</b>, de Afonso X: dedicadas á <b>Virxe</b>.</p></div>
-    <div class="box"><b>Menores</b><ul class="dash"><li><b>pranto</b>: morte dunha persoa importante</li><li><b>tenzón</b>: debate entre dous trobadores</li><li><b>pastorela</b>: cabaleiro e pastora</li></ul></div>
-  </div>
+<div class="cols">
+<div>
+<h4>⏳ As tres etapas</h4>
+<div class="tw"><table class="mini">
+<tr><th>Etapa</th><th>Cando e quen</th></tr>
+<tr><td><b>1. Primitiva</b></td><td>fins s. XII – 1.ª metade s. XIII. Texto fundacional: «Ora faz ost’o senhor de Navarra» (Johán Soarez de Paiva).</td></tr>
+<tr><td><b>2. Florecemento</b></td><td>2.ª met. s. XIII – 1.ª met. s. XIV. Os reis trobadores: <b>Afonso X o Sabio, Afonso III e don Dinís</b>.</td></tr>
+<tr><td><b>3. Decadencia</b></td><td>2.ª met. s. XIV – s. XV: perde forza e desaparece.</td></tr>
+</table></div>
+</div>
+<div>
+<h4>📜 Textos e autores</h4>
+<p>Primeiro <b>orais</b> → despois <b>manuscritos</b>, recollidos en <span class="hp">cancioneiros</span>.</p>
+<ul class="dash">
+<li><b>Trobadores</b>: nobres que <span class="hy">compoñen</span>.</li>
+<li><b>Xograres</b>: <span class="hy">recitan</span> as cantigas.</li>
+<li><b>Menestreis</b>: <span class="hy">tocan</span> os instrumentos.</li>
+<li><b>Soldadeiras</b>: <span class="hy">cantan e bailan</span>.</li>
+</ul>
+</div>
+</div>
+<h4>🗂️ Os xéneros</h4>
+<div class="cols3">
+<div class="box"><b>Profanos</b><ul class="dash"><li><b>de amor</b>: fala un <span class="hy">home</span> (<i>mia senhor</i>)</li><li><b>de amigo</b>: fala unha <span class="hy">muller</span> (<i>meu amigo</i>)</li><li><b>de escarnio e maldicir</b>: sátira, burla</li></ul></div>
+<div class="box"><b>Relixiosos</b><p><b>Cantigas de Santa María</b>, de Afonso X: dedicadas á <b>Virxe</b>.</p></div>
+<div class="box"><b>Menores</b><ul class="dash"><li><b>pranto</b>: morte dunha persoa importante</li><li><b>tenzón</b>: debate entre dous trobadores</li><li><b>pastorela</b>: cabaleiro e pastora</li></ul></div>
+</div>
+<div class="hd"><h3>A cantiga de amor: o amor cortés</h3><p class="note blue" style="font-size:1.3rem;margin:0">O trobador serve a dama coma un vasalo ao seu señor.</p></div>
 
-  <h3>A cantiga de amor: o amor cortés</h3>
-  <p class="note blue" style="font-size:1.3rem;margin:0">O trobador serve a dama coma un vasalo ao seu señor.</p>
-  <div class="cols">
-    <div class="box red">
-      <h4 style="margin-top:0;color:var(--red)">Vocabulario do amor cortés</h4>
-      <ul class="dash">
-        <li><b>senhor</b>: a dama, <span class="hy">casada e nobre</span>, idealizada.</li>
-        <li><b>mesura</b>: discreción; nunca se di o nome dela.</li>
-        <li><b>largueza</b>: xenerosidade, agasallos.</li>
-        <li><b>joi</b>: o gozo do amor correspondido.</li>
-      </ul>
-    </div>
-    <div class="box">
-      <h4 style="margin-top:0">Temas</h4>
-      <ul class="dash">
-        <li>Fala o <b>trobador</b>, en 1.ª persoa.</li>
-        <li><span class="hp">Coita de amor</span>: o sufrimento por non ser correspondido.</li>
-        <li><b>Morte por amor</b>. <span class="hg">«senón dade-mi a morte»</span></li>
-        <li>Destinatario: a <i>senhor</i>, os amigos, Deus ou o Amor.</li>
-      </ul>
-    </div>
-  </div>
-  <span class="pg">páx. 11</span>
+<div class="cols">
+<div class="box red">
+<h4 style="margin-top:0;color:var(--red)">Vocabulario do amor cortés</h4>
+<ul class="dash">
+<li><b>senhor</b>: a dama, <span class="hy">casada e nobre</span>, idealizada.</li>
+<li><b>mesura</b>: discreción; nunca se di o nome dela.</li>
+<li><b>largueza</b>: xenerosidade, agasallos.</li>
+<li><b>joi</b>: o gozo do amor correspondido.</li>
+</ul>
+</div>
+<div class="box">
+<h4 style="margin-top:0">Temas</h4>
+<ul class="dash">
+<li>Fala o <b>trobador</b>, en 1.ª persoa.</li>
+<li><span class="hp">Coita de amor</span>: o sufrimento por non ser correspondido.</li>
+<li><b>Morte por amor</b>. <span class="hg">«senón dade-mi a morte»</span></li>
+<li>Destinatario: a <i>senhor</i>, os amigos, Deus ou o Amor.</li>
+</ul>
+</div>
+</div>
+<span class="pg">páx. 11</span>
 </section>
-
 <!-- ===================== HISTORIA 1 ===================== -->
 <section class="sheet" id="h1">
-  <span class="materia t-his">Historia</span>
-  <h2 class="tema">A arte renacentista <small>séculos XV e XVI · nace en Italia</small></h2>
+<div class="hd"><span class="materia t-his">Historia</span><h2 class="tema">A arte renacentista <small>séculos XV e XVI · nace en Italia</small></h2><h3 style="margin-top:.2em">Por que naceu en Italia? Catro orixes</h3></div>
 
-  <h3 style="margin-top:.2em">Por que naceu en Italia? Catro orixes</h3>
-  <div class="cols">
-    <ul class="dash">
-      <li>🏛️ Admiración polas <b>ruínas da antiga Roma</b>.</li>
-      <li>💰 Crecemento da <b>burguesía</b>: banqueiros e comerciantes que encargan obras.</li>
-    </ul>
-    <ul class="dash">
-      <li>⚔️ Conquista turca de <b>Constantinopla</b> (1453): os sabios fuxen a Italia co seu coñecemento.</li>
-      <li>🧠 O <b>humanismo</b>: o ser humano no centro (<span class="hp">antropocentrismo</span>).</li>
-    </ul>
-  </div>
-  <p class="note blue" style="font-size:1.25rem">A arte aprendíase no <b>taller do mestre</b>, con oficiais e aprendices. Leonardo da Vinci foi aprendiz de Verrocchio.</p>
 
-  <h3>As claves artísticas</h3>
-  <div class="tw"><table>
-    <tr><td><b>1. A Antigüidade grecorromana</b></td><td>Volven as <span class="hg">columnas, frontóns, arcos, bóvedas e cúpulas</span>.</td></tr>
-    <tr><td><b>2. Temas mitolóxicos e cristiáns</b></td><td>Deuses gregos e romanos xunto a escenas da Biblia: <span class="hg">O nacemento de Venus · Virxe das Rochas</span>.</td></tr>
-    <tr><td><b>3. A medida humana</b></td><td>Volve o <span class="hp">canon</span> clásico e a <span class="hp">proporción</span>: o corpo mide 8 cabezas; os brazos abertos = a altura.</td></tr>
-    <tr><td><b>4. A natureza e as súas leis</b></td><td>Paisaxes e retratos realistas. <span class="hp">Perspectiva</span> e volume: liña do horizonte e <b>punto de fuga</b> (onde se xuntan todas as liñas).</td></tr>
-  </table></div>
+<div class="cols">
+<ul class="dash">
+<li>🏛️ Admiración polas <b>ruínas da antiga Roma</b>.</li>
+<li>💰 Crecemento da <b>burguesía</b>: banqueiros e comerciantes que encargan obras.</li>
+</ul>
+<ul class="dash">
+<li>⚔️ Conquista turca de <b>Constantinopla</b> (1453): os sabios fuxen a Italia co seu coñecemento.</li>
+<li>🧠 O <b>humanismo</b>: o ser humano no centro (<span class="hp">antropocentrismo</span>).</li>
+</ul>
+</div>
+<p class="note blue" style="font-size:1.25rem">A arte aprendíase no <b>taller do mestre</b>, con oficiais e aprendices. Leonardo da Vinci foi aprendiz de Verrocchio.</p>
+<div class="hd"><h3>As claves artísticas</h3><div class="tw"><table>
+<tr><td><b>1. A Antigüidade grecorromana</b></td><td>Volven as <span class="hg">columnas, frontóns, arcos, bóvedas e cúpulas</span>.</td></tr>
+<tr><td><b>2. Temas mitolóxicos e cristiáns</b></td><td>Deuses gregos e romanos xunto a escenas da Biblia: <span class="hg">O nacemento de Venus · Virxe das Rochas</span>.</td></tr>
+<tr><td><b>3. A medida humana</b></td><td>Volve o <span class="hp">canon</span> clásico e a <span class="hp">proporción</span>: o corpo mide 8 cabezas; os brazos abertos = a altura.</td></tr>
+<tr><td><b>4. A natureza e as súas leis</b></td><td>Paisaxes e retratos realistas. <span class="hp">Perspectiva</span> e volume: liña do horizonte e <b>punto de fuga</b> (onde se xuntan todas as liñas).</td></tr>
+</table></div></div>
 
-  <h3>O Quattrocento · século XV · Florencia</h3>
-  <div class="cols">
-    <div>
-      <p><b>Florencia</b> é a capital cultural. Alí viven os <b>Medici</b>, que actúan como <span class="hp">mecenas</span>: pagan e protexen os artistas.</p>
-      <ul class="dash">
-        <li><b>Arquitectura</b>: <b>Brunelleschi</b>, <span class="hg">dobre cúpula de Santa María das Flores</span> (base octogonal); pazos de inspiración romana: <span class="hg">Pitti e Rucellai</span>.</li>
-        <li><b>Escultura</b>: <b>Ghiberti</b> (<span class="hg">Portas do Paraíso</span>), Donatello, <b>Verrocchio</b> (<span class="hg">O capitán Colleoni</span>), Luca della Robbia.</li>
-      </ul>
-    </div>
-    <div>
-      <ul class="dash">
-        <li><b>Pintura</b>: <span class="hy">composición triangular</span> (simetría, equilibrio e perfección).
+<div class="hd"><h3>O Quattrocento · século XV · Florencia</h3><div class="cols">
+<div>
+<p><b>Florencia</b> é a capital cultural. Alí viven os <b>Medici</b>, que actúan como <span class="hp">mecenas</span>: pagan e protexen os artistas.</p>
+<ul class="dash">
+<li><b>Arquitectura</b>: <b>Brunelleschi</b>, <span class="hg">dobre cúpula de Santa María das Flores</span> (base octogonal); pazos de inspiración romana: <span class="hg">Pitti e Rucellai</span>.</li>
+<li><b>Escultura</b>: <b>Ghiberti</b> (<span class="hg">Portas do Paraíso</span>), Donatello, <b>Verrocchio</b> (<span class="hg">O capitán Colleoni</span>), Luca della Robbia.</li>
+</ul>
+</div>
+<div>
+<ul class="dash">
+<li><b>Pintura</b>: <span class="hy">composición triangular</span> (simetría, equilibrio e perfección).
           <ul class="dash"><li><b>Sandro Botticelli</b>: temas mitolóxicos, figuras femininas danzantes, delicadas, con teas vaporosas. <span class="hg">O nacemento de Venus</span></li></ul></li>
-      </ul>
-      <p><span class="stamp">OLLO!</span> <span class="note">Quattrocento = 1400 = <u>século XV</u> (Florencia).</span></p>
-    </div>
-  </div>
-  <span class="pg">páx. 12</span>
-</section>
+</ul>
+<p><span class="stamp">OLLO!</span> <span class="note">Quattrocento = 1400 = <u>século XV</u> (Florencia).</span></p>
+</div>
+</div></div>
 
+<span class="pg">páx. 12</span>
+</section>
 <!-- ===================== HISTORIA 2 ===================== -->
 <section class="sheet" id="h2">
-  <span class="materia t-his">Historia</span>
-  <h2 class="tema">O Cinquecento <small>século XVI · Roma</small></h2>
-  <p>No <b>Cinquecento</b> (1500 = <span class="hy">século XVI</span>) a capital cultural trasládase a <b>Roma</b>. Arquitectura: <span class="hg">San Pedro do Vaticano</span>, de <b>Bramante</b>, coa cúpula de <b>Miguel Anxo</b>.</p>
-
-  <div class="cols3">
-    <div class="box">
-      <h4 style="margin-top:0">🗿 Miguel Anxo</h4>
-      <p><b>Escultor</b> en mármore: <span class="hg">Moisés, David, a Piedade</span>. Figuras con forza, expresividade e volume.</p>
-      <p><b>Pintor</b>: <span class="hg">Capela Sixtina</span> (teito: a <i>Creación</i>; frontal: o <i>Xuízo final</i>). A súa forza: a <span class="hp">terribilità</span>.</p>
-    </div>
-    <div class="box">
-      <h4 style="margin-top:0">🖌️ Leonardo da Vinci</h4>
-      <p>Mestre do <span class="hp">claroscuro</span> e do <span class="hp">sfumato</span>: os contornos esvaécense.</p>
-      <p><span class="hg">A Gioconda, Virxe das Rochas, A última cea</span>.</p>
-    </div>
-    <div class="box">
-      <h4 style="margin-top:0">🎨 Rafael Sanzio</h4>
-      <p>Especialista en <span class="hp">madonne</span> (Virxes). Gran dominio do debuxo e da cor.</p>
-      <p><span class="hg">A Escola de Atenas, A bela xardineira</span>.</p>
-    </div>
-  </div>
+<div class="hd"><span class="materia t-his">Historia</span><h2 class="tema">O Cinquecento <small>século XVI · Roma</small></h2><p>No <b>Cinquecento</b> (1500 = <span class="hy">século XVI</span>) a capital cultural trasládase a <b>Roma</b>. Arquitectura: <span class="hg">San Pedro do Vaticano</span>, de <b>Bramante</b>, coa cúpula de <b>Miguel Anxo</b>.</p></div>
 
 
-  <div class="cols">
-    <div class="post">
-      <h4>Truco: as tres capitais</h4>
-      <p><b>Florencia</b> (s. XV, Medici, Botticelli) → <b>Roma</b> (s. XVI, papas, Miguel Anxo, Leonardo, Rafael).</p>
-    </div>
-    <div class="box red">
-      <h4 style="margin-top:0;color:var(--red)">Mecenas</h4>
-      <p>Persoa rica que <b>paga e protexe</b> artistas a cambio de prestixio. <span class="hg">Os Medici en Florencia; o papa Xulio II con Miguel Anxo.</span></p>
-    </div>
-  </div>
-  <span class="pg">páx. 13</span>
+<div class="cols3">
+<div class="box">
+<h4 style="margin-top:0">🗿 Miguel Anxo</h4>
+<p><b>Escultor</b> en mármore: <span class="hg">Moisés, David, a Piedade</span>. Figuras con forza, expresividade e volume.</p>
+<p><b>Pintor</b>: <span class="hg">Capela Sixtina</span> (teito: a <i>Creación</i>; frontal: o <i>Xuízo final</i>). A súa forza: a <span class="hp">terribilità</span>.</p>
+</div>
+<div class="box">
+<h4 style="margin-top:0">🖌️ Leonardo da Vinci</h4>
+<p>Mestre do <span class="hp">claroscuro</span> e do <span class="hp">sfumato</span>: os contornos esvaécense.</p>
+<p><span class="hg">A Gioconda, Virxe das Rochas, A última cea</span>.</p>
+</div>
+<div class="box">
+<h4 style="margin-top:0">🎨 Rafael Sanzio</h4>
+<p>Especialista en <span class="hp">madonne</span> (Virxes). Gran dominio do debuxo e da cor.</p>
+<p><span class="hg">A Escola de Atenas, A bela xardineira</span>.</p>
+</div>
+</div>
+<div class="cols">
+<div class="post">
+<h4>Truco: as tres capitais</h4>
+<p><b>Florencia</b> (s. XV, Medici, Botticelli) → <b>Roma</b> (s. XVI, papas, Miguel Anxo, Leonardo, Rafael).</p>
+</div>
+<div class="box red">
+<h4 style="margin-top:0;color:var(--red)">Mecenas</h4>
+<p>Persoa rica que <b>paga e protexe</b> artistas a cambio de prestixio. <span class="hg">Os Medici en Florencia; o papa Xulio II con Miguel Anxo.</span></p>
+</div>
+</div>
+<span class="pg">páx. 13</span>
 </section>
-
 <!-- ===================== AUTOEXAME ===================== -->
-<section class="sheet brk" id="aut">
-  <h2 class="tema">Autoexame <small>contesto en voz alta ou nunha folla, e despois miro a resposta</small></h2>
-  <div class="cols">
-    <div>
-      <p class="note red" style="margin:.2em 0 0">1.º exame</p>
-      <h4 class="tagh t-cas">Lengua Castellana</h4>
-      <details><summary>1. ¿Qué relación semántica hay? planta (vegetal / piso) · vaca / baca · vino (bebida / de venir) · empezar / comenzar · vivo / muerto</summary><div class="ans">polisemia · homónimas homófonas · homónimas homógrafas · sinonimia · antonimia</div></details>
-      <details><summary>2. ¿En qué se diferencian la polisemia y la homonimia?</summary><div class="ans">Polisemia: una sola palabra con varios significados (una entrada en el diccionario). Homonimia: dos palabras distintas con el mismo significante (entradas diferentes).</div></details>
-      <details><summary>3. En el Lazarillo, ¿quiénes son el emisor externo, el interno y el receptor interno?</summary><div class="ans">Externo: autor anónimo. Interno: Lázaro, que cuenta su vida. Receptor interno: «Vuestra Merced».</div></details>
-      <details><summary>4. ¿Qué figura es? a) Tus dientes son perlas. b) Del salón en el ángulo oscuro. c) Te lo he dicho un millón de veces. d) ¡Oh, mar!</summary><div class="ans">a) metáfora · b) hipérbaton · c) hipérbole · d) apóstrofe</div></details>
-      <details><summary>5. ¿Qué significan carpe diem, tempus fugit y ubi sunt?</summary><div class="ans">Aprovecha el momento · el tiempo huye · ¿dónde están los del pasado?</div></details>
-      <details><summary>6. ¿Por qué con Carlos I hay optimismo y en el siglo XVII desengaño?</summary><div class="ans">Con Carlos I: España imperial, apertura y riqueza de América. En el XVII: reyes débiles con validos, guerras, epidemias, expulsión de los moriscos, ruina y pobreza: el mundo parece un engaño.</div></details>
-      <details><summary>7. ¿Renacimiento o Barroco? claroscuro · equilibrio · validos · antropocentrismo · Garcilaso · Quevedo</summary><div class="ans">Barroco · Renacimiento · Barroco · Renacimiento · Renacimiento · Barroco</div></details>
-      <h4 class="tagh t-xeo">Xeografía</h4>
-      <details><summary>8. Sector? pescador · fábrica de conservas · profesora · camioneiro</summary><div class="ans">primario · secundario · terciario · terciario</div></details>
-      <details><summary>9. Cales son os tres axentes económicos e que fai cada un?</summary><div class="ans">Familias (consomen e traballan), empresas (producen para gañar diñeiro) e o Estado (leis, impostos e servizos).</div></details>
-      <details><summary>10. Que é o desenvolvemento sostible? Di dúas accións de consumo responsable.</summary><div class="ans">Satisfacer as necesidades do presente sen comprometer as das xeracións futuras. Ex.: reutilizar e reciclar, apagar as luces, ir andando ou en bici.</div></details>
-    </div>
-    <div>
-      <p class="note red" style="margin:.2em 0 0">2.º exame</p>
-      <h4 class="tagh t-gal">Lingua Galega</h4>
-      <details><summary>11. Analiza: pasteleiras · subsolo · inxusto</summary><div class="ans">pastel- (lexema) -eir- (sufixo) -a (xénero) -s (número) · sub- (prefixo) sol- (lexema) -o · in- (prefixo) xust- (lexema) -o</div></details>
-      <details><summary>12. Morfemas flexivos e derivativos: diferenza.</summary><div class="ans">Flexivos (xénero e número) non crean palabras novas; derivativos (prefixos e sufixos) si.</div></details>
-      <details><summary>13. Quen mandaba de verdade na Galicia feudal? Que era o foro?</summary><div class="ans">A nobreza (os Traba, os Castro) e os mosteiros. O foro: contrato polo que o campesiño traballaba a terra do señor a cambio dunha renda.</div></details>
-      <details><summary>14. Etapas da lírica medieval e os reis trobadores.</summary><div class="ans">Primitiva, florecemento e decadencia. Afonso X, Afonso III e don Dinís (florecemento).</div></details>
-      <details><summary>15. Trobador, xograr, menestrel e soldadeira: que fai cada un?</summary><div class="ans">Compón · recita · toca instrumentos · canta e baila.</div></details>
-      <details><summary>16. Que é a coita de amor? E a senhor e a mesura?</summary><div class="ans">Coita: sufrimento por non ser correspondido. Senhor: a dama casada e nobre. Mesura: discreción, non dicir o nome.</div></details>
-      <h4 class="tagh t-his">Historia</h4>
-      <details><summary>17. Catro orixes da arte renacentista.</summary><div class="ans">Ruínas de Roma, crecemento da burguesía, caída de Constantinopla e humanismo.</div></details>
-      <details><summary>18. Quattrocento e Cinquecento: século, cidade e artistas.</summary><div class="ans">Quattrocento: s. XV, Florencia (Medici, Brunelleschi, Ghiberti, Botticelli). Cinquecento: s. XVI, Roma (Miguel Anxo, Leonardo, Rafael, Bramante).</div></details>
-      <details><summary>19. Autor? Moisés · A Gioconda · A Escola de Atenas · O nacemento de Venus · Portas do Paraíso</summary><div class="ans">Miguel Anxo · Leonardo · Rafael · Botticelli · Ghiberti</div></details>
-      <details><summary>20. Que é o sfumato? E a perspectiva?</summary><div class="ans">Sfumato: técnica de Leonardo na que os contornos se esvaecen. Perspectiva: dar sensación de profundidade; todas as liñas van a un punto de fuga.</div></details>
-    </div>
-  </div>
-  <p class="firma" style="margin-top:1.2em">Ánimo! Se o entendo, non teño que memorizalo coma un papagaio ★</p>
-  <span class="pg">páx. 14</span>
-</section>
+<section class="sheet" id="aut">
+<div class="hd"><h2 class="tema">Autoexame <small>contesto en voz alta ou nunha folla, e despois miro a resposta</small></h2><div class="cols">
+<div>
+<p class="note red" style="margin:.2em 0 0">1.º exame</p>
+<h4 class="tagh t-cas">Lengua Castellana</h4>
+<details><summary>1. ¿Qué relación semántica hay? planta (vegetal / piso) · vaca / baca · vino (bebida / de venir) · empezar / comenzar · vivo / muerto</summary><div class="ans">polisemia · homónimas homófonas · homónimas homógrafas · sinonimia · antonimia</div></details>
+<details><summary>2. ¿En qué se diferencian la polisemia y la homonimia?</summary><div class="ans">Polisemia: una sola palabra con varios significados (una entrada en el diccionario). Homonimia: dos palabras distintas con el mismo significante (entradas diferentes).</div></details>
+<details><summary>3. En el Lazarillo, ¿quiénes son el emisor externo, el interno y el receptor interno?</summary><div class="ans">Externo: autor anónimo. Interno: Lázaro, que cuenta su vida. Receptor interno: «Vuestra Merced».</div></details>
+<details><summary>4. ¿Qué figura es? a) Tus dientes son perlas. b) Del salón en el ángulo oscuro. c) Te lo he dicho un millón de veces. d) ¡Oh, mar!</summary><div class="ans">a) metáfora · b) hipérbaton · c) hipérbole · d) apóstrofe</div></details>
+<details><summary>5. ¿Qué significan carpe diem, tempus fugit y ubi sunt?</summary><div class="ans">Aprovecha el momento · el tiempo huye · ¿dónde están los del pasado?</div></details>
+<details><summary>6. ¿Por qué con Carlos I hay optimismo y en el siglo XVII desengaño?</summary><div class="ans">Con Carlos I: España imperial, apertura y riqueza de América. En el XVII: reyes débiles con validos, guerras, epidemias, expulsión de los moriscos, ruina y pobreza: el mundo parece un engaño.</div></details>
+<details><summary>7. ¿Renacimiento o Barroco? claroscuro · equilibrio · validos · antropocentrismo · Garcilaso · Quevedo</summary><div class="ans">Barroco · Renacimiento · Barroco · Renacimiento · Renacimiento · Barroco</div></details>
+<h4 class="tagh t-xeo">Xeografía</h4>
+<details><summary>8. Sector? pescador · fábrica de conservas · profesora · camioneiro</summary><div class="ans">primario · secundario · terciario · terciario</div></details>
+<details><summary>9. Cales son os tres axentes económicos e que fai cada un?</summary><div class="ans">Familias (consomen e traballan), empresas (producen para gañar diñeiro) e o Estado (leis, impostos e servizos).</div></details>
+<details><summary>10. Que é o desenvolvemento sostible? Di dúas accións de consumo responsable.</summary><div class="ans">Satisfacer as necesidades do presente sen comprometer as das xeracións futuras. Ex.: reutilizar e reciclar, apagar as luces, ir andando ou en bici.</div></details>
+</div>
+<div>
+<p class="note red" style="margin:.2em 0 0">2.º exame</p>
+<h4 class="tagh t-gal">Lingua Galega</h4>
+<details><summary>11. Analiza: pasteleiras · subsolo · inxusto</summary><div class="ans">pastel- (lexema) -eir- (sufixo) -a (xénero) -s (número) · sub- (prefixo) sol- (lexema) -o · in- (prefixo) xust- (lexema) -o</div></details>
+<details><summary>12. Morfemas flexivos e derivativos: diferenza.</summary><div class="ans">Flexivos (xénero e número) non crean palabras novas; derivativos (prefixos e sufixos) si.</div></details>
+<details><summary>13. Quen mandaba de verdade na Galicia feudal? Que era o foro?</summary><div class="ans">A nobreza (os Traba, os Castro) e os mosteiros. O foro: contrato polo que o campesiño traballaba a terra do señor a cambio dunha renda.</div></details>
+<details><summary>14. Etapas da lírica medieval e os reis trobadores.</summary><div class="ans">Primitiva, florecemento e decadencia. Afonso X, Afonso III e don Dinís (florecemento).</div></details>
+<details><summary>15. Trobador, xograr, menestrel e soldadeira: que fai cada un?</summary><div class="ans">Compón · recita · toca instrumentos · canta e baila.</div></details>
+<details><summary>16. Que é a coita de amor? E a senhor e a mesura?</summary><div class="ans">Coita: sufrimento por non ser correspondido. Senhor: a dama casada e nobre. Mesura: discreción, non dicir o nome.</div></details>
+<h4 class="tagh t-his">Historia</h4>
+<details><summary>17. Catro orixes da arte renacentista.</summary><div class="ans">Ruínas de Roma, crecemento da burguesía, caída de Constantinopla e humanismo.</div></details>
+<details><summary>18. Quattrocento e Cinquecento: século, cidade e artistas.</summary><div class="ans">Quattrocento: s. XV, Florencia (Medici, Brunelleschi, Ghiberti, Botticelli). Cinquecento: s. XVI, Roma (Miguel Anxo, Leonardo, Rafael, Bramante).</div></details>
+<details><summary>19. Autor? Moisés · A Gioconda · A Escola de Atenas · O nacemento de Venus · Portas do Paraíso</summary><div class="ans">Miguel Anxo · Leonardo · Rafael · Botticelli · Ghiberti</div></details>
+<details><summary>20. Que é o sfumato? E a perspectiva?</summary><div class="ans">Sfumato: técnica de Leonardo na que os contornos se esvaecen. Perspectiva: dar sensación de profundidade; todas as liñas van a un punto de fuga.</div></details>
+</div>
+</div></div>
 
+<p class="firma" style="margin-top:1.2em">Ánimo! Se o entendo, non teño que memorizalo coma un papagaio ★</p>
+<span class="pg">páx. 14</span>
+</section>
 </main>
 
 
