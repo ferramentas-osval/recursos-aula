@@ -157,7 +157,7 @@ ol.tech li::marker{font-family:var(--f-mark);color:var(--red)}
   .fecha{right:14px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@page{size:A4;margin:9mm 9mm 10mm}
+@page{size:A4;margin:9mm 9mm 12mm;@top-center{content:"\00a0"}@bottom-center{content:counter(page) "/" counter(pages);font:10pt/1 Arial,sans-serif;color:#555}}
 @media print{
   html,body{background:#fff}
   body{padding:0!important;font-size:11pt;line-height:1.34}
