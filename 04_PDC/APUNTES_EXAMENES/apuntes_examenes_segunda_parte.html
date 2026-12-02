@@ -239,6 +239,7 @@ table.mini td{padding:3px 8px}
 .tc .ti{position:absolute;top:6px;right:10px;font-size:1.5rem}
 .tc p{margin:0}
 .flow .n{overflow-wrap:anywhere}
+.tecl li{margin:.15em 0}
 .exbanner{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:16px 26px;border-radius:14px;color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18)}
 .exbanner.ex1{background:linear-gradient(90deg,var(--cas) 0 50%,#3f9a52 50% 100%)}
 .exbanner.ex2{background:linear-gradient(90deg,#8a5cc4 0 50%,var(--his) 50% 100%)}
@@ -248,7 +249,7 @@ table.mini td{padding:3px 8px}
   .sheet{padding:4mm 5mm 5mm 14mm!important}
   .sheet:has(.materia){padding-top:8mm!important}
   .materia{left:16mm}
-  .stack{gap:3mm}
+  .stack{gap:1.5mm}
   .tec{gap:2.5mm;grid-template-columns:repeat(4,1fr)}
   .tc{padding:1.5mm 2.5mm;transform:none!important}
   .tc h4{font-size:11pt}
@@ -257,8 +258,6 @@ table.mini td{padding:3px 8px}
   .exbanner{break-after:avoid;padding:3mm 6mm;border-radius:3mm;box-shadow:none}
   .exbanner .exn{font-size:18pt}
   .exbanner .ext{font-size:16pt}
-  #b2,#aut2{break-before:page}
-  .stack>section:not(#b2):not(#b2~section){zoom:.94}
   #aut1 .hd,#aut2 .hd{break-inside:auto}
   #aut1 .cols,#aut2 .cols{display:block!important;column-count:2;column-gap:6mm}
   #portada{break-after:page;margin-top:12mm}
@@ -308,16 +307,19 @@ table.mini td{padding:3px 8px}
 </ul>
 </div>
 <div>
-<h3 style="margin-top:.2em">Antes de empezar</h3>
-<p>Na seguinte folla tes <a href="#tec" style="color:var(--red)"><b>as técnicas de estudo</b></a> para a semana anterior a cada exame. Léea primeiro: non se trata de estudar máis horas, senón de estudar mellor.</p>
-<div class="box red">
-<h4 style="margin-top:0;color:var(--red)">Cada materia na súa lingua</h4>
-<p><b>Lengua castellana</b> está en castelán; <b>Xeografía</b>, <b>Lingua galega</b> e <b>Historia</b>, en galego, como nas presentacións.</p>
-</div>
-<div class="box green">
-<h4 style="margin-top:0">Tamén tes…</h4>
-<ul class="dash"><li>os <b>esquemas da segunda parte</b> no panel (🗺️), para copiar e repasar;</li><li>os <b>boletíns</b> de cada tema, cos exercicios feitos en clase;</li><li>os <b>modelos de exame</b>, para ensaiar con reloxo.</li></ul>
-</div>
+<h3 style="margin-top:.2em">Unha semana antes: así estudo</h3>
+<p style="margin:0 0 .3em"><span class="stamp">OLLO!</span> <span class="note">Reler dá a sensación de que xa o sei, pero esquécese axiña: <u>obrigo o cerebro a lembrar</u>.</span></p>
+<ul class="dash tecl">
+<li>🧠 <b>Lembro sen mirar:</b> leo, <span class="hy">pecho os apuntes</span> e digo ou escribo o que lembro.</li>
+<li>📅 <b>Pouco cada día:</b> <span class="hy">30 minutos diarios</span> mellor ca tres horas o último día.</li>
+<li>🗺️ <b>Esquema en branco:</b> fágoo de memoria e comparo co da clase.</li>
+<li>🗣️ <b>Explícallo a alguén</b> da casa coas miñas palabras.</li>
+<li>🃏 <b>Tarxetas</b> para vocabulario, autores e obras: as que fallo volven ao montón.</li>
+<li>⏱️ <b>Ensaio con reloxo:</b> fago o <span class="hy">modelo de exame</span> en 50 minutos.</li>
+<li>❌ <b>Lista de fallos:</b> ao día seguinte empezo por ela.</li>
+<li>🍅 <b>25 minutos sen móbil</b> + 5 de descanso.</li>
+</ul>
+<p class="note blue" style="margin:.3em 0 0">E durmo ben: mentres durmo, o cerebro garda o que estudei.</p>
 </div>
 </div>
 <div class="post" style="max-width:none">
@@ -325,23 +327,6 @@ table.mini td{padding:3px 8px}
 <p><span class="hy">Amarelo</span> = idea clave · <span class="hg">verde</span> = exemplo · <span class="hp">rosa</span> = palabra técnica que teño que usar no exame · <span class="red note" style="font-size:1.25rem">boli vermello</span> = trucos e avisos do profe. O que está en <span class="stamp" style="font-size:.75rem">OLLO!</span> é o que máis se confunde.</p>
 </div>
 <span class="pg">páx. 0</span>
-</section>
-<!-- ===================== TÉCNICAS ===================== -->
-<section class="sheet" id="tec">
-<div class="hd"><h2 class="tema">Unha semana antes: así estudo <small>técnicas que funcionan (e outras que só o parecen)</small></h2><p><span class="stamp">OLLO!</span> <span class="note">Ler e reler os apuntes dá a sensación de que xa o sei, pero esquécese axiña. O que de verdade funciona é <u>obrigar o cerebro a lembrar</u>.</span></p></div>
-
-<div class="tec">
-<div class="tc"><span class="ti">🧠</span><h4>1. Lembro sen mirar</h4><p>Leo un apartado, <span class="hy">pecho os apuntes</span> e escribo ou digo todo o que lembro. Despois comparo e completo en <span class="red">vermello</span> o que faltaba.</p></div>
-<div class="tc"><span class="ti">📅</span><h4>2. Repaso espaciado</h4><p>Mellor <span class="hy">30 minutos cada día</span> ca tres horas o último día. Volvo a cada tema dúas ou tres veces na semana, deixando días polo medio.</p></div>
-<div class="tc"><span class="ti">🗺️</span><h4>3. O esquema en branco</h4><p>Nunha folla baleira debuxo <span class="hy">de memoria</span> o esquema dun tema. Despois comparo co esquema da clase e marco o que esquecín.</p></div>
-<div class="tc"><span class="ti">🗣️</span><h4>4. Explícallo a alguén</h4><p>Se llo podo explicar <span class="hy">coas miñas palabras</span> a alguén da casa, é que o entendo. Se me atasco, aí está o que teño que repasar.</p></div>
-<div class="tc"><span class="ti">🃏</span><h4>5. Tarxetas</h4><p>Para o vocabulario, as datas, os autores e as obras: pregunta por un lado e resposta polo outro. <span class="hy">As que fallo volven</span> ao montón.</p></div>
-<div class="tc"><span class="ti">⏱️</span><h4>6. Ensaio con reloxo</h4><p>Fago o <span class="hy">modelo de exame</span> en 50 minutos, sen mirar, e corríxoo eu. Escribir as redaccións de verdade é a mellor práctica.</p></div>
-<div class="tc"><span class="ti">❌</span><h4>7. A miña lista de fallos</h4><p>Apunto cada erro do autoexame ou do modelo. Ao día seguinte <span class="hy">empezo por ela</span>: é o que máis nota sobe.</p></div>
-<div class="tc"><span class="ti">🍅</span><h4>8. Bloques de 25 minutos</h4><p>25 minutos concentrado e <span class="hy">sen móbil</span> (noutro cuarto) + 5 de descanso. Cada catro bloques, un descanso longo.</p></div>
-</div>
-<p class="note blue" style="font-size:1.3rem">Durmir ben non é perder o tempo: mentres durmo, o cerebro garda o que estudei. Estudar toda a noite antes do exame fai que esqueza máis.</p>
-<span class="pg">páx. 1</span>
 </section>
 <!-- ===================== BLOQUE 1 ===================== -->
 <section class="exbanner ex1" id="b1">
@@ -583,18 +568,17 @@ table.mini td{padding:3px 8px}
 <div>
 <h4 class="tagh t-cas">Lengua Castellana</h4>
 <details><summary>1. ¿Qué relación semántica hay? planta (vegetal / piso) · vaca / baca · vino (bebida / de venir) · empezar / comenzar · vivo / muerto</summary><div class="ans">polisemia · homónimas homófonas · homónimas homógrafas · sinonimia · antonimia</div></details>
-<details><summary>2. ¿En qué se diferencian la polisemia y la homonimia?</summary><div class="ans">Polisemia: una sola palabra con varios significados (una entrada en el diccionario). Homonimia: dos palabras distintas con el mismo significante (entradas diferentes).</div></details>
-<details><summary>3. En el Lazarillo, ¿quiénes son el emisor externo, el interno y el receptor interno?</summary><div class="ans">Externo: autor anónimo. Interno: Lázaro, que cuenta su vida. Receptor interno: «Vuestra Merced».</div></details>
-<details><summary>4. ¿Qué figura es? a) Tus dientes son perlas. b) Del salón en el ángulo oscuro. c) Te lo he dicho un millón de veces. d) Las estrellas nos miraban.</summary><div class="ans">a) metáfora · b) hipérbaton · c) hipérbole · d) personificación</div></details>
-<details><summary>5. ¿Qué significan carpe diem, tempus fugit y ubi sunt?</summary><div class="ans">Aprovecha el momento · el tiempo huye · ¿dónde están los del pasado?</div></details>
-<details><summary>6. ¿Por qué con Carlos I hay optimismo y en el siglo XVII desengaño?</summary><div class="ans">Con Carlos I: España imperial, apertura y riqueza de América. En el XVII: reyes débiles con validos, guerras, epidemias, expulsión de los moriscos, ruina y pobreza: el mundo parece un engaño.</div></details>
-<details><summary>7. ¿Renacimiento o Barroco? claroscuro · equilibrio · validos · antropocentrismo · Garcilaso · Quevedo</summary><div class="ans">Barroco · Renacimiento · Barroco · Renacimiento · Renacimiento · Barroco</div></details>
+<details><summary>2. En el Lazarillo, ¿quiénes son el emisor externo, el interno y el receptor interno?</summary><div class="ans">Externo: autor anónimo. Interno: Lázaro, que cuenta su vida. Receptor interno: «Vuestra Merced».</div></details>
+<details><summary>3. ¿Qué figura es? a) Tus dientes son perlas. b) Del salón en el ángulo oscuro. c) Te lo he dicho un millón de veces. d) Las estrellas nos miraban.</summary><div class="ans">a) metáfora · b) hipérbaton · c) hipérbole · d) personificación</div></details>
+<details><summary>4. ¿Qué significan carpe diem, tempus fugit y ubi sunt?</summary><div class="ans">Aprovecha el momento · el tiempo huye · ¿dónde están los del pasado?</div></details>
+<details><summary>5. ¿Por qué con Carlos I hay optimismo y en el siglo XVII desengaño?</summary><div class="ans">Con Carlos I: España imperial, apertura y riqueza de América. En el XVII: reyes débiles con validos, guerras, epidemias, expulsión de los moriscos, ruina y pobreza: el mundo parece un engaño.</div></details>
+<details><summary>6. ¿Renacimiento o Barroco? claroscuro · equilibrio · validos · antropocentrismo · Garcilaso · Quevedo</summary><div class="ans">Barroco · Renacimiento · Barroco · Renacimiento · Renacimiento · Barroco</div></details>
 </div>
 <div>
 <h4 class="tagh t-xeo">Xeografía</h4>
-<details><summary>8. Sector? pescador · fábrica de conservas · profesora · camioneiro</summary><div class="ans">primario · secundario · terciario · terciario</div></details>
-<details><summary>9. Cales son os tres axentes económicos e que fai cada un?</summary><div class="ans">Familias (consomen e traballan), empresas (producen para gañar diñeiro) e o Estado (leis, impostos e servizos).</div></details>
-<details><summary>10. Que é o desenvolvemento sostible? Di dúas accións de consumo responsable.</summary><div class="ans">Satisfacer as necesidades do presente sen comprometer as das xeracións futuras. Ex.: reutilizar e reciclar, apagar as luces, ir andando ou en bici.</div></details>
+<details><summary>7. Sector? pescador · fábrica de conservas · profesora · camioneiro</summary><div class="ans">primario · secundario · terciario · terciario</div></details>
+<details><summary>8. Cales son os tres axentes económicos e que fai cada un?</summary><div class="ans">Familias (consomen e traballan), empresas (producen para gañar diñeiro) e o Estado (leis, impostos e servizos).</div></details>
+<details><summary>9. Que é o desenvolvemento sostible? Di dúas accións de consumo responsable.</summary><div class="ans">Satisfacer as necesidades do presente sen comprometer as das xeracións futuras. Ex.: reutilizar e reciclar, apagar as luces, ir andando ou en bici.</div></details>
 </div>
 </div></div>
 
@@ -835,22 +819,20 @@ table.mini td{padding:3px 8px}
 <div>
 <h4 class="tagh t-gal">Lingua Galega</h4>
 <details><summary>1. Analiza: pasteleiras · subsolo · inxusto</summary><div class="ans">pastel- (lexema) -eir- (sufixo) -a (xénero) -s (número) · sub- (prefixo) sol- (lexema) -o · in- (prefixo) xust- (lexema) -o</div></details>
-<details><summary>2. Morfemas flexivos e derivativos: diferenza.</summary><div class="ans">Flexivos (xénero e número) non crean palabras novas; derivativos (prefixos e sufixos) si.</div></details>
-<details><summary>3. Quen mandaba de verdade na Galicia feudal? Que era o foro?</summary><div class="ans">A nobreza (os Traba, os Castro) e os mosteiros. O foro: contrato polo que o campesiño traballaba a terra do señor a cambio dunha renda.</div></details>
-<details><summary>4. Etapas da lírica medieval e os reis trobadores.</summary><div class="ans">Primitiva, florecemento e decadencia. Afonso X, Afonso III e don Dinís (florecemento).</div></details>
-<details><summary>5. Trobador, xograr, menestrel e soldadeira: que fai cada un?</summary><div class="ans">Compón · recita · toca instrumentos · canta e baila.</div></details>
-<details><summary>6. Que é a coita de amor? E a senhor e a mesura?</summary><div class="ans">Coita: sufrimento por non ser correspondido. Senhor: a dama casada e nobre. Mesura: discreción, non dicir o nome.</div></details>
+<details><summary>2. Quen mandaba de verdade na Galicia feudal? Que era o foro?</summary><div class="ans">A nobreza (os Traba, os Castro) e os mosteiros. O foro: contrato polo que o campesiño traballaba a terra do señor a cambio dunha renda.</div></details>
+<details><summary>3. Etapas da lírica medieval e os reis trobadores.</summary><div class="ans">Primitiva, florecemento e decadencia. Afonso X, Afonso III e don Dinís (florecemento).</div></details>
+<details><summary>4. Trobador, xograr, menestrel e soldadeira: que fai cada un?</summary><div class="ans">Compón · recita · toca instrumentos · canta e baila.</div></details>
+<details><summary>5. Que é a coita de amor? E a senhor e a mesura?</summary><div class="ans">Coita: sufrimento por non ser correspondido. Senhor: a dama casada e nobre. Mesura: discreción, non dicir o nome.</div></details>
 </div>
 <div>
 <h4 class="tagh t-his">Historia</h4>
-<details><summary>7. Catro orixes da arte renacentista.</summary><div class="ans">Ruínas de Roma, crecemento da burguesía, caída de Constantinopla e humanismo.</div></details>
-<details><summary>8. Quattrocento e Cinquecento: século, cidade e artistas.</summary><div class="ans">Quattrocento: s. XV, Florencia (Medici, Brunelleschi, Ghiberti, Botticelli). Cinquecento: s. XVI, Roma (Miguel Anxo, Leonardo, Rafael, Bramante).</div></details>
-<details><summary>9. Autor? Moisés · A Gioconda · A Escola de Atenas · O nacemento de Venus · Portas do Paraíso</summary><div class="ans">Miguel Anxo · Leonardo · Rafael · Botticelli · Ghiberti</div></details>
-<details><summary>10. Que é o sfumato? E a perspectiva?</summary><div class="ans">Sfumato: técnica de Leonardo na que os contornos se esvaecen. Perspectiva: dar sensación de profundidade; todas as liñas van a un punto de fuga.</div></details>
+<details><summary>6. Catro orixes da arte renacentista.</summary><div class="ans">Ruínas de Roma, crecemento da burguesía, caída de Constantinopla e humanismo.</div></details>
+<details><summary>7. Quattrocento e Cinquecento: século, cidade e artistas.</summary><div class="ans">Quattrocento: s. XV, Florencia (Medici, Brunelleschi, Ghiberti, Botticelli). Cinquecento: s. XVI, Roma (Miguel Anxo, Leonardo, Rafael, Bramante).</div></details>
+<details><summary>8. Autor? Moisés · A Gioconda · A Escola de Atenas · O nacemento de Venus · Portas do Paraíso</summary><div class="ans">Miguel Anxo · Leonardo · Rafael · Botticelli · Ghiberti</div></details>
+<details><summary>9. Que é o sfumato? E a perspectiva?</summary><div class="ans">Sfumato: técnica de Leonardo na que os contornos se esvaecen. Perspectiva: dar sensación de profundidade; todas as liñas van a un punto de fuga.</div></details>
 </div>
 </div></div>
 
-<p class="firma" style="margin-top:1.2em">Ánimo! Se o entendo, non teño que memorizalo coma un papagaio ★</p>
 </section>
 </main>
 
