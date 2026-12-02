@@ -204,6 +204,14 @@ ol.tech li::marker{font-family:var(--f-mark);color:var(--red)}
   .box,.post,.vcard,.def,tr,.flow{break-inside:avoid}
   h3{break-after:avoid}
   .firma{display:none}
+  /* Impresión robusta en todos los navegadores: nada de bloques enormes que no se puedan partir entre hojas */
+  #portada .cols{display:block}
+  #portada .cols>div+div{margin-top:3mm}
+  #portada .post{transform:none;break-inside:auto}
+  #portada .flow.vueltas{break-inside:avoid}
+  .voc{display:block;font-size:0}
+  .voc .vcard{display:inline-block;width:32.6%;margin:0 1% 2.2mm 0;vertical-align:top;font-size:11pt;break-inside:avoid}
+  .voc .vcard:nth-child(3n){margin-right:0}
   #t6{break-before:page}
   #t6 details{padding:.8mm 0}
   #t6 summary{font-size:10.5pt;line-height:1.28}
@@ -545,8 +553,7 @@ ol.tech li::marker{font-family:var(--f-mark);color:var(--red)}
     <button class="btn" id="btnSig" type="button" aria-pressed="false">Tapar significados</button>
     <button class="btn" id="btnWord" type="button" aria-pressed="false">Tapar palabras</button>
   </div>
-  <div class="voc" id="voc"></div>
-  <div class="box red" style="margin-top:1em">
+  <div class="box red" style="margin:0 0 1em">
     <h4 style="margin-top:0;color:var(--red)">Las parejas trampa del vocabulario</h4>
     <div class="cols3" style="gap:6px 18px">
       <p><b>valla</b> (cerca) · <b>vaya</b> (ir) · <b>baya</b> (fruto)</p>
@@ -557,6 +564,7 @@ ol.tech li::marker{font-family:var(--f-mark);color:var(--red)}
       <p><b>exigir</b>, <b>corregir</b> · pero <b>exijo</b>, <b>corrijo</b></p>
     </div>
   </div>
+  <div class="voc" id="voc"></div>
   <span class="pg">pág. 5</span>
 </section>
 
