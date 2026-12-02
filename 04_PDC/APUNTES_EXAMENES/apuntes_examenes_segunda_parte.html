@@ -257,7 +257,10 @@ table.mini td{padding:3px 8px}
   .exbanner{break-after:avoid;padding:3mm 6mm;border-radius:3mm;box-shadow:none}
   .exbanner .exn{font-size:18pt}
   .exbanner .ext{font-size:16pt}
-  #b2{break-before:page}
+  #b2,#aut2{break-before:page}
+  .stack>section:not(#b2):not(#b2~section){zoom:.94}
+  #aut1 .hd,#aut2 .hd{break-inside:auto}
+  #aut1 .cols,#aut2 .cols{display:block!important;column-count:2;column-gap:6mm}
   #portada{break-after:page;margin-top:12mm}
   .tc,.texto,.post,.box,table,tr,.flow,details{break-inside:avoid}
   h2.tema,h3,h4{break-after:avoid}
