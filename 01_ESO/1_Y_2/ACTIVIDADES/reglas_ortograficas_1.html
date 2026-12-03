@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reglas ortográficas 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Fredoka:wght@500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--tinta:#1d1d2b;--suave:#5c5a66;--linea:#cfcbc2;--noche:#22245e;
+ --c1:#d9480f;--c2:#1c7ed6;--c3:#2b8a3e;--c4:#ae3ec9;--c5:#e8590c;--c6:#0c8599;--c7:#c2255c;--c8:#5f3dc4;--c9:#5c940d;--c10:#364fc7;--c11:#a61e4d}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#e9e6df;font-family:"Atkinson Hyperlegible",Arial,sans-serif;color:var(--tinta);font-size:9.6pt;line-height:1.32}
+.barra{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:10px;padding:9px;background:rgba(233,230,223,.94);backdrop-filter:blur(4px)}
+.bt{font:700 15px "Atkinson Hyperlegible",Arial,sans-serif;background:var(--noche);color:#fff;border:none;border-radius:9px;padding:9px 18px;cursor:pointer}
+.bt:hover{filter:brightness(1.2)}
+#hojas{transform-origin:top left}
+html,body{overflow-x:hidden}
+.hoja{width:210mm;height:297mm;margin:6mm auto 10mm;background:#fff;box-shadow:0 3px 18px rgba(0,0,0,.18);padding:9mm 10mm 8mm;display:flex;flex-direction:column;gap:3mm;overflow:hidden;position:relative}
+.pie{position:absolute;left:10mm;right:10mm;bottom:3.5mm;display:flex;justify-content:space-between;font-size:7.5pt;color:var(--suave)}
+p{margin:0;text-align:justify;hyphens:auto}
+b{font-weight:700}
+/* cabecera */
+.cab{display:flex;align-items:center;gap:4mm;border-bottom:2.5px solid var(--noche);padding-bottom:2.5mm}
+.cab .logo{width:15mm;height:15mm;border-radius:4mm;background:var(--noche);color:#fff;display:grid;place-items:center;font:700 22pt Fredoka,sans-serif;flex:none}
+.cab h1{font:700 25pt/1 Fredoka,sans-serif;margin:0;color:var(--noche);letter-spacing:.01em}
+.cab .sub{font-size:9pt;color:var(--suave);margin-top:1mm}
+.cab .sello{margin-left:auto;font:700 15pt/1.05 Caveat,cursive;color:var(--c1);text-align:center;transform:rotate(-4deg);border:2px solid var(--c1);border-radius:3mm;padding:1.2mm 3mm}
+/* bloques */
+.bl{border:2px solid var(--c);border-radius:3.5mm;padding:2.2mm 3mm 2.6mm;position:relative;background:#fff}
+.bl>h2{display:flex;align-items:center;gap:2mm;margin:0 0 1.8mm;font:700 13pt/1.1 Fredoka,sans-serif;color:var(--c)}
+.bl>h2 .n{width:7.5mm;height:7.5mm;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:11pt;flex:none}
+.bl>h2 .ic{margin-left:auto;font-size:13pt}
+.fila{display:grid;gap:3mm}
+.f2{grid-template-columns:1fr 1fr}
+.tinte{background:color-mix(in srgb,var(--c) 9%,#fff)}
+.chip{display:inline-block;border:1.5px solid var(--c);color:var(--c);font-weight:700;border-radius:99px;padding:0 2.2mm;font-size:8.6pt;background:#fff}
+.truco{font:700 12.5pt/1.15 Caveat,cursive;color:var(--c)}
+.ej{font-style:italic}
+.no{color:var(--suave)}
+.no::before{content:"✗ ";font-style:normal;font-weight:700}
+.si::before{content:"✓ ";font-style:normal;font-weight:700;color:var(--c)}
+/* sílabas */
+.pal{display:inline-flex;gap:.6mm;vertical-align:middle}
+.sil{display:inline-block;min-width:6mm;text-align:center;border:1.4px solid var(--linea);border-radius:1.5mm;padding:.2mm 1.2mm;font-weight:700;font-size:10.5pt;background:#fff}
+.sil.t{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 0 0 1.2px #fff inset}
+/* 1 acentuación */
+.acent{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4mm}
+.tipo{border-radius:2.5mm;padding:1.8mm 2mm 2mm;background:color-mix(in srgb,var(--c) 8%,#fff);border:1.4px solid color-mix(in srgb,var(--c) 45%,#fff);display:flex;flex-direction:column;gap:1.2mm}
+.tipo h3{margin:0;font:700 12pt Fredoka,sans-serif;color:var(--c);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:1.5mm}
+.tipo h3 small{font:400 8pt "Atkinson Hyperlegible",sans-serif;color:var(--suave)}
+.esc{display:flex;gap:.7mm;justify-content:center;margin:.6mm 0}
+.esc i{width:6.5mm;height:5mm;border-radius:1.2mm;border:1.4px solid var(--linea);background:#fff}
+.esc i.t{background:var(--c);border-color:var(--c)}
+.regla{background:#fff;border:1.6px dashed var(--c);border-radius:2mm;padding:1mm 1.6mm;font-size:9pt;text-align:center;font-weight:700}
+.regla big{display:block;font:700 13pt/1.1 Fredoka,sans-serif;color:var(--c)}
+.tipo .ex{font-size:9pt;line-height:1.45}
+.franja{display:grid;grid-template-columns:1.25fr 1fr;gap:3mm;margin-top:2.2mm}
+.nota{border-left:3.5px solid var(--c);padding:.6mm 2.4mm;background:color-mix(in srgb,var(--c) 7%,#fff);border-radius:0 2mm 2mm 0;font-size:9pt}
+/* ecuaciones */
+.ecu{display:flex;align-items:center;gap:1.4mm;flex-wrap:wrap;font-size:10.5pt;margin:1mm 0 1.4mm}
+.pz{border:1.6px solid var(--c);border-radius:2mm;padding:.3mm 2mm;font-weight:700;background:#fff}
+.pz.res{background:var(--c);color:#fff}
+.op{font:700 13pt Fredoka,sans-serif;color:var(--c)}
+/* vocales */
+.vocal{display:flex;gap:2mm;align-items:center;justify-content:center;margin:.6mm 0 1.4mm}
+.v{border-radius:50%;display:grid;place-items:center;font:700 Fredoka,sans-serif;font-family:Fredoka,sans-serif;font-weight:700}
+.v.a{width:10mm;height:10mm;background:var(--c);color:#fff;font-size:15pt}
+.v.c{width:7mm;height:7mm;border:2px solid var(--c);color:var(--c);font-size:11pt;background:#fff}
+.vlab{font-size:8pt;color:var(--suave);text-align:center;line-height:1.1}
+.dip{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4mm}
+.caso{border:1.4px solid color-mix(in srgb,var(--c) 45%,#fff);border-radius:2.5mm;padding:1.6mm 2mm;background:color-mix(in srgb,var(--c) 7%,#fff);display:flex;flex-direction:column;gap:1mm}
+.caso h3{margin:0;font:700 11.5pt Fredoka,sans-serif;color:var(--c)}
+.caso .pal{justify-content:center;width:100%}
+.caso p{font-size:9pt}
+/* parejas */
+.parejas{display:grid;grid-template-columns:1fr 1fr;gap:1.2mm 2.4mm}
+.pj{display:grid;grid-template-columns:1fr 1fr;border:1.4px solid color-mix(in srgb,var(--c) 40%,#fff);border-radius:2mm;overflow:hidden;font-size:9pt}
+.pj>span{padding:.6mm 1.6mm}
+.pj>span:first-child{background:color-mix(in srgb,var(--c) 12%,#fff);border-right:1.4px dashed color-mix(in srgb,var(--c) 40%,#fff)}
+.pj b{font-size:10.5pt;color:var(--c)}
+.cab4{display:grid;grid-template-columns:1fr 1fr;font:700 8pt Fredoka,sans-serif;color:var(--suave);text-transform:uppercase;letter-spacing:.04em;padding:0 1.6mm}
+/* porqués */
+.pq{display:grid;grid-template-columns:repeat(4,1fr);gap:2.2mm}
+.pqc{border-radius:2.5mm;border:1.4px solid color-mix(in srgb,var(--c) 45%,#fff);background:color-mix(in srgb,var(--c) 7%,#fff);padding:1.4mm 1.8mm;display:flex;flex-direction:column;gap:.8mm}
+.pqc .w{font:700 13.5pt/1 Fredoka,sans-serif;color:var(--c)}
+.pqc .w small{font-size:14pt}
+.pqc .q{font-size:8.6pt;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.pqc p{font-size:9pt}
+/* homófonos */
+.hom{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8mm}
+.hc{border:1.4px solid color-mix(in srgb,var(--c) 40%,#fff);border-radius:2mm;padding:1.1mm 1.8mm;font-size:9pt;background:#fff}
+.hc div{display:flex;gap:1.4mm;align-items:baseline}
+.hc b{color:var(--c);font-size:10.5pt;min-width:12mm}
+.lista{margin:0;padding:0;list-style:none;font-size:9pt}
+.lista li{display:block;padding:.45mm 0;border-bottom:1px dotted var(--linea)}
+.lista li:last-child{border-bottom:none}
+.lista li b{color:var(--c)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm}
+.col h4{margin:0 0 .8mm;font:700 10.5pt Fredoka,sans-serif;color:var(--c)}
+.letras{display:grid;grid-template-columns:repeat(4,1fr);gap:2.2mm}
+.lt{border:1.4px solid color-mix(in srgb,var(--c) 40%,#fff);border-radius:2.5mm;padding:1.2mm 1.8mm;background:color-mix(in srgb,var(--c) 6%,#fff);font-size:9pt}
+.lt .L{font:700 15pt/1 Fredoka,sans-serif;color:var(--c);display:block;margin-bottom:.6mm}
+.grow{flex:1}
+.h1{font-size:10.8pt;line-height:1.36}
+.h1 .tipo .ex,.h1 .regla,.h1 .nota,.h1 .caso p{font-size:10pt}
+.h1 .regla big{font-size:15.5pt}
+.h1 .esc i{width:8mm;height:6mm}
+.h1 .tipo h3{font-size:13.5pt}
+.h1 .sil{font-size:12.5pt;min-width:8mm;padding:.5mm 1.8mm}
+.h1 .ecu{font-size:12pt}
+.h1 .bl>h2{font-size:14pt}
+.h1 .v.a{width:12mm;height:12mm;font-size:17pt}.h1 .v.c{width:8.5mm;height:8.5mm;font-size:13pt}
+.h1 .caso h3{font-size:12.5pt}
+.h2p{font-size:10.1pt}
+.h2p .lista,.h2p .pj,.h2p .hc,.h2p .pqc p,.h2p .lt{font-size:9.5pt}
+@media screen and (max-width:820px){.barra .bt{font-size:14px;padding:8px 14px}}
+@page{size:A4;margin:0}
+@media print{
+ body{background:#fff}
+ .barra{display:none!important}
+ #hojas{transform:none!important;height:auto!important;width:auto!important;margin:0!important}
+ .hoja{margin:0;box-shadow:none;break-after:page;page-break-after:always}
+ .hoja:last-child{break-after:auto;page-break-after:auto}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="barra"><button class="bt" onclick="window.print()">🖨️ Imprimir</button></div>
+<div id="hojas">
+
+<!-- ================= HOJA 1 ================= -->
+<section class="hoja h1">
+ <header class="cab">
+  <div class="logo">Ñ</div>
+  <div><h1>Reglas ortográficas 1</h1><div class="sub">Lengua Castellana y Literatura · 1.º ESO · con ejemplos de <i>¿Por qué tiene que ser todo tan difícil?</i></div></div>
+  <div class="sello">¡Míralo,<br>apréndelo!</div>
+ </header>
+
+ <div class="bl" style="--c:var(--c1)">
+  <h2><span class="n">1</span>Las tildes: agudas, llanas, esdrújulas y sobresdrújulas<span class="ic">🎯</span></h2>
+  <p style="margin-bottom:2mm">Primero busca la <b>sílaba tónica</b> (la que suena más fuerte). Cuenta <b>desde el final</b> de la palabra: la casilla de color es la tónica.</p>
+  <div class="acent">
+   <div class="tipo" style="--c:var(--c1)"><h3>Agudas <small>última</small></h3>
+    <div class="esc"><i></i><i></i><i class="t"></i></div>
+    <div class="regla">Tilde si acaban en<big>VOCAL · N · S</big></div>
+    <div class="ex"><span class="si ej">sofá, balón, compás</span><br><span class="no ej">reloj, papel, ciudad</span></div></div>
+   <div class="tipo" style="--c:var(--c2)"><h3>Llanas <small>penúltima</small></h3>
+    <div class="esc"><i></i><i class="t"></i><i></i></div>
+    <div class="regla">Tilde si <u>NO</u> acaban en<big>VOCAL · N · S</big></div>
+    <div class="ex"><span class="si ej">difícil, móvil, lápiz</span><br><span class="no ej">examen, guitarra, volumen</span></div></div>
+   <div class="tipo" style="--c:var(--c3)"><h3>Esdrújulas <small>antepenúltima</small></h3>
+    <div class="esc"><i></i><i class="t"></i><i></i><i></i></div>
+    <div class="regla">Llevan tilde<big>SIEMPRE</big></div>
+    <div class="ex"><span class="si ej">música, rápido, Sócrates, clarísimo</span></div></div>
+   <div class="tipo" style="--c:var(--c4)"><h3>Sobresdrújulas <small>antes</small></h3>
+    <div class="esc"><i class="t"></i><i></i><i></i><i></i></div>
+    <div class="regla">Llevan tilde<big>SIEMPRE</big></div>
+    <div class="ex"><span class="si ej">cuéntanoslo, pregúntaselo</span><br><span style="font-size:8pt;color:var(--suave)">(también <i>sobreesdrújulas</i>)</span></div></div>
+  </div>
+  <div class="franja">
+   <div class="nota" style="--c:var(--c1)"><span class="truco">Truco:</span> llama a la palabra como si gritaras desde lejos: <b>¡MÚ</b>-si-ca!, ba-<b>LÓN!</b> La sílaba que alargas es la tónica. Y recuerda: <b>agudas y llanas hacen lo contrario</b>.</div>
+   <div class="nota" style="--c:var(--c1)"><b>Monosílabos</b> (una sílaba): <b>sin tilde</b> → <i>fue, dio, vio, pie, ti</i>. Solo la llevan los de la tilde diacrítica (bloque 5).</div>
+  </div>
+ </div>
+
+ <div class="fila f2">
+  <div class="bl" style="--c:var(--c5)">
+   <h2><span class="n">2</span>Adverbios en <i>-mente</i><span class="ic">🧲</span></h2>
+   <p>El adjetivo <b>conserva su tilde</b> (si la tenía) y se le pega <i>-mente</i>.</p>
+   <div class="ecu"><span class="pz">rápido</span><span class="op">+</span><span class="pz">mente</span><span class="op">=</span><span class="pz res">rápidamente</span></div>
+   <div class="ecu"><span class="pz">lento</span><span class="op">+</span><span class="pz">mente</span><span class="op">=</span><span class="pz res">lentamente</span></div>
+   <p><span class="si ej">difícilmente, últimamente, tímidamente</span><br><span class="no ej">obviamente, fijamente, suavemente</span></p>
+  </div>
+  <div class="bl" style="--c:var(--c6)">
+   <h2><span class="n">3</span>Pronombres pegados al verbo<span class="ic">🧩</span></h2>
+   <p>Al pegar <i>me, te, se, lo, la, le, nos…</i> la palabra crece y suele volverse <b>esdrújula o sobresdrújula</b> → <b>tilde</b>.</p>
+   <div class="ecu"><span class="pz">corrigiendo</span><span class="op">+</span><span class="pz">la</span><span class="op">=</span><span class="pz res">corrigiéndola</span></div>
+   <div class="ecu"><span class="pz">cuenta</span><span class="op">+</span><span class="pz">nos</span><span class="op">+</span><span class="pz">lo</span><span class="op">=</span><span class="pz res">cuéntanoslo</span></div>
+   <p>Pero si queda <b>llana</b> acabada en vocal, no: <span class="no ej">dime, dale, ponlo, decirlo</span></p>
+  </div>
+ </div>
+
+ <div class="bl grow" style="--c:var(--c8)">
+  <h2><span class="n">4</span>Diptongos, triptongos e hiatos<span class="ic">🔗</span></h2>
+  <div style="display:grid;grid-template-columns:44mm 1fr;gap:3mm;align-items:start">
+   <div class="nota" style="--c:var(--c8);padding:1.4mm 2mm">
+    <div class="vocal"><span class="v a">A</span><span class="v a">E</span><span class="v a">O</span></div>
+    <div class="vlab"><b>abiertas</b> (fuertes)</div>
+    <div class="vocal" style="margin-top:1.6mm"><span class="v c">I</span><span class="v c">U</span></div>
+    <div class="vlab"><b>cerradas</b> (débiles)</div>
+   </div>
+   <div class="dip">
+    <div class="caso" style="--c:var(--c8)"><h3>🤝 Diptongo</h3>
+     <div class="pal"><span class="sil t">mie</span><span class="sil">do</span></div>
+     <p>Dos vocales en la <b>misma sílaba</b>: abierta + cerrada átona o dos cerradas: <i>au-dio, cue-la, jui-cio, ciu-dad</i>.</p></div>
+    <div class="caso" style="--c:var(--c8)"><h3>👨‍👩‍👦 Triptongo</h3>
+     <div class="pal"><span class="sil t">buey</span></div>
+     <p><b>Tres vocales</b> en una sílaba: cerrada + abierta + cerrada: <i>U-ru-guay, es-tu-diáis</i>.</p></div>
+    <div class="caso" style="--c:var(--c8)"><h3>✂️ Hiato</h3>
+     <div class="pal"><span class="sil t">tí</span><span class="sil">o</span></div>
+     <p>Las vocales <b>se separan</b>: <i>le-ón, po-e-ma</i>; o <b>í / ú tónica</b> + abierta: <i>o-í-dos, ha-bí-a, a-ún</i>.</p></div>
+   </div>
+  </div>
+  <div class="franja" style="grid-template-columns:1fr 1fr">
+   <div class="nota" style="--c:var(--c8)"><b>Tildes:</b> diptongos y triptongos siguen las reglas del bloque 1 (<i>canción, después</i>). Pero si la <b>i</b> o la <b>u</b> suenan fuertes junto a una abierta, llevan tilde <b>SIEMPRE</b>, aunque rompan las reglas: <i>tío, había, reír, aún</i>.</div>
+   <div class="nota" style="--c:var(--c8)"><span class="truco">¡Trampa!</span> En <b>gue, gui, que, qui</b> la <i>u</i> no suena: no hay diptongo → <i>gui-ta-rra, si-gue, Gui-lle</i>. Con diéresis sí suena: <i>pin-<b>güi</b>-no</i>.</div>
+  </div>
+ </div>
+ <div class="pie"><span>Reglas ortográficas 1 · Lengua Castellana y Literatura · 1.º ESO</span><span>1 / 2</span></div>
+</section>
+
+<!-- ================= HOJA 2 ================= -->
+<section class="hoja h2p">
+ <div class="fila" style="grid-template-columns:1.25fr 1fr">
+  <div class="bl" style="--c:var(--c2)">
+   <h2><span class="n">5</span>Tilde diacrítica<span class="ic">👯</span></h2>
+   <p style="margin-bottom:1.4mm">Palabras que se escriben igual pero <b>significan distinto</b>: la tilde las diferencia.</p>
+   <div class="cab4"><span>Con tilde</span><span>Sin tilde</span></div>
+   <div class="parejas" style="grid-template-columns:1fr">
+    <div class="pj"><span><b>tú</b> persona: <i>tú cantas</i></span><span><b>tu</b> de ti: <i>tu guitarra</i></span></div>
+    <div class="pj"><span><b>él</b> persona: <i>él vino</i></span><span><b>el</b> artículo: <i>el audio</i></span></div>
+    <div class="pj"><span><b>mí</b> persona: <i>a mí</i></span><span><b>mi</b> de mí: <i>mi móvil</i></span></div>
+    <div class="pj"><span><b>sí</b> afirmación: <i>sí, voy</i></span><span><b>si</b> condición: <i>si vienes</i></span></div>
+    <div class="pj"><span><b>sé</b> saber: <i>yo sé</i></span><span><b>se</b> pronombre: <i>se ríen</i></span></div>
+    <div class="pj"><span><b>dé</b> dar: <i>que me dé</i></span><span><b>de</b> preposición: <i>de Vigo</i></span></div>
+    <div class="pj"><span><b>té</b> bebida: <i>un té</i></span><span><b>te</b> pronombre: <i>te veo</i></span></div>
+    <div class="pj"><span><b>más</b> cantidad: <i>quiero más</i></span><span><b>mas</b> = pero</span></div>
+    <div class="pj"><span><b>aún</b> = todavía</span><span><b>aun</b> = incluso</span></div>
+   </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:3mm">
+   <div class="bl" style="--c:var(--c7)">
+    <h2><span class="n">6</span>¿Qué? ¿Cómo? ¿Dónde?<span class="ic">❓</span></h2>
+    <p><b>qué, quién, cuál, cómo, cuándo, dónde, cuánto</b> llevan tilde cuando <b>preguntan o exclaman</b>, aunque no haya signos ¿? ¡!</p>
+    <ul class="lista" style="margin-top:1.2mm">
+     <li><span class="si"></span><i>¿Dónde está? · No sé <b>dónde</b> meterme.</i></li>
+     <li><span class="si"></span><i>¡<b>Qué</b> difícil! · Le pregunta <b>cómo</b> está.</i></li>
+     <li><span class="no"></span><i>Es el sitio <b>donde</b> se esconde.</i></li>
+     <li><span class="no"></span><i><b>Cuando</b> llegue el sábado… · Dice <b>que</b> viene.</i></li>
+    </ul>
+   </div>
+   <div class="bl grow" style="--c:var(--c10)">
+    <h2><span class="n">10</span>Mayúsculas<span class="ic">🔠</span></h2>
+    <div class="dos">
+     <div class="col"><h4>✓ Con mayúscula</h4><ul class="lista">
+      <li>Al empezar y tras punto</li><li>Personas: <i>Raquel, Sócrates</i></li><li>Marcas: <i>Instagram</i></li><li>Hechos: <i>Tercera Guerra Mundial</i></li></ul></div>
+     <div class="col"><h4>✗ Con minúscula</h4><ul class="lista">
+      <li>Días: <i>miércoles, sábado</i></li><li>Meses: <i>marzo</i></li><li>Nombres comunes: <i>gimnasio, concurso, compañeros</i></li></ul></div>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <div class="bl" style="--c:var(--c3)">
+  <h2><span class="n">7</span>¿Por qué, porque, porqué o por que?<span class="ic">🤔</span></h2>
+  <div class="pq">
+   <div class="pqc" style="--c:var(--c3)"><span class="w">por qué</span><span class="q">❓ Pregunta</span><p><i>¿<b>Por qué</b> tiene que ser todo tan difícil?</i> · <i>No sé <b>por qué</b>.</i></p></div>
+   <div class="pqc" style="--c:var(--c3)"><span class="w">porque</span><span class="q">💬 Respuesta / causa</span><p><i>No fue <b>porque</b> tenía miedo.</i> = «ya que»</p></div>
+   <div class="pqc" style="--c:var(--c3)"><span class="w">porqué</span><span class="q">📦 = el motivo</span><p>Va con <b>el</b>: <i>Nadie entiende <b>el porqué</b>.</i> Plural: <i>los porqués</i>.</p></div>
+   <div class="pqc" style="--c:var(--c3)"><span class="w">por que</span><span class="q">🔁 = por el que</span><p><i>Esa es la razón <b>por (la) que</b> no sube al escenario.</i></p></div>
+  </div>
+ </div>
+
+ <div class="bl" style="--c:var(--c11)">
+  <h2><span class="n">8</span>Homófonos: suenan igual, se escriben distinto<span class="ic">👂</span></h2>
+  <div class="hom">
+   <div class="hc"><div><b>echa</b><span>verbo <i>echar</i>: <i>echa de menos</i></span></div><div><b>hecha</b><span>verbo <i>hacer</i>: <i>tarea hecha</i></span></div></div>
+   <div class="hc"><div><b>a ver</b><span>mirar: <i>¡a ver si…!</i></span></div><div><b>haber</b><span>verbo: <i>podría haber ido</i></span></div></div>
+   <div class="hc"><div><b>ahí</b><span>lugar 📍</span></div><div><b>hay</b><span>verbo <i>haber</i></span></div><div><b>¡ay!</b><span>queja 😖</span></div></div>
+   <div class="hc"><div><b>ha</b><span>verbo: <i>ha guardado</i></span></div><div><b>a</b><span>preposición: <i>voy a casa</i></span></div><div><b>¡ah!</b><span>sorpresa</span></div></div>
+   <div class="hc"><div><b>valla</b><span>cerca: <i>saltar la valla</i></span></div><div><b>vaya</b><span>de <i>ir</i> / ¡vaya!</span></div><div><b>baya</b><span>fruto 🫐</span></div></div>
+   <div class="hc"><div><b>votar</b><span>dar el voto 🗳️</span></div><div><b>botar</b><span>la pelota ⚽</span></div><p class="truco" style="font-size:11pt;margin-top:.4mm">Ahí hay un hombre que dice ¡ay!</p></div>
+  </div>
+ </div>
+
+ <div class="fila" style="grid-template-columns:1.1fr 1fr">
+  <div class="bl" style="--c:var(--c9)">
+   <h2><span class="n">9</span>¿Junto o separado?<span class="ic">🔍</span></h2>
+   <ul class="lista">
+    <li><b>tampoco</b> (= también no) · <b>tan poco</b> (= muy poco)</li>
+    <li><b>también</b> (= además) · <b>tan bien</b> (= muy bien)</li>
+    <li><b>sino</b> (= más bien) · <b>si no</b> (= en caso de que no)</li>
+    <li><b>demás</b> (= los otros) · <b>de más</b> (= de sobra)</li>
+    <li><b>sobre todo</b> (= especialmente) · <b>sobretodo</b> (abrigo)</li>
+    <li>Siempre separado: <b>de repente</b>, <b>a regañadientes</b> · siempre junto: <b>apenas</b></li>
+   </ul>
+   <p class="truco" style="margin-top:.8mm">Duda → sustituye: si cabe «muy…» o «en caso de que no», ¡va separado!</p>
+  </div>
+  <div class="bl" style="--c:var(--c6)">
+   <h2><span class="n">11</span>Letras que se confunden<span class="ic">🔤</span></h2>
+   <div class="letras" style="grid-template-columns:1fr 1fr">
+    <div class="lt" style="--c:var(--c6)"><span class="L">b / v</span><b>-aba</b> con b: <i>cantaba</i>. Ojo: <i>borra, vestuario</i>.</div>
+    <div class="lt" style="--c:var(--c6)"><span class="L">h</span><i>hacer, haber, hay, hoy, ha</i>: ¡la h no suena!</div>
+    <div class="lt" style="--c:var(--c6)"><span class="L">g / j</span>-ger, -gir con g: <i>fingir → finge</i>. <b>-aje</b> con j: <i>garaje</i>.</div>
+    <div class="lt" style="--c:var(--c6)"><span class="L">ll / y</span><i>ensayar → ensayan</i>, <i>toalla, callar</i>.</div>
+   </div>
+  </div>
+ </div>
+ <div class="pie"><span>Reglas ortográficas 1 · Lengua Castellana y Literatura · 1.º ESO</span><span>2 / 2</span></div>
+</section>
+</div>
+<script>
+(function(){const H=document.getElementById('hojas');
+function reset(){H.style.transform='';H.style.height='';H.style.width='';H.style.marginLeft=''}
+function fit(){reset();const mm=96/25.4,w=210*mm+16,cw=document.documentElement.clientWidth;const s=Math.min(1,(cw-8)/w);
+ if(s<1){const h=H.scrollHeight;H.style.width=w+'px';H.style.transformOrigin='top left';H.style.transform='scale('+s+')';H.style.marginLeft=((cw-w*s)/2)+'px';H.style.height=(h*s)+'px'}}
+addEventListener('resize',fit);fit();
+addEventListener('beforeprint',reset);addEventListener('afterprint',fit);})();
+</script>
+</body>
+</html>
