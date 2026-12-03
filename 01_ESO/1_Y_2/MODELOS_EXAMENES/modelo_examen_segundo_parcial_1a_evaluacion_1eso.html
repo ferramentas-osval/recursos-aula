@@ -89,6 +89,7 @@ svg{display:block}
 .texto .pn{display:inline-flex;align-items:center;justify-content:center;width:4.2mm;height:4.2mm;border-radius:50%;border:.3mm solid var(--ink);font-size:7.4pt;font-weight:700;margin-right:1.4mm;text-indent:0;vertical-align:.3mm}
 .texto p{text-indent:0}
 .ctx td{height:7.6mm;line-height:1.25}
+.ctx9 td{height:10mm}
 .hueco{display:inline-block;min-width:30mm;border-bottom:.3mm solid var(--ink);text-align:center;height:4.6mm;vertical-align:-1mm}
 .hueco .ans{font-size:11pt}
 .corrige{font-size:10.6pt;line-height:2.3;padding:.8mm 3.2mm}
@@ -138,58 +139,98 @@ body.imp-alumno .ans,body.imp-alumno .circle{display:none!important}
 
   <!-- 1 -->
   <div class="q">
-    <div class="qh"><span class="qn">1</span><span class="qt">Dictado de vocabulario. <span class="n">Escribe las cinco palabras que te dicte el profesor, bien escritas y con tilde si la llevan, y propón un sinónimo para cada una.</span></span><span class="nb"><i></i>/ 1</span></div>
+    <div class="qh"><span class="qn">1</span><span class="qt">Dictado de vocabulario. <span class="n">Escribe las cinco palabras que te dicte el profesor, bien escritas y con tilde si la llevan, y propón un sinónimo para cada una.</span> <span class="pp">(0,1 cada palabra y 0,1 cada sinónimo)</span></span><span class="nb"><i></i>/ 1</span></div>
     <table>
       <tr><th style="width:8mm">N.º</th><th>Palabra dictada</th><th>Sinónimo</th></tr>
-      <tr style="height:7mm"><td>1</td><td><span class="ans" data-cd="0"></span></td><td><span class="ans" data-cd="1"></span></td></tr>
-      <tr style="height:7mm"><td>2</td><td><span class="ans" data-cd="2"></span></td><td><span class="ans" data-cd="3"></span></td></tr>
-      <tr style="height:7mm"><td>3</td><td><span class="ans" data-cd="4"></span></td><td><span class="ans" data-cd="5"></span></td></tr>
-      <tr style="height:7mm"><td>4</td><td><span class="ans" data-cd="6"></span></td><td><span class="ans" data-cd="7"></span></td></tr>
-      <tr style="height:7mm"><td>5</td><td><span class="ans" data-cd="8"></span></td><td><span class="ans" data-cd="9"></span></td></tr>
+      <tr style="height:9mm"><td>1</td><td><span class="ans" data-cd="0"></span></td><td><span class="ans" data-cd="1"></span></td></tr>
+      <tr style="height:9mm"><td>2</td><td><span class="ans" data-cd="2"></span></td><td><span class="ans" data-cd="3"></span></td></tr>
+      <tr style="height:9mm"><td>3</td><td><span class="ans" data-cd="4"></span></td><td><span class="ans" data-cd="5"></span></td></tr>
+      <tr style="height:9mm"><td>4</td><td><span class="ans" data-cd="6"></span></td><td><span class="ans" data-cd="7"></span></td></tr>
+      <tr style="height:9mm"><td>5</td><td><span class="ans" data-cd="8"></span></td><td><span class="ans" data-cd="9"></span></td></tr>
     </table>
   </div>
 
   <!-- 2 -->
-  <div class="q">
-    <div class="qh"><span class="qn">2</span><span class="qt">Las palabras en su contexto. <span class="n">a) Completa cada oración con una palabra del vocabulario. ¡Ojo!: a veces tendrás que cambiar su forma (masculino o femenino, singular o plural, tiempo del verbo…).</span></span><span class="nb"><i></i>/ 1</span></div>
-    <table class="ctx">
+  <div class="q" style="margin-bottom:0">
+    <div class="qh"><span class="qn">2</span><span class="qt">Las palabras en su contexto.</span><span class="nb"><i></i>/ 1,1</span></div>
+    <p><span class="sub">a)</span> Completa cada oración con una palabra del vocabulario. ¡Ojo!: a veces tendrás que cambiar su forma (masculino o femenino, singular o plural, tiempo del verbo…). <span class="pp">(0,1 cada una: 0,5 p.)</span></p>
+    <table class="ctx ctx9">
       <tr><td>1. Los arqueólogos han encontrado monedas romanas en un <span class="hueco"><span class="ans" data-cd="10"></span></span> junto al río.</td></tr>
       <tr><td>2. Mi abuelo es tan <span class="hueco"><span class="ans" data-cd="11"></span></span> que, cuando se le mete una idea en la cabeza, nadie le hace cambiar.</td></tr>
       <tr><td>3. Los vecinos <span class="hueco"><span class="ans" data-cd="12"></span></span> al ayuntamiento que arreglara la calle cuanto antes.</td></tr>
       <tr><td>4. Ayer, Lucía <span class="hueco"><span class="ans" data-cd="13"></span></span> la invitación a la fiesta porque tenía un examen al día siguiente.</td></tr>
       <tr><td>5. Desde lo alto de la colina apenas se podía <span class="hueco"><span class="ans" data-cd="14"></span></span> el mar entre la niebla.</td></tr>
     </table>
-    <p style="margin-top:1.2mm"><span class="sub">b)</span> Rodea la palabra correcta: Tiene mucha <b>(actitud / aptitud)</b> para la música: aprende cualquier instrumento enseguida. <span class="ans" data-cd="15"></span> · Pon queso <b>(rayado / rallado)</b> en los macarrones. <span class="ans" data-cd="16"></span> · El perro saltó la <b>(vaya / valla / baya)</b> del jardín. <span class="ans" data-cd="17"></span></p>
+    <p style="margin-top:1.4mm"><span class="sub">b)</span> Escribe la palabra correcta y explica qué significa o de qué palabra procede. <span class="pp">(0,1 cada palabra y 0,1 cada explicación: 0,6 p.)</span></p>
+    <table>
+      <tr><th style="width:52%">Oración</th><th style="width:15%">Palabra</th><th>Significado o de qué palabra procede</th></tr>
+      <tr style="height:13mm"><td>1. Tiene mucha <b>(actitud / aptitud)</b> para la música: aprende cualquier instrumento enseguida.</td><td><span class="ans" data-cd="15"></span></td><td><span class="ans" data-cd="16"></span></td></tr>
+      <tr style="height:13mm"><td>2. Pon queso <b>(rayado / rallado)</b> en los macarrones.</td><td><span class="ans" data-cd="17"></span></td><td><span class="ans" data-cd="18"></span></td></tr>
+      <tr style="height:13mm"><td>3. El perro saltó la <b>(vaya / valla / baya)</b> del jardín.</td><td><span class="ans" data-cd="19"></span></td><td><span class="ans" data-cd="20"></span></td></tr>
+    </table>
   </div>
 
-  <!-- 3 -->
-  <div class="q" style="margin-bottom:0;flex:1;display:flex;flex-direction:column">
-    <div class="qh"><span class="qn">3</span><span class="qt">Ortografía.</span><span class="nb"><i></i>/ 1,75</span></div>
-    <p><span class="sub">a)</span> Este mensaje tiene <b>diez errores</b> de acentuación (tildes que faltan). Corrígelos sobre el propio texto. <span class="pp">(1 p.)</span></p>
-    <div class="texto corrige">«Ayer Marcos me pregunto si iria al entrenamiento. Le dije que tenia fiebre, pero el no me creyó y se lo conto rapidamente al entrenador. ¡Que mal me sentí! Al final, el entrenador me dijo: —Dimelo a mi la proxima vez».</div>
-    <span class="esp"><span class="ans para" data-cd="18"></span></span>
-    <p style="margin-top:1.4mm"><span class="sub">b)</span> Rodea la forma correcta. <span class="pp">(0,75 p.)</span></p>
-    <div class="opts">
-      <span>1. Este libro es para <b>(tu / tú)</b> hermano. <span class="ans" data-cd="19"></span></span>
-      <span>2. ¿<b>(Tu / Tú)</b> vienes mañana al partido? <span class="ans" data-cd="20"></span></span>
-      <span>3. Yo no <b>(se / sé)</b> la respuesta. <span class="ans" data-cd="21"></span></span>
-      <span>4. <b>(El / Él)</b> no quiere venir a la excursión. <span class="ans" data-cd="22"></span></span>
-      <span>5. Mi abuela toma un <b>(te / té)</b> cada tarde. <span class="ans" data-cd="23"></span></span>
-      <span>6. Bajo el pueblo hay un <b>(acuifero / acuífero)</b>. <span class="ans" data-cd="24"></span></span>
-      <span>7. Había mucho <b>(ruido / ruído)</b> en la calle. <span class="ans" data-cd="25"></span></span>
-      <span>8. Ayer <b>(construi / construí)</b> una cabaña. <span class="ans" data-cd="26"></span></span>
-    </div>
-  </div>
 </div>
-<div class="foot"><span>1º ESO · Segundo parcial · 1ª evaluación</span><span>Página 1 de 3</span></div>
+<div class="foot"><span>1º ESO · Segundo parcial · 1ª evaluación</span><span>Página 1 de 4</span></div>
 </section>
 
 <!-- ===================== PÁGINA 2 ===================== -->
 <section class="page"><div class="inner">
 
-  <!-- 4 -->
+  <!-- 3 -->
   <div class="q">
-    <div class="qh"><span class="qn">4</span><span class="qt">La narración. <span class="n">Lee el texto y contesta.</span></span><span class="nb"><i></i>/ 1,5</span></div>
+    <div class="qh"><span class="qn">3</span><span class="qt">Ortografía.</span><span class="nb"><i></i>/ 2,2</span></div>
+    <p><span class="sub">a)</span> En este mensaje faltan <b>seis tildes</b>. Corrígelas sobre el propio texto. <span class="pp">(0,1 cada una: 0,6 p.)</span></p>
+    <div class="texto corrige">«Ayer Marcos me pregunto si iria al entrenamiento. Le dije que tenia fiebre, pero no me creyó y se lo conto al entrenador. Al final, el entrenador me dijo: —Dimelo antes la proxima vez».</div>
+    <span class="esp"><span class="ans para" data-cd="21"></span></span>
+    <p style="margin-top:1.4mm"><span class="sub">b)</span> Escribe la forma correcta y justifica tu elección. <span class="pp">(0,1 cada forma y 0,1 cada justificación: 0,8 p.)</span></p>
+    <table>
+      <tr><th style="width:44%">Oración</th><th style="width:12%">Forma</th><th>¿Por qué?</th></tr>
+      <tr style="height:8.6mm"><td>1. Este libro es para <b>(tu / tú)</b> hermano.</td><td><span class="ans" data-cd="22"></span></td><td><span class="ans" data-cd="23"></span></td></tr>
+      <tr style="height:8.6mm"><td>2. Yo no <b>(se / sé)</b> la respuesta.</td><td><span class="ans" data-cd="24"></span></td><td><span class="ans" data-cd="25"></span></td></tr>
+      <tr style="height:8.6mm"><td>3. <b>(El / Él)</b> no quiere venir a la excursión.</td><td><span class="ans" data-cd="26"></span></td><td><span class="ans" data-cd="27"></span></td></tr>
+      <tr style="height:8.6mm"><td>4. Este regalo es para <b>(mi / mí)</b>.</td><td><span class="ans" data-cd="28"></span></td><td><span class="ans" data-cd="29"></span></td></tr>
+    </table>
+    <p style="margin-top:1.4mm"><span class="sub">c)</span> Completa con <b>por qué</b>, <b>porque</b>, <b>porqué</b> o <b>por que</b>. <span class="pp">(0,1 cada una: 0,4 p.)</span></p>
+    <div class="opts">
+      <span>1. ¿<span class="hueco"><span class="ans" data-cd="30"></span></span> no viniste ayer?</span>
+      <span>2. No fui <span class="hueco"><span class="ans" data-cd="31"></span></span> tenía fiebre.</span>
+      <span>3. Nadie entiende el <span class="hueco"><span class="ans" data-cd="32"></span></span> de su enfado.</span>
+      <span>4. Esa es la razón <span class="hueco"><span class="ans" data-cd="33"></span></span> me fui.</span>
+    </div>
+    <p style="margin-top:1.6mm"><span class="sub">d)</span> Copia estas palabras y ponles tilde si la necesitan: <b>ruido · cuidalo · construi · oido</b> <span class="pp">(0,1 cada una: 0,4 p.)</span></p>
+    <span class="esp" style="height:10mm"><span class="ans para" data-cd="34"></span></span>
+  </div>
+
+  <!-- 4 -->
+  <div class="q" style="margin-bottom:0;flex:1;display:flex;flex-direction:column">
+    <div class="qh"><span class="qn">4</span><span class="qt">La descripción. <span class="n">Lee estas dos descripciones de una lechuza y contesta.</span></span><span class="nb"><i></i>/ 1,2</span></div>
+    <div class="row">
+      <div class="texto" style="flex:1"><p style="text-indent:0"><b>A</b> Lechuza común (<i>Tyto alba</i>): ave rapaz nocturna de unos 35 centímetros. Tiene la cara blanca en forma de corazón, el dorso de color pardo dorado y las patas cubiertas de plumas.</p></div>
+      <div class="texto" style="flex:1"><p style="text-indent:0"><b>B</b> Cada noche aparecía en el tejado del pajar, silenciosa como un fantasma. Su cara era una luna pálida que nos vigilaba desde lo alto, y a mí me daba un miedo delicioso verla abrir aquellos ojos enormes.</p></div>
+    </div>
+    <p style="margin-top:1.4mm"><span class="sub">a)</span> ¿Qué tipo de descripción es cada una? Justifícalo con datos del texto. <span class="pp">(0,1 cada tipo y 0,1 cada justificación: 0,4 p.)</span></p>
+    <span class="esp" style="height:20mm"><span class="ans para" data-cd="35"></span></span>
+    <p><span class="sub">b)</span> Copia del texto B una <b>comparación</b> y una <b>metáfora</b>, y justifica por qué es cada una. <span class="pp">(0,1 cada ejemplo y 0,1 cada justificación: 0,4 p.)</span></p>
+    <table>
+      <tr><th style="width:24mm"></th><th style="width:42%">Ejemplo</th><th>¿Por qué lo es?</th></tr>
+      <tr style="height:10mm"><th>Comparación</th><td><span class="ans" data-cd="36"></span></td><td><span class="ans" data-cd="37"></span></td></tr>
+      <tr style="height:10mm"><th>Metáfora</th><td><span class="ans" data-cd="38"></span></td><td><span class="ans" data-cd="39"></span></td></tr>
+    </table>
+    <p style="margin-top:1.4mm"><span class="sub">c)</span> Reescribe esta descripción sin repetir los verbos <b>haber</b> y <b>tener</b>. <span class="pp">(0,4 p.)</span></p>
+    <p class="cita" style="padding-left:3mm">«En la plaza del pueblo hay una fuente de piedra que tiene cuatro caños. Al lado hay un banco que tiene el respaldo roto y detrás hay un castaño enorme que tiene las hojas amarillas».</p>
+    <span class="esp" style="flex:1;min-height:18mm"><span class="ans para" data-cd="40"></span></span>
+  </div>
+</div>
+<div class="foot"><span>1º ESO · Segundo parcial · 1ª evaluación</span><span>Página 2 de 4</span></div>
+</section>
+
+<!-- ===================== PÁGINA 3 ===================== -->
+<section class="page"><div class="inner">
+
+  <!-- 5 -->
+  <div class="q" style="margin-bottom:0;flex:1;display:flex;flex-direction:column">
+    <div class="qh"><span class="qn">5</span><span class="qt">La narración. <span class="n">Lee el texto y contesta.</span></span><span class="nb"><i></i>/ 1,7</span></div>
     <div class="texto">
       <h3>El reloj del abuelo</h3>
       <p>Mateo tenía doce años y vivía con su abuelo en una casa vieja de Baiona. Lo que más le gustaba de aquella casa era un reloj de pared que daba las horas con un sonido de campana.</p>
@@ -197,64 +238,48 @@ body.imp-alumno .ans,body.imp-alumno .circle{display:none!important}
       <p>Mateo pasó toda la semana buscando información en la biblioteca y desmontando piezas con mucho cuidado. Su prima Vera, que estaba celosa, le escondía las herramientas y se reía de él: —¡Yo creo que lo vas a romper del todo!</p>
       <p>El domingo por la mañana, mientras el abuelo desayunaba, el reloj volvió a sonar. El anciano se levantó, abrazó a su nieto y, desde entonces, Mateo le da cuerda cada noche.</p>
     </div>
-    <p style="margin-top:1.4mm"><span class="sub">a)</span> ¿Qué tipo de narrador tiene el texto? Justifícalo con dos palabras del texto. ¡Ojo con el párrafo 3! <span class="pp">(0,3 p.)</span></p>
-    <span class="esp" style="height:12mm"><span class="ans para" data-cd="27"></span></span>
-    <p><span class="sub">b)</span> Completa la tabla con los elementos de la narración. <span class="pp">(0,4 p.)</span></p>
+    <p style="margin-top:1.4mm"><span class="sub">a)</span> ¿Qué tipo de narrador tiene el texto? Justifícalo con datos del texto. ¡Ojo con el tercer párrafo! <span class="pp">(0,1 el tipo y 0,1 la justificación: 0,2 p.)</span></p>
+    <span class="esp" style="height:16mm"><span class="ans para" data-cd="41"></span></span>
+      <p style="margin-top:1.4mm"><span class="sub">b)</span> Completa la tabla con los elementos de la narración. <span class="pp">(0,1 cada uno: 0,4 p.)</span></p>
     <table>
-      <tr style="height:6.6mm"><th style="width:25mm">Protagonista</th><td><span class="ans" data-cd="28"></span></td><th style="width:25mm">Antagonista</th><td><span class="ans" data-cd="29"></span></td></tr>
-      <tr style="height:6.6mm"><th>Espacio</th><td><span class="ans" data-cd="30"></span></td><th>Tiempo</th><td><span class="ans" data-cd="31"></span></td></tr>
+      <tr style="height:7.4mm"><th style="width:25mm">Protagonista</th><td><span class="ans" data-cd="42"></span></td><th style="width:25mm">Antagonista</th><td><span class="ans" data-cd="43"></span></td></tr>
+      <tr style="height:7.4mm"><th>Espacio</th><td><span class="ans" data-cd="44"></span></td><th>Tiempo</th><td><span class="ans" data-cd="45"></span></td></tr>
     </table>
-    <p style="margin-top:1.4mm"><span class="sub">c)</span> Escribe qué párrafo o párrafos corresponden a cada parte de la estructura. <span class="pp">(0,4 p.)</span></p>
+    <p style="margin-top:1.4mm"><span class="sub">c)</span> Escribe qué párrafo corresponde a cada parte de la estructura y justifícalo: ¿qué ocurre en él? <span class="pp">(0,1 cada párrafo y 0,1 cada justificación: 0,8 p.)</span></p>
     <table>
-      <tr style="height:6.6mm"><th style="width:25%">Planteamiento</th><th style="width:25%">Nudo: conflicto</th><th style="width:25%">Nudo: acciones desencadenadas</th><th>Desenlace</th></tr>
-      <tr style="height:7mm"><td><span class="ans" data-cd="32"></span></td><td><span class="ans" data-cd="33"></span></td><td><span class="ans" data-cd="34"></span></td><td><span class="ans" data-cd="35"></span></td></tr>
+      <tr><th style="width:32mm">Parte</th><th style="width:20mm">Párrafo</th><th>¿Por qué? ¿Qué ocurre?</th></tr>
+      <tr style="height:9mm"><th>Planteamiento</th><td><span class="ans" data-cd="46"></span></td><td><span class="ans" data-cd="47"></span></td></tr>
+      <tr style="height:9mm"><th>Nudo: conflicto</th><td><span class="ans" data-cd="48"></span></td><td><span class="ans" data-cd="49"></span></td></tr>
+      <tr style="height:9mm"><th>Nudo: acciones</th><td><span class="ans" data-cd="50"></span></td><td><span class="ans" data-cd="51"></span></td></tr>
+      <tr style="height:9mm"><th>Desenlace</th><td><span class="ans" data-cd="52"></span></td><td><span class="ans" data-cd="53"></span></td></tr>
     </table>
-    <p style="margin-top:1.4mm"><span class="sub">d)</span> Reescribe la primera oración del párrafo 3 como si la contara <b>Mateo</b>, con narrador interno. <span class="pp">(0,4 p.)</span></p>
-    <span class="esp" style="height:12mm"><span class="ans para" data-cd="36"></span></span>
+    <p style="margin-top:1.4mm"><span class="sub">d)</span> Reescribe la primera oración del tercer párrafo como si la contara <b>Mateo</b>, con narrador interno. <span class="pp">(0,3 p.)</span></p>
+    <span class="esp" style="flex:1;min-height:14mm"><span class="ans para" data-cd="54"></span></span>
   </div>
-
-  <!-- 5 -->
-  <div class="q" style="margin-bottom:0;flex:1;display:flex;flex-direction:column">
-    <div class="qh"><span class="qn">5</span><span class="qt">La descripción. <span class="n">Lee estas dos descripciones de una lechuza y contesta.</span></span><span class="nb"><i></i>/ 1,5</span></div>
-    <div class="row">
-      <div class="texto" style="flex:1"><p style="text-indent:0"><b>A</b> Lechuza común (<i>Tyto alba</i>): ave rapaz nocturna de unos 35 centímetros. Tiene la cara blanca en forma de corazón, el dorso de color pardo dorado y las patas cubiertas de plumas.</p></div>
-      <div class="texto" style="flex:1"><p style="text-indent:0"><b>B</b> Cada noche aparecía en el tejado del pajar, silenciosa como un fantasma. Su cara era una luna pálida que nos vigilaba desde lo alto, y a mí me daba un miedo delicioso verla abrir aquellos ojos enormes.</p></div>
-    </div>
-    <p style="margin-top:1.4mm"><span class="sub">a)</span> ¿Qué tipo de descripción es cada una? Justifícalo con un rasgo de cada texto. <span class="pp">(0,5 p.)</span></p>
-    <span class="esp" style="height:18mm"><span class="ans para" data-cd="37"></span></span>
-    <p><span class="sub">b)</span> Copia del texto B una <b>comparación</b> y una <b>metáfora</b>. <span class="pp">(0,4 p.)</span></p>
-    <table>
-      <tr style="height:6.8mm"><th style="width:24mm">Comparación</th><td><span class="ans" data-cd="38"></span></td></tr>
-      <tr style="height:6.8mm"><th>Metáfora</th><td><span class="ans" data-cd="39"></span></td></tr>
-    </table>
-    <p style="margin-top:1.4mm"><span class="sub">c)</span> Reescribe esta descripción sin repetir los verbos <b>haber</b> y <b>tener</b>. <span class="pp">(0,6 p.)</span></p>
-    <p class="cita" style="padding-left:3mm">«En la plaza del pueblo hay una fuente de piedra que tiene cuatro caños. Al lado hay un banco que tiene el respaldo roto y detrás hay un castaño enorme que tiene las hojas amarillas».</p>
-    <span class="esp" style="flex:1;min-height:15mm"><span class="ans para" data-cd="40"></span></span>
-  </div>
-</div>
-<div class="foot"><span>1º ESO · Segundo parcial · 1ª evaluación</span><span>Página 2 de 3</span></div>
-</section>
-
-<!-- ===================== PÁGINA 3 ===================== -->
-<section class="page"><div class="inner">
-
   <!-- 6 -->
-  <div class="q">
-    <div class="qh"><span class="qn">6</span><span class="qt">Las modalidades textuales. <span class="n">Todos estos textos hablan del pulpo. Escribe a qué modalidad pertenece cada uno y qué rasgo del texto te lo indica.</span></span><span class="nb"><i></i>/ 1</span></div>
+  <div class="q" style="margin-bottom:0">
+    <div class="qh"><span class="qn">6</span><span class="qt">Las modalidades textuales. <span class="n">Todos estos textos hablan del pulpo. Escribe a qué modalidad pertenece cada uno y qué rasgo del texto te lo indica.</span> <span class="pp">(0,1 cada modalidad y 0,1 cada rasgo)</span></span><span class="nb"><i></i>/ 1,2</span></div>
     <table class="mod">
       <tr><th style="width:56%">Texto</th><th style="width:19%">Modalidad</th><th>¿En qué te fijas?</th></tr>
-      <tr><td><b>A</b> «Cuece el pulpo veinte minutos, córtalo con tijeras y añade sal gorda, aceite y pimentón».</td><td><span class="ans" data-cd="41"></span></td><td><span class="ans" data-cd="42"></span></td></tr>
-      <tr><td><b>B</b> «El verano pasado, mi abuela me llevó a la feria de O Carballiño. Probé el pulpo por primera vez y desde aquel día no he dejado de pedirlo».</td><td><span class="ans" data-cd="43"></span></td><td><span class="ans" data-cd="44"></span></td></tr>
-      <tr><td><b>C</b> «Cuando se siente en peligro, el pulpo expulsa una tinta oscura que confunde a sus depredadores y le permite escapar».</td><td><span class="ans" data-cd="45"></span></td><td><span class="ans" data-cd="46"></span></td></tr>
-      <tr><td><b>D</b> «Deberíamos proteger más al pulpo, porque es uno de los animales más inteligentes del mar y no merece que lo pesquen sin control».</td><td><span class="ans" data-cd="47"></span></td><td><span class="ans" data-cd="48"></span></td></tr>
-      <tr><td><b>E</b> «—¿Pedimos pulpo a feira? —¡Claro! Y unos cachelos para acompañar».</td><td><span class="ans" data-cd="49"></span></td><td><span class="ans" data-cd="50"></span></td></tr>
-      <tr><td><b>F</b> «Tenía la piel rugosa y anaranjada, unos ojos saltones como canicas y unos brazos larguísimos que no paraban de moverse».</td><td><span class="ans" data-cd="51"></span></td><td><span class="ans" data-cd="52"></span></td></tr>
+      <tr><td><b>A</b> «Cuece el pulpo veinte minutos, córtalo con tijeras y añade sal gorda, aceite y pimentón».</td><td><span class="ans" data-cd="55"></span></td><td><span class="ans" data-cd="56"></span></td></tr>
+      <tr><td><b>B</b> «El verano pasado, mi abuela me llevó a la feria de O Carballiño. Probé el pulpo por primera vez y desde aquel día no he dejado de pedirlo».</td><td><span class="ans" data-cd="57"></span></td><td><span class="ans" data-cd="58"></span></td></tr>
+      <tr><td><b>C</b> «Cuando se siente en peligro, el pulpo expulsa una tinta oscura que confunde a sus depredadores y le permite escapar».</td><td><span class="ans" data-cd="59"></span></td><td><span class="ans" data-cd="60"></span></td></tr>
+      <tr><td><b>D</b> «Deberíamos proteger más al pulpo, porque es uno de los animales más inteligentes del mar y no merece que lo pesquen sin control».</td><td><span class="ans" data-cd="61"></span></td><td><span class="ans" data-cd="62"></span></td></tr>
+      <tr><td><b>E</b> «—¿Pedimos pulpo a feira? —¡Claro! Y unos cachelos para acompañar».</td><td><span class="ans" data-cd="63"></span></td><td><span class="ans" data-cd="64"></span></td></tr>
+      <tr><td><b>F</b> «Tenía la piel rugosa y anaranjada, unos ojos saltones como canicas y unos brazos larguísimos que no paraban de moverse».</td><td><span class="ans" data-cd="65"></span></td><td><span class="ans" data-cd="66"></span></td></tr>
     </table>
   </div>
+
+</div>
+<div class="foot"><span>1º ESO · Segundo parcial · 1ª evaluación</span><span>Página 3 de 4</span></div>
+</section>
+
+<!-- ===================== PÁGINA 4 ===================== -->
+<section class="page"><div class="inner">
 
   <!-- 7 -->
   <div class="q" style="display:flex;flex-direction:column;flex:1;margin-bottom:0">
-    <div class="qh"><span class="qn">7</span><span class="qt">El resumen. <span class="n">Lee el texto y contesta.</span></span><span class="nb"><i></i>/ 2,25</span></div>
+    <div class="qh"><span class="qn">7</span><span class="qt">El resumen. <span class="n">Lee el texto y contesta.</span></span><span class="nb"><i></i>/ 1,6</span></div>
     <div class="texto">
       <h3>Un bosque en la azotea</h3>
       <p>Nerea vivía con su abuela en el último piso de un edificio gris. Desde la ventana solo se veían coches y antenas, y la abuela, que se había criado en una aldea de Lugo, decía a menudo que echaba de menos el olor de los árboles.</p>
@@ -262,20 +287,20 @@ body.imp-alumno .ans,body.imp-alumno .circle{display:none!important}
       <p>Durante meses recogió cajas de fruta, macetas viejas y bellotas que encontraba en las excursiones del colegio. Convenció a los vecinos para usar la azotea, que nadie aprovechaba, y cada tarde subía a regar los brotes. Algunos se burlaban de ella, pero otros empezaron a ayudarla.</p>
       <p>Dos años después, la azotea era un jardín lleno de pequeños robles, flores y pájaros. La abuela subía cada mañana a leer a la sombra y el ayuntamiento, sorprendido, decidió copiar la idea en otros edificios del barrio.</p>
     </div>
-    <p style="margin-top:1.4mm"><span class="sub">a)</span> Escribe la <b>idea principal</b> de cada párrafo como frase nominal, sin verbos conjugados. <span class="pp">(0,5 p.)</span></p>
+    <p style="margin-top:1.4mm"><span class="sub">a)</span> Escribe la <b>idea principal</b> de cada párrafo como frase nominal, sin verbos conjugados. <span class="pp">(0,1 cada una: 0,4 p.)</span></p>
     <table>
-      <tr style="height:6.4mm"><td style="width:6mm"><b>1</b></td><td><span class="ans" data-cd="53"></span></td></tr>
-      <tr style="height:6.4mm"><td><b>2</b></td><td><span class="ans" data-cd="54"></span></td></tr>
-      <tr style="height:6.4mm"><td><b>3</b></td><td><span class="ans" data-cd="55"></span></td></tr>
-      <tr style="height:6.4mm"><td><b>4</b></td><td><span class="ans" data-cd="56"></span></td></tr>
+      <tr style="height:8mm"><td style="width:14mm"><b>1.º</b></td><td><span class="ans" data-cd="67"></span></td></tr>
+      <tr style="height:8mm"><td><b>2.º</b></td><td><span class="ans" data-cd="68"></span></td></tr>
+      <tr style="height:8mm"><td><b>3.º</b></td><td><span class="ans" data-cd="69"></span></td></tr>
+      <tr style="height:8mm"><td><b>4.º</b></td><td><span class="ans" data-cd="70"></span></td></tr>
     </table>
-    <p style="margin-top:1.4mm"><span class="sub">b)</span> Escribe el <b>tema</b> del texto en una frase corta que empiece por un <b>artículo</b> y un <b>sustantivo</b>. <span class="pp">(0,25 p.)</span></p>
-    <span class="esp" style="height:7mm"><span class="ans para" data-cd="57"></span></span>
-    <p><span class="sub">c)</span> Escribe el <b>resumen</b> en un solo párrafo, con tus propias palabras, entre <b>45 y 55 palabras</b> (un 30 % del texto, más o menos). Emplea <b>conectores</b> para unir las ideas. Recuerda: solo las ideas principales, en 3ª persona, sin ejemplos ni detalles y sin dar tu opinión. <span class="pp">(1,5 p.)</span></p>
-    <span class="esp" style="flex:1"><span class="ans para" data-cd="58"></span></span>
+    <p style="margin-top:1.4mm"><span class="sub">b)</span> Escribe el <b>tema</b> del texto en una frase corta que empiece por un <b>artículo</b> y un <b>sustantivo</b>. <span class="pp">(0,2 p.)</span></p>
+    <span class="esp" style="height:10mm"><span class="ans para" data-cd="71"></span></span>
+    <p><span class="sub">c)</span> Escribe el <b>resumen</b> en un solo párrafo, con tus propias palabras, entre <b>45 y 55 palabras</b> (un 30 % del texto, más o menos). Emplea <b>conectores</b> para unir las ideas. Recuerda: solo las ideas principales, en 3ª persona, sin ejemplos ni detalles y sin dar tu opinión. <span class="pp">(1 p.)</span></p>
+    <span class="esp" style="flex:1"><span class="ans para" data-cd="72"></span></span>
   </div>
 </div>
-<div class="foot"><span>1º ESO · Segundo parcial · 1ª evaluación</span><span>Página 3 de 3</span></div>
+<div class="foot"><span>1º ESO · Segundo parcial · 1ª evaluación</span><span>Página 4 de 4</span></div>
 </section>
 
 <button type="button" class="toggle" id="toggle" aria-pressed="false">Mostrar todas las soluciones</button>
@@ -291,7 +316,7 @@ sync();
 <a id="volverPanel" href="../../../01_ESO/index.html" title="Volver al panel de recursos" style="position:fixed;left:8px;bottom:8px;z-index:2147483647;font:600 13px/1 system-ui,Arial,sans-serif;padding:7px 10px;border-radius:999px;background:rgba(20,28,48,.72);color:#fff;text-decoration:none;opacity:.6;box-shadow:0 1px 4px rgba(0,0,0,.25)" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.6" onclick="var u=this.href,p=null;try{var m=u.split('?')[0].match(/([^\/]+)\/(index\.html)?$/);p=m&amp;&amp;localStorage.getItem('panel:'+m[1])}catch(e){}if(p)u=p;if((window.opener&amp;&amp;!window.opener.closed)||history.length===1){try{window.opener&amp;&amp;window.opener.focus();window.close()}catch(e){}setTimeout(function(){location.href=u},300);return false}if(p&amp;&amp;document.referrer&amp;&amp;document.referrer.split('#')[0]===p&amp;&amp;history.length&gt;1){history.back();return false}location.href=u;return false">⌂ Panel</a><style>@media print{#volverPanel{display:none!important}}</style>
 
 
-<!--candado:inicio--><!--cifrar:span.ans--><script>window.CANDADO=Object.assign({id:"01_ESO/1_Y_2/MODELOS_EXAMENES/modelo_examen_segundo_parcial_1a_evaluacion_1eso.html"},{ocultar:'.solbtn, #toggle, .ans',css:'#toggle{bottom:48px!important}'});</script><script type="application/json" id="cdDatos">{"i": "sedR97di3E8vlrX/", "n": 150000, "c": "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"}</script>
+<!--candado:inicio--><!--cifrar:span.ans--><script>window.CANDADO=Object.assign({id:"01_ESO/1_Y_2/MODELOS_EXAMENES/modelo_examen_segundo_parcial_1a_evaluacion_1eso.html"},{ocultar:'.solbtn, #toggle, .ans',css:'#toggle{bottom:48px!important}'});</script><script type="application/json" id="cdDatos">{"i": "vMhCEPGwE5KhdSBD", "n": 150000, "c": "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"}</script>
 <!--candadoblq:inicio-->
 <style>
 #cdBtn{position:fixed;right:8px;bottom:8px;z-index:2147483600;width:30px;height:30px;padding:0;border:none;border-radius:50%;background:transparent;font-size:15px;line-height:30px;text-align:center;cursor:pointer;opacity:.25;transition:opacity .2s,background .2s}
