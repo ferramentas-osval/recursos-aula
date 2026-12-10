@@ -517,9 +517,9 @@
   #lockPop.open { display:block; }
   #lockPop input { font:inherit; padding:.35rem .5rem; border:1px solid #999; border-radius:6px; width:9rem; }
   #lockMsg { color:#b00020; margin-top:.3rem; min-height:1em; }
-  body.locked .example-toggle, body.locked .example-box, body.locked #btnNums, body.locked .tool-bar, body.locked [data-parr-range], body.locked #teacherPanel { display:none !important; }
+  body.locked:not(.liberado) .example-toggle, body.locked:not(.liberado) .example-box, body.locked #btnNums, body.locked .tool-bar, body.locked:not(.liberado) [data-parr-range], body.locked #teacherPanel { display:none !important; }
   .lock-note { display:none; font-size:.8rem; color:#7a6a4a; margin:.3rem 0 0; }
-  body.locked .lock-note { display:block; }
+  body.locked:not(.liberado) .lock-note { display:block; }
   #teacherPanel { max-width:none; margin:2rem 0 3rem; padding:1.2rem 1.4rem; background:#fff; border:2px dashed #b8a37a; border-radius:12px; text-align:justify; font-size:.92rem; }
   #teacherPanel h2 { font-size:1.05rem; margin:1.2rem 0 .4rem; border-bottom:1px solid #999; }
   #teacherPanel table { width:100%; border-collapse:collapse; margin:.4rem 0; } #teacherPanel td, #teacherPanel th { border:1px solid #bbb; padding:.3rem .5rem; text-align:left; vertical-align:top; }
@@ -1348,6 +1348,10 @@
     document.getElementById('status1').textContent = 'En curso';
     scheduleLineLayout();
   });
+  // Si el recurso está en soluciones_liberadas.json, los ejemplos quedan visibles para todos
+  // (el panel del profesor sigue tras el código). Se libera/oculta con tools/liberar_soluciones.mjs.
+  fetch('https://ferramentas-osval.github.io/recursos-aula/assets/soluciones_liberadas.json?t='+Date.now(),{cache:'no-store'})
+    .then(r=>r.json()).then(j=>{ if(j['01_ESO/1_Y_2/TAREAS/taller_resumen_garcia_marquez.html']) document.body.classList.add('liberado'); }).catch(()=>{});
   initPages();
 </script>
 
