@@ -36,6 +36,7 @@ const CATS={
    layout:{
     destacados:[
      {h:'04_PDC/reparticion_ambito_linguistico_social_3eso_pdc.html',titulo:'Horario ámbito lingüístico y social',sub:'Materias por días y horas · 3.º ESO PDC',icon:'🗓️',tipo:'horario'},
+     {h:'04_PDC/prueba_mecanografia_pdc.html',titulo:'Prueba de mecanografía',sub:'Calentamiento + prueba de 3 minutos · 2 intentos, cuenta el mejor',icon:'⌨️',tipo:'horario',chip:'⌨️ Mecanografía'},
      {carpeta:'Tutorías',titulo:'Tutoría',sub:'Vídeos, charlas, técnicas de estudio y juegos',icon:'💬',tipo:'tutoria'}],
     quitar:['Presentaciones'],
     materias:{'Lengua y literatura castellanas':'📖','Lingua e literatura galegas':'📗','Xeografía':'🌍','Historia':'🏛️','Actividades':'✏️','Apuntes y modelos de exámenes':'📒','Esquemas':'🗺️'},

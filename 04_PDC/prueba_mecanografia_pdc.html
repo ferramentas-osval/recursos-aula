@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prueba_mecanografia_pdc</title>
+<style>
+:root{--azul:#1d4f91;--azul2:#e8f0fb;--verde:#1e8a4c;--rojo:#c62828;--gris:#5b6470;--fondo:#f5f7fb}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Segoe UI",Arial,Helvetica,sans-serif;background:var(--fondo);color:#1c2430;font-size:18px;line-height:1.5;text-align:justify}
+header{background:var(--azul);color:#fff;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+header h1{margin:0;font-size:1.5rem;text-align:left}
+header .sub{opacity:.85;font-size:1rem}
+main{width:100%;padding:20px 24px}
+.pantalla{display:none}
+.pantalla.activa{display:block}
+.tarjeta{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.07);padding:20px 24px;margin-bottom:18px}
+h2{color:var(--azul);margin:0 0 10px;font-size:1.35rem;text-align:left}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+ul{margin:6px 0 0;padding-left:22px}
+li{margin:4px 0}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #d5dbe5;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--azul2)}
+.fila-nombre{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+select,input[type=text],input[type=password]{font-size:1.1rem;padding:8px 10px;border:2px solid #c3ccda;border-radius:8px}
+.btn{font-size:1.1rem;padding:11px 22px;border:none;border-radius:10px;background:var(--azul);color:#fff;cursor:pointer;font-weight:600}
+.btn:hover{filter:brightness(1.1)}
+.btn.sec{background:#fff;color:var(--azul);border:2px solid var(--azul)}
+.btn.verde{background:var(--verde)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.acciones{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.aviso{background:#fff7e0;border-left:5px solid #e0a800;padding:10px 14px;border-radius:8px;margin-top:10px}
+details.ru{margin-top:12px;background:var(--azul2);border-radius:8px;padding:8px 14px}
+details.ru summary{cursor:pointer;font-weight:600;text-align:left}
+/* Escritura */
+.barra-prueba{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px;flex-wrap:wrap}
+.fase{font-size:1.4rem;font-weight:700;color:var(--azul)}
+.reloj{font-size:2.6rem;font-weight:800;font-variant-numeric:tabular-nums;color:#1c2430;background:#fff;border-radius:12px;padding:2px 18px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.reloj.poco{color:var(--rojo)}
+.texto-caja{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.08);padding:18px 26px;height:calc(4 * 2.05em + 36px);overflow:hidden;font-size:clamp(1.4rem,2.4vw,2.3rem);line-height:2.05;cursor:text;position:relative;border:3px solid transparent;text-align:justify}
+.texto-caja.foco{border-color:#9db8e3}
+.texto-caja span{border-radius:3px;white-space:pre-wrap}
+.texto-caja span.ok{color:#8a94a3}
+.texto-caja span.mal{background:#ffd5d5;color:var(--rojo)}
+.texto-caja span.fallo{color:var(--rojo);background:#fff0f0}
+.texto-caja span.cur{background:#ffe680;box-shadow:0 3px 0 var(--azul)}
+.ayuda-esc{margin-top:10px;color:var(--gris);text-align:left}
+.selModo{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.selModo button{font-size:1rem;padding:8px 14px;border-radius:10px;border:2px solid var(--azul);background:#fff;color:var(--azul);cursor:pointer;font-weight:600}
+.selModo button.on{background:var(--azul);color:#fff}
+#entrada{position:absolute;left:-9999px;top:0;width:10px;height:10px;opacity:0}
+.sin-foco{position:absolute;inset:0;background:rgba(255,255,255,.85);display:none;align-items:center;justify-content:center;font-size:1.3rem;color:var(--azul);font-weight:700;text-align:center}
+.texto-caja.pausa .sin-foco{display:flex}
+/* Resultados */
+.cabecera-res{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.cabecera-res>div:first-child{flex:1}
+.nota-grande{flex-shrink:0}
+.nota-grande{font-size:3.2rem;font-weight:800;color:var(--azul);line-height:1;text-align:right}
+.nota-grande small{font-size:1rem;display:block;color:var(--gris);font-weight:600}
+.cifras{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+@media(max-width:800px){.cifras{grid-template-columns:repeat(2,1fr)}}
+.cifra{background:var(--azul2);border-radius:12px;padding:10px 12px;text-align:center}
+.cifra b{display:block;font-size:1.9rem;color:var(--azul)}
+.cifra span{font-size:.95rem;color:var(--gris)}
+.barra{height:14px;background:#e3e8f0;border-radius:7px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--azul)}
+.desglose td:nth-child(2),.desglose td:nth-child(3){white-space:nowrap}
+.fb li{margin:6px 0}
+.fb li.bien::marker{content:"✅ "}
+.fb li.mejora::marker{content:"🎯 "}
+.teclado{display:flex;flex-direction:column;gap:5px;margin-top:8px;align-items:center}
+.fila-t{display:flex;gap:5px}
+.tecla{width:46px;height:44px;border-radius:7px;border:1px solid #c9d1dd;display:flex;align-items:center;justify-content:center;font-weight:700;position:relative;font-size:1rem;color:#333}
+.tecla .n{position:absolute;top:-8px;right:-7px;background:var(--rojo);color:#fff;border-radius:10px;font-size:.72rem;padding:0 5px;line-height:1.4}
+.tecla.espacio{width:330px}
+.leyenda-dedos{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;margin-top:10px;font-size:.88rem;color:var(--gris)}
+.leyenda-dedos span i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1px solid #bbb}
+.pendiente{color:#a15c00;font-weight:600}
+/* Candado */
+#candado{position:fixed;right:14px;bottom:14px;width:42px;height:42px;border-radius:50%;border:none;background:transparent;font-size:24px;opacity:.25;cursor:pointer;z-index:50;transition:opacity .2s}
+#candado:hover{opacity:.8}
+#candado.abierto{opacity:.9;background:#2e9b55}
+#popCandado{position:fixed;right:14px;bottom:64px;background:#fff;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.2);padding:12px;display:none;z-index:51;width:250px}
+#popCandado.ver{display:block}
+#popCandado .fila{display:flex;gap:6px;align-items:center}
+#popCandado input{width:100%;font-size:1rem;padding:6px 8px}
+.ojo{border:1px solid #c3ccda;background:#fff;border-radius:8px;cursor:pointer;font-size:1.05rem;padding:5px 7px}
+#popCandado .btn{font-size:.95rem;padding:7px 12px;margin-top:8px;width:100%}
+#popCandado .err{color:var(--rojo);font-size:.85rem;min-height:1.2em}
+#toast{position:fixed;right:14px;bottom:66px;background:#2e9b55;color:#fff;padding:7px 14px;border-radius:8px;font-size:.95rem;opacity:0;transition:opacity .3s;pointer-events:none;z-index:52}
+#toast.ver{opacity:1}
+#btnPanel{position:fixed;right:64px;bottom:16px;display:none;z-index:50;font-size:.95rem;padding:8px 14px}
+#btnPanel.ver{display:block}
+/* Panel profesor */
+#panelProf{position:fixed;inset:0;background:rgba(10,20,40,.55);display:none;z-index:60;align-items:center;justify-content:center;padding:20px}
+#panelProf.ver{display:flex}
+#panelProf .caja{background:#fff;border-radius:14px;width:min(1100px,100%);max-height:92vh;overflow:auto;padding:20px 24px;position:relative}
+#panelProf .cerrar{position:absolute;top:10px;right:14px;font-size:1.6rem;border:none;background:none;cursor:pointer}
+.opciones-tec label{display:inline-block;margin:3px 12px 3px 0;cursor:pointer}
+.opciones-tec .grupo{margin:8px 0;padding:8px 12px;background:var(--fondo);border-radius:8px}
+.tabla-reg{font-size:.92rem}
+.tabla-reg td,.tabla-reg th{padding:5px 7px}
+/* Impresión */
+@page{size:A4;margin:12mm 12mm 14mm;
+  @top-center{content:"\00a0"}
+  @bottom-center{content:counter(page) "/" counter(pages);font:10pt/1 Arial,sans-serif;color:#555}}
+@media print{
+  body{background:#fff;font-size:12pt}
+  header,.no-print,#candado,#popCandado,#toast,#btnPanel,#panelProf,.pantalla:not(#pResultado){display:none!important}
+  main{padding:0}
+  .tarjeta{box-shadow:none;border:1px solid #ccc;break-inside:avoid;padding:12px 16px;margin-bottom:10px}
+  .cifra{background:#fff;border:1px solid #ccc}
+  .tecla{width:34px;height:32px;font-size:.8rem}
+  .tecla.espacio{width:240px}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>⌨️ Prueba de mecanografía</h1><div class="sub">3.º ESO PDC · Evaluación del avance (diciembre)</div></div>
+  <div class="sub" id="fechaHoy"></div>
+</header>
+
+<main>
+<!-- ============ PANTALLA 1: INTRODUCCIÓN ============ -->
+<section class="pantalla activa" id="pIntro">
+  <div class="tarjeta">
+    <div class="fila-nombre">
+      <h2 style="margin:0">👤 Tu nombre:</h2>
+      <select id="selNombre">
+        <option value="">— Elige —</option>
+        <option>Brais</option><option>Diego</option><option>Emma</option><option>Irene</option><option>Jorge</option><option>Kristine</option><option>Lucía</option><option>Zacaría</option><option>Zoe</option>
+        <option value="__otro">Otro…</option>
+      </select>
+      <input type="text" id="otroNombre" placeholder="Escribe tu nombre" style="display:none">
+      <div style="margin-left:auto;display:flex;gap:10px;flex-wrap:wrap" class="no-print">
+        <button class="btn" id="btnCalentar">▶ Empezar el calentamiento</button>
+        <button class="btn sec" id="btnSaltar">Ir directo a la prueba</button>
+      </div>
+    </div>
+    <div class="aviso" id="avisoNombre" style="display:none">⚠️ Primero elige o escribe tu nombre.</div>
+    <div style="display:none">
+      <input type="radio" name="modoErr" value="edclub" checked><input type="radio" name="modoErr" value="libre">
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="tarjeta">
+      <h2>📝 Qué tienes que hacer</h2>
+      <ol style="margin:0;padding-left:24px">
+        <li><b>Calentamiento</b> (no cuenta, sin tiempo): practica y prueba qué prefieres cuando te equivocas, <b>pararte</b> como en edclub o <b>seguir y borrar</b> con ⌫.</li>
+        <li><b>Prueba</b>: copia el texto durante <b><span class="durTxt">3 minutos</span></b>. El reloj empieza con la primera tecla.</li>
+        <li>Tienes <b>2 intentos</b> y cuenta <b>el mejor</b>.</li>
+        <li>Al terminar verás tu <b>nota</b> y <b>qué tienes que mejorar</b>.</li>
+      </ol>
+    </div>
+    <div class="tarjeta">
+      <h2>🏅 Cómo se puntúa (sobre 10)</h2>
+      <ul style="margin:0">
+        <li>🎯 <b>Precisión (4):</b> cuantos menos errores, mejor. Cada tecla equivocada cuenta, aunque la borres.</li>
+        <li>⚡ <b>Velocidad (4):</b> palabras correctas por minuto.</li>
+        <li>🖐️ <b>Técnica (2):</b> te observa el profesor (no mirar el teclado, dedos y postura).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tarjeta">
+    <h2>💡 Consejos</h2>
+    <div class="grid2" style="gap:0 18px">
+      <ul style="margin:0">
+        <li>Espalda recta, pies en el suelo y codos junto al cuerpo.</li>
+        <li>Dedos en la fila guía: <b>A S D F – J K L Ñ</b> (busca el relieve de la F y la J).</li>
+      </ul>
+      <ul style="margin:0">
+        <li><b>Mira la pantalla, no el teclado.</b></li>
+        <li>Ritmo tranquilo: <b>mejor despacio y sin fallos</b> que rápido y con muchos.</li>
+      </ul>
+    </div>
+    <details class="ru">
+      <summary>🇷🇺 По-русски</summary>
+      <p style="margin:6px 0 0">1) Разминка (без оценки и без времени): попробуй, что тебе удобнее при ошибке — остановиться или продолжать и стирать клавишей ⌫. 2) Тест: перепечатай текст (<span class="durRu">3 минуты</span>). 3) Две попытки, считается лучшая. Оценка: точность 4, скорость 4, техника 2. Пальцы на A S D F – J K L Ñ, смотри на экран, а не на клавиатуру.</p>
+    </details>
+  </div>
+
+</section>
+
+<!-- ============ PANTALLA 2: ESCRITURA ============ -->
+<section class="pantalla" id="pEscribir">
+  <div class="barra-prueba">
+    <div class="fase" id="faseTxt">Calentamiento</div>
+    <div class="reloj" id="reloj">1:00</div>
+  </div>
+  <div class="texto-caja" id="caja">
+    <div id="texto"></div>
+    <div class="sin-foco">Haz clic aquí para seguir escribiendo</div>
+  </div>
+  <textarea id="entrada" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+  <div class="acciones" id="filaListo" style="display:none;align-items:center;justify-content:space-between">
+    <div class="selModo" data-sel><b>Si me equivoco:</b> <button type="button" data-modo="edclub">⏸ Me paro (como en edclub)</button><button type="button" data-modo="libre">⌫ Sigo y borro si quiero</button></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn sec" id="btnReiniciarCal">🔄 Empezar de nuevo</button><button class="btn verde" id="btnListo">✅ Ya estoy listo: ir a la prueba</button></div>
+  </div>
+  <div class="ayuda-esc" id="ayudaEsc">El reloj empezará cuando pulses la primera tecla. Dedos en A S D F – J K L Ñ y vista en la pantalla.</div>
+</section>
+
+<!-- ============ PANTALLA 3: FIN DEL CALENTAMIENTO ============ -->
+<section class="pantalla" id="pFinCal">
+  <div class="tarjeta" style="text-align:center">
+    <h2 style="text-align:center">✅ Calentamiento terminado</h2>
+    <p id="resCal" style="text-align:center;font-size:1.2rem"></p>
+    <div style="display:flex;justify-content:center;margin:10px 0"><div class="selModo" data-sel><b>Si me equivoco:</b> <button type="button" data-modo="edclub">⏸ Me paro (como en edclub)</button><button type="button" data-modo="libre">⌫ Sigo y borro si quiero</button></div></div>
+    <p style="text-align:center">Ahora viene <b>la prueba de verdad</b> (<span class="durTxt">3 minutos</span>). Relaja las manos, colócalas en la fila guía y empieza cuando quieras.</p>
+    <div class="acciones" style="justify-content:center"><button class="btn sec" id="btnOtraVezCal">🔄 Practicar otra vez</button><button class="btn verde" id="btnPrueba">▶ Empezar la prueba</button></div>
+  </div>
+</section>
+
+<!-- ============ PANTALLA 4: RESULTADO ============ -->
+<section class="pantalla" id="pResultado">
+  <div class="tarjeta">
+    <div class="cabecera-res">
+      <div>
+        <h2 id="resNombre" style="font-size:1.6rem">Resultado</h2>
+        <div id="resDatos" style="color:var(--gris)"></div>
+      </div>
+      <div class="nota-grande" id="resNota"></div>
+    </div>
+    <div class="cifras">
+      <div class="cifra"><b id="cPpm">0</b><span>palabras por minuto (ppm)</span></div>
+      <div class="cifra"><b id="cPrec">0 %</b><span>precisión</span></div>
+      <div class="cifra"><b id="cPuls">0</b><span>pulsaciones correctas por minuto</span></div>
+      <div class="cifra"><b id="cErr">0</b><span>errores</span></div>
+    </div>
+    <table class="desglose" id="tDesglose"></table>
+    <div id="intentosInfo" style="margin-top:12px"></div>
+  </div>
+  <div class="tarjeta">
+    <h2>🗣️ Comentarios y aspectos que mejorar</h2>
+    <ul class="fb" id="listaFb"></ul>
+  </div>
+  <div class="tarjeta">
+    <h2>⌨️ Tus errores en el teclado</h2>
+    <p style="margin:0">Cada color es la zona de un dedo. El número rojo indica cuántas veces fallaste esa tecla.</p>
+    <div class="teclado" id="teclado"></div>
+    <div class="leyenda-dedos" id="leyenda"></div>
+  </div>
+  <div class="acciones no-print" style="align-items:center">
+    <span id="estadoEnvio" style="font-weight:600;font-size:1.1rem"></span>
+  </div>
+  <div class="acciones no-print">
+    <button class="btn verde" id="btnOtroIntento">🔁 Hacer el segundo intento (cuenta la mejor nota)</button>
+    <button class="btn" onclick="window.print()">🖨️ Imprimir / guardar en PDF</button>
+    <button class="btn sec" id="btnCopiar">📋 Copiar resultado</button>
+  </div>
+</section>
+</main>
+
+<!-- ============ CANDADO Y PANEL DEL PROFESOR ============ -->
+<button id="candado" title="Profesor" class="no-print">🔒</button>
+<div id="popCandado" class="no-print">
+  <div class="fila"><input type="password" id="codigo" placeholder="Código"><button class="ojo" id="ojo" type="button" title="Mostrar u ocultar">👁</button></div>
+  <button class="btn" id="btnAbrir">Abrir</button>
+  <div class="err" id="errCod"></div>
+</div>
+<div id="toast" class="no-print">Panel del profesor desbloqueado</div>
+<button class="btn no-print" id="btnPanel">🧑‍🏫 Panel del profesor</button>
+
+<div id="panelProf" class="no-print">
+  <div class="caja">
+    <button class="cerrar" id="cerrarPanel" title="Cerrar">✕</button>
+    <h2>🧑‍🏫 Panel del profesor</h2>
+
+    <div class="tarjeta" style="background:var(--fondo)">
+      <h2>🖐️ Técnica del alumno actual (2 puntos)</h2>
+      <div id="tecSinRes" class="pendiente">Aparecerá cuando el alumno termine la prueba.</div>
+      <div id="tecForm" class="opciones-tec" style="display:none">
+        <div><b id="tecNombre"></b></div>
+        <div class="grupo"><b>¿Mira el teclado?</b> (1 punto)<br>
+          <label><input type="radio" name="mira" value="1"> No lo mira (1)</label>
+          <label><input type="radio" name="mira" value="0.5"> A veces (0,5)</label>
+          <label><input type="radio" name="mira" value="0"> Lo mira casi siempre (0)</label></div>
+        <div class="grupo"><b>Posición de los dedos</b> (fila guía y dedo correcto, 0,5 puntos)<br>
+          <label><input type="radio" name="dedos" value="0.5"> Correcta (0,5)</label>
+          <label><input type="radio" name="dedos" value="0.25"> Regular (0,25)</label>
+          <label><input type="radio" name="dedos" value="0"> Incorrecta (0)</label></div>
+        <div class="grupo"><b>Postura</b> (espalda, codos, muñecas, 0,5 puntos)<br>
+          <label><input type="radio" name="postura" value="0.5"> Correcta (0,5)</label>
+          <label><input type="radio" name="postura" value="0.25"> Regular (0,25)</label>
+          <label><input type="radio" name="postura" value="0"> Incorrecta (0)</label></div>
+      </div>
+      <div class="acciones"><button class="btn verde" id="btnNuevo">🔄 Nueva prueba (otro alumno)</button></div>
+    </div>
+
+    <div class="grid2">
+      <div class="tarjeta" style="background:var(--fondo)">
+        <h2>⚙️ Ajustes de la prueba</h2>
+        <p><b>Duración:</b>
+          <select id="selDur"><option value="120">2 minutos</option><option value="180">3 minutos</option><option value="300">5 minutos</option></select></p>
+        <p><b>Exigencia:</b>
+          <select id="selModo"><option value="basico">Básica: no cuentan mayúsculas ni tildes</option><option value="completo">Completa: cuentan mayúsculas y tildes</option></select></p>
+        <p><b>Envío de resultados</b> (URL /exec del Apps Script):<br>
+          <input type="text" id="urlEnvio" placeholder="Solo si no está ya puesta en el archivo" style="width:100%;font-size:.95rem"></p>
+        <p><button class="btn sec" id="btnReenviar" style="font-size:.95rem;padding:7px 14px">📤 Reenviar el resultado actual</button></p>
+        <p style="margin:0;color:var(--gris)">Los ajustes se guardan en este ordenador. Cámbialos antes de que el alumno empiece.</p>
+      </div>
+      <div class="tarjeta" style="background:var(--fondo)">
+        <h2>📘 Guía rápida</h2>
+        <ul>
+          <li>Abre el archivo en cada ordenador. Cada alumno elige su nombre y lee la pantalla inicial (unos 3 min).</li>
+          <li>Calentamiento sin tiempo (cada uno decide cuándo pasa) + prueba de <span class="durTxt">3 minutos</span>. En total, unos 10–15 minutos.</li>
+          <li>Mientras escriben, pasea por el aula y anota la técnica: si miran el teclado, los dedos y la postura.</li>
+          <li>Al terminar, abre este panel en el ordenador de cada alumno y marca su técnica: la nota se completa al momento.</li>
+          <li>Cada resultado se envía solo a tu hoja de Google al terminar, y se actualiza con la nota final cuando puntúas la técnica. Como copia de seguridad, pueden imprimirlo o guardarlo en PDF.</li>
+          <li>Referencia tras 3 meses a 1 h/semana: 10–15 ppm con ≥ 90 % de precisión es un avance adecuado.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tarjeta" style="background:var(--fondo)">
+      <h2>📒 Registro de este ordenador</h2>
+      <div id="registro"></div>
+      <div class="acciones">
+        <button class="btn sec" id="btnCsv">⬇️ Descargar registro (CSV)</button>
+        <button class="btn sec" id="btnBorrarReg" style="border-color:var(--rojo);color:var(--rojo)">🗑️ Borrar registro</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- Textos ---------- */
+const TXT_CAL = "La sala está en silencio. Pongo los dedos en su sitio: a, s, d, f con la mano izquierda y j, k, l, ñ con la derecha. Los pulgares descansan sobre la barra espaciadora. Ahora escribo despacio, sin mirar las teclas, y dejo que cada dedo haga su trabajo. Respiro, miro la pantalla y sigo con calma.";
+const TXT_PRUEBA = "Cada mañana salgo de casa con la mochila llena de libros. En la calle sopla el viento del mar y el cielo está gris. Mi amiga me espera en la esquina de la plaza y caminamos juntas hasta el instituto. Por el camino hablamos de series, de canciones y de los planes para el fin de semana. Al llegar, dejamos las chaquetas en la percha y sacamos el cuaderno. La primera hora siempre es tranquila. El profesor escribe en la pizarra y nosotros copiamos con calma. Tras el recreo vamos a la sala de ordenadores para practicar con el teclado. Al principio me costaba mucho encontrar las letras, pero ahora mis dedos ya saben el camino. Coloco las manos en la fila central, miro la pantalla y escribo sin prisa. Si me equivoco, respiro y sigo adelante. Poco a poco gano velocidad y cometo menos fallos. El secreto es practicar un rato cada semana, mantener la espalda recta y confiar en los dedos. Cuando termine el curso, podré escribir mis trabajos mucho más rápido y sin mirar el teclado.";
+
+/* ---------- Envío de resultados (Apps Script de ferramentas.osval) ---------- */
+const URL_ENVIO = "https://script.google.com/macros/s/AKfycbwTpKP59gqMtJSTW3Ua_ypcgb9SVBMU5pfRxesojhGD1fMWStaR3uafauCrSLfLJSgo/exec"; // ← pega aquí la URL /exec de la aplicación web
+/* ---------- Utilidades ---------- */
+const $ = id => document.getElementById(id);
+const LS = {get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const fmt = (n,d=1) => n.toLocaleString("es-ES",{minimumFractionDigits:d,maximumFractionDigits:d});
+const clamp = (x,a,b) => Math.max(a,Math.min(b,x));
+const hoy = new Date();
+$("fechaHoy").textContent = hoy.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+
+let cfg = Object.assign({dur:180,modo:"basico"}, LS.get("meca_cfg",{}));
+function aplicarCfg(){
+  const min = cfg.dur/60;
+  document.querySelectorAll(".durTxt").forEach(e=>e.textContent = min+" minutos");
+  document.querySelectorAll(".durRu").forEach(e=>e.textContent = min+(min<5?" минуты":" минут"));
+  if($("liModo"))$("liModo").innerHTML = cfg.modo==="basico"
+    ? "En esta prueba <b>no cuentan las mayúsculas ni las tildes</b>: puedes escribirlas o no."
+    : "En esta prueba <b>cuentan las mayúsculas y las tildes</b>: escríbelas igual que en el texto.";
+  $("selDur").value = String(cfg.dur); $("selModo").value = cfg.modo;
+}
+aplicarCfg();
+
+function mostrar(id){document.querySelectorAll(".pantalla").forEach(p=>p.classList.toggle("activa",p.id===id));window.scrollTo(0,0)}
+
+/* ---------- Nombre ---------- */
+$("selNombre").addEventListener("change",()=>{$("otroNombre").style.display = $("selNombre").value==="__otro"?"inline-block":"none";$("avisoNombre").style.display="none"});
+function nombre(){const v=$("selNombre").value;if(v==="__otro")return $("otroNombre").value.trim();return v}
+
+/* ---------- Teclado y dedos ---------- */
+const FILAS = [["º","1","2","3","4","5","6","7","8","9","0","'","¡"],["q","w","e","r","t","y","u","i","o","p","`","+"],["a","s","d","f","g","h","j","k","l","ñ","´","ç"],["<","z","x","c","v","b","n","m",",",".","-"],[" "]];
+const DEDOS = ["meñique izquierdo","anular izquierdo","corazón izquierdo","índice izquierdo","índice derecho","corazón derecho","anular derecho","meñique derecho","pulgar"];
+const COLD = ["#f8d7e8","#e3d9f7","#d6e6fb","#d5f2e3","#fbefc8","#d6e6fb","#e3d9f7","#f8d7e8","#eeeeee"];
+const DEDO = {};
+[["º1qaz<",0],["2wsx",1],["3edc",2],["45rtfgvb",3],["67yuhjnm",4],["8ik,",5],["9ol.",6],["0'¡p`+ñ´ç-",7],[" ",8]].forEach(([s,d])=>{for(const c of s)DEDO[c]=d});
+const SHIFT = {"¿":"¡","?":"'","!":"1",'"':"2",":":".",";":",","_":"-","(":"8",")":"9"};
+function teclaDe(c){
+  if(SHIFT[c])return SHIFT[c];
+  let k=c.toLowerCase();
+  k=k.replace(/[áà]/g,"a").replace(/[éè]/g,"e").replace(/[íì]/g,"i").replace(/[óò]/g,"o").replace(/[úùü]/g,"u");
+  return DEDO[k]!==undefined?k:null;
+}
+function norm(c){
+  if(cfg.modo!=="basico")return c;
+  return c.toLowerCase().replace(/á/g,"a").replace(/é/g,"e").replace(/í/g,"i").replace(/ó/g,"o").replace(/[úü]/g,"u");
+}
+
+/* ---------- Motor de escritura ---------- */
+let fase=null, run=null, tick=null, actual=null, sesion=null;
+function nuevaSesion(){sesion={id:Date.now(),tec:{mira:null,dedos:null,postura:null},intentos:[]}}
+const caja=$("caja"), entrada=$("entrada"), textoDiv=$("texto");
+
+function nuevaRonda(f){
+  fase=f;
+  const texto = f==="cal"?TXT_CAL:TXT_PRUEBA;
+  const me=document.querySelector("input[name=modoErr]:checked");
+  run = {texto, pos:0, ok:0, mal:0, inicio:null, ultima:null, pausas:0, dur: f==="cal"?Infinity:cfg.dur, libre: me&&me.value==="libre", borrados:0, errTecla:{}, errMayus:0, errTilde:0, errEsp:0, fin:false};
+  textoDiv.innerHTML="";
+  run.spans=[...texto].map(ch=>{const s=document.createElement("span");s.textContent=ch;textoDiv.appendChild(s);return s});
+  run.spans[0].classList.add("cur");
+  caja.scrollTop=0;
+  $("faseTxt").textContent = f==="cal"?"🔸 Calentamiento (no cuenta)":"🔹 Prueba · "+nombre()+" · intento "+((sesion?sesion.intentos.length:0)+1)+" de 2";
+  $("reloj").textContent = f==="cal"?"sin tiempo":fmtReloj(run.dur); $("reloj").classList.remove("poco");
+  $("filaListo").style.display = f==="cal"?"flex":"none";
+  $("ayudaEsc").textContent = (f==="cal"?"Calentamiento libre: escribe hasta que te sientas preparado y pulsa «Ya estoy listo». ":"El reloj empezará cuando pulses la primera tecla. ")+"Dedos en A S D F – J K L Ñ y vista en la pantalla. "+(run.libre?"Si fallas, puedes seguir o borrar con ⌫.":"Si fallas, pulsa la tecla correcta para seguir.");
+  mostrar("pEscribir");
+  entrada.value=""; setTimeout(()=>entrada.focus(),50);
+}
+function fmtReloj(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+
+function procesar(ch){
+  if(!run||run.fin)return;
+  if(ch==="\n"||ch==="\r"||ch==="\t")return;
+  const ahora=performance.now();
+  if(!run.inicio){run.inicio=ahora;if(fase!=="cal"){tick=setInterval(actualizarReloj,200);$("ayudaEsc").textContent="¡Adelante! Ritmo tranquilo y constante.";}}
+  else if(ahora-run.ultima>2500)run.pausas++;
+  run.ultima=ahora;
+  const esp=run.texto[run.pos], s=run.spans[run.pos];
+  if(norm(ch)===norm(esp)){run.ok++;s.classList.remove("cur");s.classList.add(s.classList.contains("mal")?"fallo":"ok")}
+  else{
+    run.mal++;s.classList.add("mal");
+    const k=teclaDe(esp); if(k!==null)run.errTecla[k]=(run.errTecla[k]||0)+1;
+    if(esp===" ")run.errEsp++;
+    else if(/[A-ZÁÉÍÓÚÑ]/.test(esp))run.errMayus++;
+    if(/[áéíóúÁÉÍÓÚü]/.test(esp))run.errTilde++;
+    if(!run.libre)return;
+    s.classList.remove("cur");
+  }
+  run.pos++;
+  if(run.pos>=run.texto.length){terminar();return}
+  const n=run.spans[run.pos]; n.classList.add("cur");
+  const lh=parseFloat(getComputedStyle(caja).lineHeight)||40;
+  const objetivo=Math.max(0,n.offsetTop-lh*1.1);
+  if(Math.abs(caja.scrollTop-objetivo)>lh*0.5)caja.scrollTop=objetivo;
+}
+function borrar(){
+  if(!run||run.fin||!run.libre||run.pos===0)return;
+  const c=run.spans[run.pos]; if(c)c.classList.remove("cur");
+  run.pos--; run.borrados++;
+  const s=run.spans[run.pos];
+  if(s.classList.contains("ok")||s.classList.contains("fallo"))run.ok--;
+  s.classList.remove("ok","mal","fallo"); s.classList.add("cur");
+  const lh=parseFloat(getComputedStyle(caja).lineHeight)||40;
+  if(s.offsetTop-caja.scrollTop<0)caja.scrollTop=Math.max(0,s.offsetTop-lh*1.1);
+}
+function actualizarReloj(){
+  const t=(performance.now()-run.inicio)/1000, r=run.dur-t;
+  $("reloj").textContent=fmtReloj(r);
+  $("reloj").classList.toggle("poco",r<=15);
+  if(r<=0)terminar();
+}
+function calcular(){
+  const seg = run.inicio? Math.min(run.dur,(performance.now()-run.inicio)/1000):run.dur;
+  const min = Math.max(seg,1)/60, tot=run.ok+run.mal;
+  return {seg, ppm: run.ok/5/min, ppmBruta: tot/5/min, puls: run.ok/min, prec: tot? run.ok/tot*100:0, tot};
+}
+function terminar(){
+  if(run.fin)return; run.fin=true; clearInterval(tick); entrada.blur();
+  const c=calcular();
+  if(fase==="cal"){
+    $("resCal").innerHTML = run.inicio&&c.tot>5? `En el calentamiento has hecho <b>${fmt(c.ppm)} ppm</b> con una precisión del <b>${fmt(c.prec,0)} %</b>. ¡Esto no cuenta para la nota!`:"";
+    mostrar("pFinCal");
+  } else resultado(c);
+}
+
+entrada.addEventListener("keydown",e=>{
+  if(e.key==="Backspace"){e.preventDefault();borrar();return}
+  if(e.key==="Delete"||e.key==="Tab"||e.key==="Enter"||e.key.startsWith("Arrow")){e.preventDefault()}
+});
+let componiendo=false;
+entrada.addEventListener("compositionstart",()=>componiendo=true);
+entrada.addEventListener("compositionend",()=>{componiendo=false;volcar()});
+entrada.addEventListener("input",e=>{if(componiendo||e.isComposing)return;volcar()});
+function volcar(){const v=entrada.value;entrada.value="";for(const ch of v)procesar(ch)}
+entrada.addEventListener("paste",e=>e.preventDefault());
+entrada.addEventListener("drop",e=>e.preventDefault());
+entrada.addEventListener("focus",()=>{caja.classList.add("foco");caja.classList.remove("pausa")});
+entrada.addEventListener("blur",()=>{caja.classList.remove("foco");if(run&&!run.fin&&$("pEscribir").classList.contains("activa"))caja.classList.add("pausa")});
+caja.addEventListener("mousedown",e=>{e.preventDefault();entrada.focus()});
+
+/* ---------- Botones de inicio ---------- */
+function comprobarNombre(){if(!nombre()){$("avisoNombre").style.display="block";return false}return true}
+$("btnCalentar").onclick=()=>{if(comprobarNombre()){nuevaSesion();nuevaRonda("cal")}};
+$("btnSaltar").onclick=()=>{if(comprobarNombre()){nuevaSesion();nuevaRonda("prueba")}};
+$("btnOtroIntento").onclick=()=>{if(sesion&&sesion.intentos.length<2)nuevaRonda("prueba")};
+$("btnPrueba").onclick=()=>nuevaRonda("prueba");
+function modoActual(){const m=document.querySelector("input[name=modoErr]:checked");return m?m.value:"edclub"}
+function pintarSelModo(){const m=modoActual();document.querySelectorAll("[data-sel] button").forEach(b=>b.classList.toggle("on",b.dataset.modo===m))}
+document.querySelectorAll("[data-sel] button").forEach(b=>b.addEventListener("click",e=>{
+  e.preventDefault();
+  document.querySelector(`input[name=modoErr][value=${b.dataset.modo}]`).checked=true; pintarSelModo();
+  if(run&&!run.fin&&fase==="cal"){run.libre=b.dataset.modo==="libre";
+    $("ayudaEsc").textContent=run.libre?"Modo libre: si fallas, sigue escribiendo o borra con ⌫.":"Modo edclub: si fallas, pulsa la tecla correcta para seguir.";
+    entrada.focus()}
+}));
+document.querySelectorAll("input[name=modoErr]").forEach(i=>i.addEventListener("change",pintarSelModo));
+pintarSelModo();
+$("btnReiniciarCal").onclick=()=>{if(run)run.fin=true;nuevaRonda("cal")};
+$("btnOtraVezCal").onclick=()=>nuevaRonda("cal");
+$("btnListo").onclick=()=>{if(run&&!run.fin){if(run.inicio)terminar();else{run.fin=true;nuevaRonda("prueba")}}};
+
+/* ---------- Nota y comentarios ---------- */
+function notas(r){
+  const pPrec = clamp((r.prec-75)/22,0,1)*4;
+  const pVel = clamp((r.ppm-2)/18,0,1)*4;
+  const t=r.tec, evaluada = t.mira!==null&&t.dedos!==null&&t.postura!==null;
+  const pTec = evaluada? t.mira+t.dedos+t.postura : null;
+  return {pPrec,pVel,pTec,evaluada,total: pPrec+pVel+(pTec||0)};
+}
+function calif(n){return n<5?"Insuficiente":n<6?"Suficiente":n<7?"Bien":n<9?"Notable":"Sobresaliente"}
+
+function comentarios(r){
+  const L=[];
+  if(r.prec>=95)L.push(["bien",`Tu precisión es excelente (${fmt(r.prec,0)} %). Escribes con mucho control.`]);
+  else if(r.prec>=90)L.push(["bien",`Buena precisión (${fmt(r.prec,0)} %). Ya controlas bastante bien el teclado.`]);
+  else if(r.prec>=80)L.push(["mejora",`Tu precisión (${fmt(r.prec,0)} %) se puede mejorar. Baja un poco el ritmo: es mejor escribir despacio y sin fallos que rápido y con muchos.`]);
+  else L.push(["mejora",`Tienes muchos fallos (precisión del ${fmt(r.prec,0)} %). Escribe más despacio, piensa qué dedo pulsa cada letra y vuelve siempre a la fila guía.`]);
+
+  if(r.ppm>=20)L.push(["bien",`Velocidad muy buena: ${fmt(r.ppm)} palabras por minuto.`]);
+  else if(r.ppm>=12)L.push(["bien",`Velocidad adecuada para tres meses de práctica (${fmt(r.ppm)} ppm). Sigue así para llegar a 20.`]);
+  else if(r.ppm>=7)L.push(["mejora",`Tu velocidad (${fmt(r.ppm)} ppm) todavía es baja. Con práctica semanal y sin mirar el teclado subirá sola. Objetivo: 12 ppm.`]);
+  else L.push(["mejora",`Tu velocidad (${fmt(r.ppm)} ppm) es muy baja. Repasa en edclub las lecciones de la fila guía y de la fila superior hasta que no tengas que buscar las letras.`]);
+
+  if(r.prec<90&&r.ppm>=15)L.push(["mejora","Vas rápido pero fallas mucho: frena un poco. Primero precisión y luego velocidad."]);
+  if(r.prec>=95&&r.ppm<10)L.push(["mejora","Tienes muy pocos fallos: ya puedes intentar ir un poco más rápido, con un ritmo constante."]);
+
+  if(sesion&&sesion.intentos.length===2){const a=sesion.intentos[0],b=sesion.intentos[1];
+    if(b.ppm>a.ppm+0.5||b.prec>a.prec+1)L.push(["bien",`Has mejorado en el segundo intento (${fmt(a.ppm)} → ${fmt(b.ppm)} ppm; ${fmt(a.prec,0)} → ${fmt(b.prec,0)} %). ¡Los nervios del principio se notan!`]);}
+  if(r.libre&&r.borrados>=10)L.push(["mejora",`Has borrado ${r.borrados} veces. Corregir cuesta tiempo: escribe un poco más despacio para no tener que borrar tanto.`]);
+  if(r.pausas>=4)L.push(["mejora",`Has hecho ${r.pausas} paradas largas (más de 2 segundos). Seguramente buscabas teclas con la vista: intenta mantener los ojos en la pantalla.`]);
+  else if(r.pausas<=1&&r.tot>40)L.push(["bien","Has mantenido un ritmo constante, casi sin paradas."]);
+
+  const top=Object.entries(r.errTecla).filter(([k])=>k!==" ").sort((a,b)=>b[1]-a[1]).slice(0,4).filter(([,n])=>n>=2);
+  if(top.length)L.push(["mejora",`Las teclas que más fallas son: <b>${top.map(([k,n])=>k.toUpperCase()+" ("+n+")").join(", ")}</b>. Repasa en edclub las lecciones de esas teclas.`]);
+  const porDedo={}; for(const[k,n]of Object.entries(r.errTecla)){const d=DEDO[k];if(d!==undefined&&d!==8)porDedo[d]=(porDedo[d]||0)+n}
+  const dTop=Object.entries(porDedo).sort((a,b)=>b[1]-a[1])[0];
+  const totalErrLetras=Object.values(porDedo).reduce((a,b)=>a+b,0);
+  if(dTop&&dTop[1]>=3&&dTop[1]>=totalErrLetras*0.3)L.push(["mejora",`El dedo que más se equivoca es el <b>${DEDOS[dTop[0]]}</b> (${dTop[1]} errores). Practica las teclas de su zona (mira el teclado de abajo).`]);
+  if(r.errEsp>=3)L.push(["mejora",`Fallaste ${r.errEsp} espacios: pulsa la barra espaciadora con el pulgar y solo una vez entre palabras.`]);
+  if(r.modo==="completo"&&r.errMayus>=2)L.push(["mejora",`Fallaste ${r.errMayus} mayúsculas: usa la tecla Mayús de la mano contraria a la letra.`]);
+  if(r.modo==="completo"&&r.errTilde>=2)L.push(["mejora",`Fallaste ${r.errTilde} tildes: primero pulsa la tecla ´ (a la derecha de la Ñ) y después la vocal.`]);
+
+  const t=r.tec;
+  if(t.mira!==null){
+    if(t.mira===1)L.push(["bien","Escribes sin mirar el teclado. ¡Esa es la clave de la mecanografía!"]);
+    else L.push(["mejora",t.mira===0?"Miras el teclado casi todo el tiempo. Es lo más importante que debes cambiar: confía en tus dedos aunque al principio vayas más despacio.":"A veces miras el teclado. Intenta no hacerlo: si te pierdes, busca con los índices las marcas de la F y la J."]);
+  }
+  if(t.dedos!==null&&t.dedos<0.5)L.push(["mejora","Coloca bien los dedos: cada dedo pulsa solo las teclas de su zona y vuelve a la fila guía (A S D F – J K L Ñ)."]);
+  if(t.postura!==null&&t.postura<0.5)L.push(["mejora","Cuida la postura: espalda recta, pies en el suelo, codos pegados al cuerpo y muñecas sin apoyar."]);
+  return L;
+}
+
+function dibujarTeclado(err){
+  const max=Math.max(1,...Object.values(err));
+  const t=$("teclado"); t.innerHTML="";
+  FILAS.forEach(f=>{const fila=document.createElement("div");fila.className="fila-t";
+    f.forEach(k=>{const d=document.createElement("div");d.className="tecla"+(k===" "?" espacio":"");
+      d.textContent=k===" "?"espacio":k.toUpperCase();
+      d.style.background=COLD[DEDO[k]];
+      const n=err[k]||0;
+      if(n){d.style.boxShadow=`inset 0 0 0 ${2+Math.round(n/max*3)}px rgba(198,40,40,${0.35+0.65*n/max})`;const b=document.createElement("span");b.className="n";b.textContent=n;d.appendChild(b)}
+      fila.appendChild(d)});
+    t.appendChild(fila)});
+  $("leyenda").innerHTML=["meñiques","anulares","corazón","índice izq.","índice der.","pulgares"].map((n,i)=>`<span><i style="background:${[COLD[0],COLD[1],COLD[2],COLD[3],COLD[4],COLD[8]][i]}"></i>${n}</span>`).join("");
+}
+
+function pintarResultado(){
+  const r=actual, n=notas(r);
+  $("resNombre").textContent="Resultado de "+r.nombre;
+  $("resDatos").textContent=`${r.fecha} · Prueba de ${r.dur/60} minutos · Exigencia ${r.modo==="basico"?"básica (sin mayúsculas ni tildes)":"completa"} · ${r.libre?"Modo libre (con borrado)":"Modo edclub"} · Tiempo escrito: ${fmtReloj(r.seg)}`;
+  $("resNota").innerHTML = n.evaluada
+    ? `${fmt(n.total)}<small>sobre 10 · ${calif(n.total)}</small>`
+    : `${fmt(n.total)}<small>sobre 8 · falta la técnica<br>(la pone el profesor)</small>`;
+  $("cPpm").textContent=fmt(r.ppm); $("cPrec").textContent=fmt(r.prec,0)+" %";
+  $("cPuls").textContent=Math.round(r.puls); $("cErr").textContent=r.mal;
+  const barra=(p,m)=>`<div class="barra"><i style="width:${p/m*100}%"></i></div>`;
+  $("tDesglose").innerHTML=`<tr><th style="width:22%">Criterio</th><th style="width:16%">Tu dato</th><th style="width:12%">Puntos</th><th></th></tr>
+   <tr><td>🎯 Precisión</td><td>${fmt(r.prec,0)} % (${r.ok} de ${r.tot})</td><td>${fmt(n.pPrec,2)} / 4</td><td>${barra(n.pPrec,4)}</td></tr>
+   <tr><td>⚡ Velocidad</td><td>${fmt(r.ppm)} ppm</td><td>${fmt(n.pVel,2)} / 4</td><td>${barra(n.pVel,4)}</td></tr>
+   <tr><td>🖐️ Técnica</td><td>${n.evaluada?"Observada":"Pendiente"}</td><td>${n.evaluada?fmt(n.pTec,2)+" / 2":"<span class='pendiente'>— / 2</span>"}</td><td>${n.evaluada?barra(n.pTec,2):""}</td></tr>`;
+  $("listaFb").innerHTML=comentarios(r).map(([c,t])=>`<li class="${c}">${t}</li>`).join("");
+  dibujarTeclado(r.errTecla);
+  const sinTec=x=>{const n=notas(x);return n.pPrec+n.pVel};
+  $("intentosInfo").innerHTML = sesion&&sesion.intentos.length? `<table><tr><th>Intento</th><th>ppm</th><th>Precisión</th><th>Errores</th><th>Puntos (sin técnica)</th><th></th></tr>`+
+    sesion.intentos.map((x,i)=>`<tr${i+1===r.intento?' style="background:#e7f6ec;font-weight:600"':''}><td>${i+1}.º</td><td>${fmt(x.ppm)}</td><td>${fmt(x.prec,0)} %</td><td>${x.mal}</td><td>${fmt(sinTec(x),2)} / 8</td><td>${i+1===r.intento?"✔ Cuenta este":""}</td></tr>`).join("")+`</table>`:"";
+  $("btnOtroIntento").style.display = sesion&&sesion.intentos.length<2?"inline-block":"none";
+}
+
+function resultado(c){
+  const r={id:Date.now(),nombre:nombre(),fecha:hoy.toLocaleDateString("es-ES"),dur:run.dur,modo:cfg.modo,seg:c.seg,ppm:c.ppm,puls:c.puls,prec:c.prec,tot:c.tot,ok:run.ok,mal:run.mal,pausas:run.pausas,errTecla:run.errTecla,errMayus:run.errMayus,errTilde:run.errTilde,errEsp:run.errEsp,tec:sesion.tec,libre:run.libre,borrados:run.borrados};
+  sesion.intentos.push(r);
+  const sinTec=x=>{const n=notas(x);return n.pPrec+n.pVel};
+  let k=0; sesion.intentos.forEach((x,i)=>{if(sinTec(x)>sinTec(sesion.intentos[k]))k=i});
+  actual=Object.assign({},sesion.intentos[k],{id:sesion.id,intento:k+1,nIntentos:sesion.intentos.length,
+    resumenIntentos:sesion.intentos.map((x,i)=>(i+1)+".º: "+fmt(x.ppm)+" ppm, "+fmt(x.prec,0)+" %, "+fmt(sinTec(x),2)+"/8").join(" · ")});
+  guardarReg(); pintarResultado(); mostrar("pResultado"); prepararTec(); enviar(actual);
+}
+
+/* ---------- Envío ---------- */
+function urlEnvio(){return (LS.get("meca_url","")||URL_ENVIO||"").trim()}
+let tEnvio=null;
+function programarEnvio(){clearTimeout(tEnvio);tEnvio=setTimeout(()=>enviar(actual),1500)}
+function estadoEnvio(t,c){const e=$("estadoEnvio");e.textContent=t;e.style.color=c||"var(--gris)"}
+function enviar(r){
+  const url=urlEnvio(); if(!r)return;
+  if(!url){estadoEnvio("");return}
+  const n=notas(r);
+  const top=Object.entries(r.errTecla).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>(k===" "?"espacio":k.toUpperCase())+" ("+v+")").join(", ");
+  const datos={id:r.id,fecha:r.fecha,hora:new Date(r.id).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"}),alumno:r.nombre,duracion:r.dur/60,exigencia:(r.modo==="basico"?"básica":"completa")+(r.libre?" · libre (con borrado)":" · como edclub")+(r.nIntentos>1?` · cuenta el intento ${r.intento} de ${r.nIntentos} (${r.resumenIntentos})`:" · 1 intento"),
+    ppm:+r.ppm.toFixed(1),pulsaciones:Math.round(r.puls),precision:+r.prec.toFixed(1),errores:r.mal,paradas:r.pausas,teclas:top,
+    pPrecision:+n.pPrec.toFixed(2),pVelocidad:+n.pVel.toFixed(2),pTecnica:n.evaluada?+n.pTec.toFixed(2):"",nota:n.evaluada?+n.total.toFixed(2):"",
+    notaSinTecnica:+(n.pPrec+n.pVel).toFixed(2),
+    mejorar:comentarios(r).filter(c=>c[0]==="mejora").map(c=>c[1].replace(/<[^>]+>/g,"")).join(" | ")};
+  estadoEnvio("⏳ Enviando el resultado al profesor…");
+  const body=JSON.stringify(datos);
+  fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body})
+    .then(res=>res.json()).then(j=>{if(j&&j.ok)estadoEnvio("✅ Resultado enviado al profesor","var(--verde)");else throw 0})
+    .catch(()=>fetch(url,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body})
+      .then(()=>estadoEnvio("✅ Resultado enviado al profesor","var(--verde)"))
+      .catch(()=>estadoEnvio("⚠️ No se pudo enviar (¿hay conexión?). Avisa al profesor.","var(--rojo)")));
+}
+$("btnReenviar").onclick=()=>{if(actual)enviar(actual)};
+$("urlEnvio").value=LS.get("meca_url","");
+$("urlEnvio").onchange=()=>{LS.set("meca_url",$("urlEnvio").value.trim())};
+
+/* ---------- Registro ---------- */
+function guardarReg(){const h=LS.get("meca_hist",[]);const i=h.findIndex(x=>x.id===actual.id);if(i>=0)h[i]=actual;else h.push(actual);LS.set("meca_hist",h);pintarReg()}
+function pintarReg(){
+  const h=LS.get("meca_hist",[]);
+  if(!h.length){$("registro").innerHTML="<p style='margin:0'>Todavía no hay pruebas guardadas en este ordenador.</p>";return}
+  $("registro").innerHTML=`<table class="tabla-reg"><tr><th>Fecha</th><th>Alumno/a</th><th>ppm</th><th>Precisión</th><th>Errores</th><th>Precisión (4)</th><th>Velocidad (4)</th><th>Técnica (2)</th><th>Nota</th></tr>`+
+   h.map(r=>{const n=notas(r);return `<tr><td>${r.fecha}</td><td>${r.nombre}</td><td>${fmt(r.ppm)}</td><td>${fmt(r.prec,0)} %</td><td>${r.mal}</td><td>${fmt(n.pPrec,2)}</td><td>${fmt(n.pVel,2)}</td><td>${n.evaluada?fmt(n.pTec,2):"—"}</td><td><b>${n.evaluada?fmt(n.total):fmt(n.total)+" /8"}</b></td></tr>`}).join("")+`</table>`;
+}
+$("btnCsv").onclick=()=>{
+  const h=LS.get("meca_hist",[]);
+  const filas=[["Fecha","Alumno","Duración (min)","Exigencia","ppm","Pulsaciones/min","Precisión %","Errores","Paradas largas","Puntos precisión","Puntos velocidad","Puntos técnica","Nota"]];
+  h.forEach(r=>{const n=notas(r);filas.push([r.fecha,r.nombre,r.dur/60,r.modo,fmt(r.ppm),Math.round(r.puls),fmt(r.prec,0),r.mal,r.pausas,fmt(n.pPrec,2),fmt(n.pVel,2),n.evaluada?fmt(n.pTec,2):"",n.evaluada?fmt(n.total,2):""])});
+  const csv="﻿"+filas.map(f=>f.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(";")).join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="registro_mecanografia.csv";a.click();
+};
+$("btnBorrarReg").onclick=()=>{if(confirm("¿Borrar todas las pruebas guardadas en este ordenador?")){LS.set("meca_hist",[]);pintarReg()}};
+pintarReg();
+
+$("btnCopiar").onclick=()=>{
+  const r=actual,n=notas(r);
+  const txt=`Prueba de mecanografía · ${r.nombre} · ${r.fecha}\nVelocidad: ${fmt(r.ppm)} ppm · Precisión: ${fmt(r.prec,0)} % · Errores: ${r.mal}\nPuntos: precisión ${fmt(n.pPrec,2)}/4 · velocidad ${fmt(n.pVel,2)}/4 · técnica ${n.evaluada?fmt(n.pTec,2):"—"}/2\nNota: ${n.evaluada?fmt(n.total)+" / 10 ("+calif(n.total)+")":fmt(n.total)+" / 8 (falta técnica)"}\nA mejorar: `+comentarios(r).filter(c=>c[0]==="mejora").map(c=>c[1].replace(/<[^>]+>/g,"")).join(" ");
+  navigator.clipboard.writeText(txt).then(()=>{$("btnCopiar").textContent="✔ Copiado";setTimeout(()=>$("btnCopiar").textContent="📋 Copiar resultado",1800)}).catch(()=>prompt("Copia el resultado:",txt));
+};
+
+/* ---------- Técnica (panel) ---------- */
+function prepararTec(){
+  $("tecSinRes").style.display=actual?"none":"block";
+  $("tecForm").style.display=actual?"block":"none";
+  if(!actual)return;
+  $("tecNombre").textContent="Alumno/a: "+actual.nombre;
+  ["mira","dedos","postura"].forEach(g=>document.querySelectorAll(`input[name=${g}]`).forEach(i=>i.checked=actual.tec[g]!==null&&parseFloat(i.value)===actual.tec[g]));
+}
+document.querySelectorAll(".opciones-tec input[type=radio]").forEach(i=>i.addEventListener("change",()=>{
+  if(!actual)return; actual.tec[i.name]=parseFloat(i.value); guardarReg(); pintarResultado(); programarEnvio();
+}));
+$("btnNuevo").onclick=()=>{
+  if(actual&&!notas(actual).evaluada&&!confirm("Todavía no has puntuado la técnica de este alumno. ¿Empezar otra prueba igualmente?"))return;
+  actual=null;run=null;sesion=null;clearInterval(tick);$("selNombre").value="";$("otroNombre").value="";$("otroNombre").style.display="none";
+  prepararTec();cerrarPanel();mostrar("pIntro");
+};
+$("selDur").onchange=()=>{cfg.dur=parseInt($("selDur").value);LS.set("meca_cfg",cfg);aplicarCfg()};
+$("selModo").onchange=()=>{cfg.modo=$("selModo").value;LS.set("meca_cfg",cfg);aplicarCfg()};
+
+/* ---------- Candado ---------- */
+const H="514621aa";
+function hash(s){let h=5381;for(const c of s)h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(16)}
+let abierto=false;
+$("candado").onclick=e=>{e.stopPropagation();
+  if(abierto){abierto=false;$("candado").textContent="🔒";$("candado").classList.remove("abierto");$("btnPanel").classList.remove("ver");cerrarPanel();return}
+  $("popCandado").classList.toggle("ver");$("errCod").textContent="";$("codigo").value="";setTimeout(()=>$("codigo").focus(),30)};
+$("ojo").onclick=()=>{const c=$("codigo");c.type=c.type==="password"?"text":"password"};
+function intentar(){
+  if(hash($("codigo").value.trim().toLowerCase())===H){
+    abierto=true;$("popCandado").classList.remove("ver");$("candado").textContent="🔓";$("candado").classList.add("abierto");$("btnPanel").classList.add("ver");
+    $("toast").classList.add("ver");setTimeout(()=>$("toast").classList.remove("ver"),2000);
+  } else $("errCod").textContent="Código incorrecto";
+}
+$("btnAbrir").onclick=intentar;
+$("codigo").addEventListener("keydown",e=>{if(e.key==="Enter")intentar()});
+document.addEventListener("click",e=>{if(!$("popCandado").contains(e.target)&&e.target!==$("candado"))$("popCandado").classList.remove("ver")});
+function abrirPanel(){pintarReg();prepararTec();$("panelProf").classList.add("ver")}
+function cerrarPanel(){$("panelProf").classList.remove("ver");if(run&&!run.fin&&$("pEscribir").classList.contains("activa"))entrada.focus()}
+$("btnPanel").onclick=abrirPanel;
+$("cerrarPanel").onclick=cerrarPanel;
+$("panelProf").addEventListener("click",e=>{if(e.target===$("panelProf"))cerrarPanel()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("panelProf").classList.contains("ver"))cerrarPanel()});
+})();
+</script>
+<a id="volverPanel" href="../04_PDC/index.html" title="Volver al panel de recursos" style="position:fixed;left:8px;bottom:8px;z-index:2147483647;font:600 13px/1 system-ui,Arial,sans-serif;padding:7px 10px;border-radius:999px;background:rgba(20,28,48,.72);color:#fff;text-decoration:none;opacity:.6;box-shadow:0 1px 4px rgba(0,0,0,.25)" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.6" onclick="var u=this.href,p=null;try{var m=u.split('?')[0].match(/([^\/]+)\/(index\.html)?$/);p=m&amp;&amp;localStorage.getItem('panel:'+m[1])}catch(e){}if(p)u=p;if((window.opener&amp;&amp;!window.opener.closed)||history.length===1){try{window.opener&amp;&amp;window.opener.focus();window.close()}catch(e){}setTimeout(function(){location.href=u},300);return false}if(p&amp;&amp;document.referrer&amp;&amp;document.referrer.split('#')[0]===p&amp;&amp;history.length&gt;1){history.back();return false}location.href=u;return false">⌂ Panel</a><style>@media print{#volverPanel{display:none!important}}</style>
+</body>
+</html>
