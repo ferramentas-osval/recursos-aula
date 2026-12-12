@@ -9,7 +9,8 @@ Esta guía resume cómo está construida la web y cómo se mantiene. Cualquier c
 ```
 index.html                     ← portada (todos los cursos)
 01_ESO/index.html              ← página de 1.º ESO
-02_BACH/index.html             ← página de Bachillerato
+02_BACH/1_BACH/index.html      ← página de 1.º Bachillerato (clave «02. 1º BACH»)
+02_BACH/index.html             ← página de 2.º Bachillerato (clave «02. BACH»)
 03_FPB/index.html, 04_PDC/index.html, ACTIVIDADES_LUDICAS/index.html,
 ACTIVIDADES_PERSONAJES_HISTORICOS/index.html, PROYECTOS_COMPETENCIALES/index.html,
 TALLERES_Y_TECNICAS_DE_ESTUDIO/index.html, TUTORIA_CONVIVENCIA/index.html   ← una página por curso o apartado
@@ -58,10 +59,18 @@ assets/recursos_datos.js       ← LISTADO de recursos, novedades y ocultos
 ## 4. Enlaces de cada curso
 
 - 1.º ESO: `https://ferramentas-osval.github.io/recursos-aula/01_ESO/`
-- Bachillerato: `…/02_BACH/` · FP Básica: `…/03_FPB/` · PDC: `…/04_PDC/`
+- 1.º Bachillerato: `…/02_BACH/1_BACH/` · 2.º Bachillerato: `…/02_BACH/` · FP Básica: `…/03_FPB/` · PDC: `…/04_PDC/`
 - Actividades lúdicas: `…/ACTIVIDADES_LUDICAS/` · Personajes históricos: `…/ACTIVIDADES_PERSONAJES_HISTORICOS/`
 - Proyectos competenciales: `…/PROYECTOS_COMPETENCIALES/` · Talleres: `…/TALLERES_Y_TECNICAS_DE_ESTUDIO/`
 - Tutoría de convivencia (último apartado de la portada): `…/TUTORIA_CONVIVENCIA/`
+
+## 1.º Bachillerato (sin evaluaciones)
+
+- Página `02_BACH/1_BACH/index.html` (clave `02. 1º BACH` en `CATS`, con `carpeta:'02_BACH/1_BACH'` para que la portada enlace a esa página aunque haya recursos en otras carpetas de `02_BACH`).
+- Dos grandes bloques con `layout.bloques`: **Literatura** (subapartados Teoría y Actividades) y **Lengua** (subapartados Gramática, Sintaxis, Semántica y Ortografía, cada uno con Teoría y Actividades). Los iconos van en `layout.iconos`. Un subapartado sin recursos se muestra como «Próximamente».
+- En `recursos_datos.js`, la categoría `02. 1º BACH` sigue esa misma estructura de carpetas (`LITERATURA › TEORÍA`, `LENGUA › SINTAXIS › ACTIVIDADES`…): para subir un recurso, se añade en la rama que le corresponde. Los recursos de lengua comunes a 1.º y 2.º (`02_BACH/1_Y_2_BACH_LENGUA/`) aparecen en las dos páginas; las unidades de literatura de 1.º, solo en la de 1.º.
+- Los recursos nuevos de 1.º Bachillerato van en `02_BACH/1_BACH/<BLOQUE>/<SUBAPARTADO>/` (p. ej. `02_BACH/1_BACH/LENGUA/SINTAXIS/`), y su «⌂ Panel» apunta a `../../index.html`.
+- Sintaxis (diciembre de 2026): `presentacion_sintaxis_bachillerato.html` (portada interactiva, ejercicios que se resuelven en la pizarra con «Comprobar», botón «🌳 A la pizarra» para completar árboles y descarga de apuntes), `apuntes_sintaxis_bachillerato.html` (sin candado) y `taller_arboles_sintaxis.html` (43 oraciones en 4 niveles: completar etiquetas con corrección automática o dibujar el árbol con el lápiz y superponer la solución). Presentación y taller llevan el candado común: la presentación cifra `div.sol` y `script#pzSolData`; el taller, `script#solData`. Las fuentes con las que se generan están fuera del repositorio: si hay que cambiarlos, se regeneran y se vuelve a ejecutar `tools/candado.py`.
 
 ## Contador «n / total» e ir a diapositiva (todas las presentaciones)
 

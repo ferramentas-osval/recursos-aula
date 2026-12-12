@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>apuntes_sintaxis_bachillerato</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Inter:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:12mm 12mm 14mm;@top-center{content:"\00a0"}@bottom-center{content:counter(page) "/" counter(pages);font:10pt/1 Arial,sans-serif;color:#555}}
+*{box-sizing:border-box}
+body{margin:0;padding:18px 3vw 40px;font:11.5pt/1.42 Inter,"Segoe UI",Arial,sans-serif;color:#1f2430;background:#fff}
+p,li,td{text-align:justify;hyphens:auto}
+.top{border-bottom:3px solid #14213d;margin-bottom:8px;position:relative}
+.top h1{margin:0;font-family:Fraunces,Georgia,serif;color:#14213d;font-size:26pt}
+.sub{margin:0 0 6px;color:#e76f51;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:9pt}
+.pbtn{position:absolute;right:0;top:4px;background:#14213d;color:#fff;border:0;border-radius:6px;padding:7px 14px;font-weight:700;font-size:11pt;cursor:pointer}
+h2{font-family:Fraunces,Georgia,serif;color:#fff;background:#14213d;padding:4px 10px;border-radius:5px;font-size:15pt;margin:18px 0 8px;break-after:avoid}
+h3{color:#14213d;border-bottom:2px solid #e76f51;font-size:12.5pt;margin:12px 0 6px;break-after:avoid}
+ul{margin:4px 0;padding-left:20px}li{margin:3px 0}
+table{width:100%;border-collapse:collapse;margin:6px 0;font-size:10pt;break-inside:avoid}
+th{background:#14213d;color:#fff;text-align:left;padding:4px 6px}
+td{border:1px solid #d8d2c4;padding:3px 6px;vertical-align:top;text-align:left}
+td:first-child{font-weight:700;background:#f5f1e7;color:#14213d}
+table.sm{font-size:9pt}
+.box{border:1.5px solid #e76f51;background:#fff5f1;border-radius:6px;padding:6px 10px}
+figure.tr{margin:8px 0;break-inside:avoid;border:1px solid #e6dfd0;border-radius:8px;padding:4px 6px}
+figure.tr svg{max-width:100%;height:auto;display:block;margin:0 auto}
+figcaption{text-align:center;font-size:9.5pt;color:#22345c;font-weight:700}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.g2 figure,.g3 figure{margin:4px 0}
+.tree text{text-anchor:middle}.tree .tf{font:700 15px Inter,Arial,sans-serif;fill:#1d3557}.tree .troot{fill:#666;font-weight:600}
+.tree .tt{font:italic 12px Inter,Arial,sans-serif;fill:#666}.tree .tc{font:12px Inter,Arial,sans-serif;fill:#333}
+.tree .tw{font:italic 600 16px Inter,Arial,sans-serif;fill:#c4462b}.tree .tl{stroke:#555;stroke-width:1.1}.tree .tlink{stroke-dasharray:4 3}
+.tree .ttri{fill:none;stroke:#555}.tree .thl{fill:#fff1e6;stroke:#e76f51;stroke-width:1.6}
+@media print{body{padding:0;font-size:10.5pt}.noprint{display:none!important}h2{-webkit-print-color-adjust:exact;print-color-adjust:exact}th,td:first-child,.tree .thl,.box{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<header class="top"><button onclick="window.print()" class="noprint pbtn">🖨️ Imprimir</button>
+<h1>SINTAXIS · Apuntes</h1><p class="sub">Lengua Castellana y Literatura · 1.º y 2.º Bachillerato</p></header>
+
+<h2>0. Función y forma</h2>
+<p>En el análisis sintáctico cada palabra o grupo de palabras recibe dos etiquetas. La <b>FUNCIÓN</b> es el <b>papel</b> que desempeña (SUJ, CD, DET, NÚC…) y se escribe en <b>MAYÚSCULAS</b>. La <b>forma</b> es <b>lo que es</b>, la unidad o estructura en que aparece (sust., adj., f. nom., f. prep., cláus. sub. sust.…), y se escribe en <b>minúsculas</b>. Una misma forma puede cumplir funciones distintas: <i>el lunes</i> es siempre una f. nominal, pero funciona como SUJ, CCT o CD:</p>
+<div class="g3"><figure class="tr"><div data-tree="ff_l1"></div><figcaption>El lunes es festivo</figcaption></figure><figure class="tr"><div data-tree="ff_l2"></div><figcaption>Llegaré el lunes</figcaption></figure><figure class="tr"><div data-tree="ff_l3"></div><figcaption>Odio el lunes</figcaption></figure></div>
+
+<h2>1. Las frases</h2>
+<p><b>Frase</b>: grupo de palabras <b>sin verbo conjugado</b> que forman una unidad de sentido. El <b>NÚCLEO</b> es la palabra más importante y determina el tipo de frase.</p>
+<p class="box">🔑 <b>Diferencia clave:</b> la f. nominal empieza por un DETERMINANTE (<i>el perro negro</i>); la f. sustantiva no lo lleva (<i>perro negro</i>). Por eso dentro de una f. nominal suele haber una f. sustantiva como NOM.</p>
+<ul>
+<li><b>Frase nominal (DET + NOM)</b>: <b>empieza por un determinante</b>; el NOM es obligatoriamente un sustantivo, un pronombre, otra f. nominal o una f. sustantiva: <i>Todos los días, El suyo, Ese tractor amarillo</i>.</li>
+<li><b>Frase sustantiva (NÚC + MOD o MOD + NÚC)</b>: <b>no lleva determinante</b>; NÚC sustantivo (a veces otra f. sustantiva); MOD adjetivo, f. preposicional, otro sustantivo o cláusula sub. adjetiva: <i>Blanca flor, Ojos verdes de mirada serena</i>.</li>
+<li><b>Frase adjetiva (NÚC + MOD)</b>: NÚC adjetivo; MOD adverbio o f. preposicional: <i>Muy sencillo, Espabilado de más</i>.</li>
+<li><b>Frase adverbial (NÚC + MOD)</b>: NÚC adverbio; MOD otro adverbio o f. preposicional: <i>Muy bien, Lejos de allí</i>.</li>
+<li><b>Frase preposicional (ENL + TÉRM)</b>: ENL preposición; TÉRM sust., pron., f. nom., f. sust., adj., adv. o cláus. sub. sustantiva: <i>desde aquí, con final feliz</i>.</li>
+</ul>
+<div class="g3"><figure class="tr"><div data-tree="f_nom"></div></figure><figure class="tr"><div data-tree="f_sust"></div></figure><figure class="tr"><div data-tree="f_adj"></div></figure></div>
+<div class="g2"><figure class="tr"><div data-tree="f_adv"></div></figure><figure class="tr"><div data-tree="f_prep"></div></figure></div>
+<h3>Resumen: funciones dentro de las frases</h3>
+<table><tr><th>FUNCIÓN</th><th>forma en que aparece</th></tr>
+<tr><td>DETERMINANTE (DET)</td><td>artículo, demostrativo, posesivo, numeral, indefinido, interrogativo o exclamativo</td></tr>
+<tr><td>NOMINAL (NOM)</td><td>sustantivo, pronombre, f. sustantiva, f. nominal</td></tr>
+<tr><td>ENLACE o DIRECTOR (ENL)</td><td>preposición o locución preposicional</td></tr>
+<tr><td>TÉRMINO (TÉRM)</td><td>sust., pron., adv., f. sust., f. nom., cláus. sub. sustantiva (también adj. o f. adj.)</td></tr>
+<tr><td>NÚCLEO (NÚC)</td><td>sustantivo, pronombre, adjetivo, adverbio, f. sustantiva</td></tr>
+<tr><td>MODIFICADOR (MOD)</td><td>adjetivo, adverbio, f. preposicional, cláusula sub. adjetiva</td></tr>
+<tr><td>APOSICIÓN (APOS)</td><td>sust., pron., f. nom. o f. sust. que modifica a otro: <i>Javier, mi mejor amigo</i></td></tr></table>
+
+<h2>2. La cláusula simple</h2>
+<p><b>Cláusula</b>: unidad sintáctica en la que un verbo desempeña la función de <b>PREDICADO (PRED)</b>. La cláusula simple tiene un único PRED y está formada por frases que cumplen funciones sintácticas. A partir del verbo se localizan las demás funciones.</p>
+<figure class="tr w60"><div data-tree="c_ardilla"></div></figure>
+<h3>Funciones que dependen del verbo</h3>
+<table class="sm"><tr><th>FUNCIÓN</th><th>forma</th><th>caracterización</th><th>prueba</th><th>ejemplo</th></tr>
+<tr><td>SUJETO (SUJ)</td><td>sust., pron., f. nom., f. sust., cláus. sub. sust.</td><td>Concuerda con el verbo en número y persona</td><td>Cambiar la concordancia</td><td><i>El pez nada / Los peces nadan; Que fumes te perjudica</i></td></tr>
+<tr><td>ATRIBUTO (AT)</td><td>adj., adv., f. nom., f. sust., f. adj., f. adv., f. prep.</td><td>Con ser, estar o parecer</td><td>Sustituir por LO</td><td><i>Es mi hijo (Lo es); Es de Burgos</i></td></tr>
+<tr><td>C. DIRECTO (CD)</td><td>sust., pron., f. nom., f. sust., f. prep. con «a», cláus. sub. sust.</td><td>Elemento sobre el que recae directamente la acción</td><td>LO(S), LA(S); pasiva (CD → SUJ)</td><td><i>Compré un jersey (Lo compré); Busco a la secretaria</i></td></tr>
+<tr><td>C. INDIRECTO (CI)</td><td>f. prep. con «a», pron. átono</td><td>Beneficiario o destinatario</td><td>LE(S); no pasa a SUJ en pasiva</td><td><i>Contamos un chiste a María (Le contamos…)</i></td></tr>
+<tr><td>C. RÉGIMEN o SUPLEMENTO (CREG)</td><td>f. prep. (a, de, en, con…)</td><td>Preposición exigida por el verbo. En caso de duda, CC</td><td>prep. + ELLO</td><td><i>Creo en Dios (en ello); Me alegré de que vencieras</i></td></tr>
+<tr><td>C. PREDICATIVO (CPRED)</td><td>adj., f. adj., f. nom., f. sust.</td><td>Completa al verbo y al SUJ (subjetivo) o al CD (objetivo)</td><td>Concordancia con SUJ o CD</td><td><i>El chico permaneció inmóvil; La llamaron cobarde</i></td></tr>
+<tr><td>C. CIRCUNSTANCIAL (CC)</td><td>adv., f. nom., f. adv., f. prep., cláus. sub. adv.</td><td>Tiempo, lugar, modo, causa, finalidad, instrumento…</td><td>Suele poder eliminarse y moverse</td><td><i>Cantaron sobre el escenario; Cuando llegues, avisa</i></td></tr>
+<tr><td>C. AGENTE (CAG)</td><td>f. prep. con «por»</td><td>Quién realiza la acción en pasiva (ser + participio)</td><td>En activa, SUJ</td><td><i>El incendio fue sofocado por los bomberos</i></td></tr></table>
+<p class="box"><b>Reglas de oro:</b> el SUJETO nunca va precedido de preposición · un adjetivo nunca puede ser CCM · un verbo copulativo no tiene CD. Recuerda también la función de <b>NEXO</b> (conjunciones y relativos), que une cláusulas.</p>
+<h3>Funciones periféricas (actúan desde fuera de la oración)</h3>
+<ul>
+<li><b>Vocativo</b>: llama la atención del receptor; va entre comas: <i>Pedro, ven aquí</i>.</li>
+<li><b>Modificador oracional</b>: complementa a toda la cláusula y afecta a su modalidad: <i>Desgraciadamente, comenzó a llover; Según los especialistas, la vacuna es eficaz</i>.</li>
+<li><b>Tópico o tema</b>: se antepone para anunciar de qué se va a hablar: <i>En cuanto a tus notas, lo mejor es que estudies</i>.</li>
+<li><b>Circunstante</b>: construcción no oracional, entre comas, con valor condicional, concesivo, causal, final…; es CC de toda la cláusula y a la vez conector: <i>En ese caso, me quedo aquí</i>.</li>
+</ul>
+
+<h2>3. Cláusulas complejas y subordinadas</h2>
+<p>La <b>cláusula compleja</b> contiene otra(s) cláusula(s) <b>subordinada(s)</b>: hay un verbo principal y otro(s) subordinado(s). La subordinada desempeña una <b>función dentro de la principal</b> (SUJ, CD, AT, MOD, CC, TÉRM…) y no puede eliminarse sin que cambie el significado: <i>Pedro me dijo que quería ir al cine</i> → *<i>Pedro me dijo</i>.</p>
+<figure class="tr w80"><div data-tree="c_muchacho"></div></figure>
+<h3>3.1. Subordinadas sustantivas</h3>
+<p>Equivalen a un sustantivo, f. nominal o f. sustantiva. Para reconocer su función se sustituyen por <b>«eso» / «esa cosa»</b> y se analiza la oración como simple: <i>Me apetece que vayamos al cine</i> = <i>Me apetece esa cosa / Me apetecen esas cosas</i> → SUJ.</p>
+<ul>
+<li><b>Conjunciones <i>que, si</i></b>: solo funcionan como NEXO.</li>
+<li><b>Interrogativos</b> (<i>qué, quién, cuándo, dónde, cómo, cuánto…</i>): introducen interrogativas indirectas y sí desempeñan función dentro de la subordinada.</li>
+<li><b>Sin nexo</b>: las de infinitivo: <i>Quiero aprobar todas las asignaturas</i>.</li>
+</ul>
+<p>Las sustantivas precedidas de <b>preposición</b> funcionan como <b>TÉRMINO</b> de una f. preposicional que cumple una función respecto al PRED (CI, CREG, CC…).</p>
+<figure class="tr"><div data-tree="s_suj"></div><figcaption>Subordinada sustantiva de SUJETO</figcaption></figure>
+<figure class="tr"><div data-tree="s_cd"></div><figcaption>Subordinada sustantiva de CD</figcaption></figure>
+<figure class="tr"><div data-tree="s_at"></div><figcaption>Subordinada sustantiva de ATRIBUTO</figcaption></figure>
+<figure class="tr w80"><div data-tree="s_term"></div><figcaption>Subordinada sustantiva TÉRMINO de una f. preposicional</figcaption></figure>
+<h3>3.2. Subordinadas adjetivas (de relativo)</h3>
+<p>Desempeñan la función propia del adjetivo: <b>MOD del NÚC</b> de una f. sustantiva. Las introduce un <b>relativo con antecedente</b>, sustituible por <i>el cual, la cual, los cuales, las cuales</i>. El relativo es NEXO y además cumple una <b>función dentro de la subordinada</b> (SUJ, CD, CI, CC…; <i>cuyo</i>, siempre DET). Para hallarla, se sustituye el relativo por su antecedente: <i>Mi hermana, que tiene quince años…</i> → que = SUJ; <i>El coche que compré…</i> → que = CD.</p>
+<ul>
+<li><b>Pronombres relativos</b>: <i>que, quien(es), cual(es), cuanto/a/os/as</i>. <b>Determinante relativo</b>: <i>cuyo/a/os/as</i> (DET).</li>
+<li><b>Adverbios relativos</b> (sin tilde): <i>donde</i> (= en el que, CCL), <i>cuando</i> (CCT), <i>como</i> (CCM): <i>La casa donde nací es hermosa</i>.</li>
+<li>Con el verbo en <b>participio</b> no hay relativo: <i>La reunión mantenida ayer no sirvió para nada</i>.</li>
+<li><b>Sustantivadas</b> (sin antecedente): dejan de ser MOD y funcionan como un sustantivo (SUJ, NOM…). Las introducen <i>quien(es)</i>, los adverbios relativos o <i>artículo + que</i> (<i>el que, la que, lo que…</i>). <i>Cual(es)</i> y <i>cuyo</i> no pueden.</li>
+</ul>
+<div class="g2"><figure class="tr"><div data-tree="a_coche"></div><figcaption>Adjetiva (MOD)</figcaption></figure><figure class="tr"><div data-tree="a_morir"></div><figcaption>Adjetiva sustantivada (NOM)</figcaption></figure></div>
+<h3>3.3. Subordinadas adverbiales</h3>
+<p>Sustituyen a un adverbio de la principal: <b>allí</b> (lugar), <b>entonces</b> (tiempo), <b>así</b> (modo), <b>mucho/poco</b> (cantidad). Funcionan como CC; incluimos también las finales. <b>No tienen antecedente</b> (si lo tienen, son adjetivas).</p>
+<ul>
+<li><b>Lugar</b>: <i>donde, adonde, de donde, en donde, por donde, hasta donde</i>.</li>
+<li><b>Tiempo</b>: <i>cuando, mientras, apenas, tan pronto como, así que, desde que, siempre que, después de que, en cuanto</i>.</li>
+<li><b>Modo</b>: <i>como, según, conforme, tal y como</i>.</li>
+<li><b>Cantidad</b>: <i>cuanto</i>.</li>
+<li><b>Finales</b>: <i>para que, a fin de que, con vistas a que</i>.</li>
+</ul>
+<figure class="tr"><div data-tree="v_lugar"></div><figcaption>Adverbial de lugar (= allí)</figcaption></figure>
+<figure class="tr"><div data-tree="v_tiempo"></div><figcaption>Adverbial de tiempo (= entonces)</figcaption></figure>
+<figure class="tr"><div data-tree="v_modo"></div><figcaption>Adverbial de modo (= así)</figcaption></figure>
+<figure class="tr"><div data-tree="v_cant"></div><figcaption>Adverbial de cantidad (= mucho)</figcaption></figure>
+<figure class="tr"><div data-tree="v_final"></div><figcaption>Adverbial final</figcaption></figure>
+
+<h2>4. Oraciones coordinadas</h2>
+<p>Cláusulas relacionadas por conjunciones que tienen <b>sentido completo e independiente</b>.</p>
+<ul>
+<li><b>Copulativas</b>: suman significados. <i>y (e), ni</i>.</li>
+<li><b>Disyuntivas</b>: significados que se excluyen (a veces, equivalencia). <i>o (u), o bien</i>.</li>
+<li><b>Distributivas</b>: alternancia. <i>ora… ora, ya… ya, bien… bien, unos… otros</i>. En ellas el nexo <b>sí puede tener función</b> (<i>Unos… otros</i> = SUJ); en las demás, no.</li>
+<li><b>Explicativas</b>: la segunda aclara la primera. <i>o sea, es decir, esto es, a saber</i> (entre comas).</li>
+<li><b>Yuxtapuestas</b>: sin conjunción; un signo de puntuación sustituye al nexo. El funcionalismo las incluye entre las coordinativas.</li>
+</ul>
+<figure class="tr"><div data-tree="k_cop"></div></figure>
+<figure class="tr"><div data-tree="k_dis"></div></figure>
+<figure class="tr"><div data-tree="k_dist"></div></figure>
+<figure class="tr"><div data-tree="k_yux"></div></figure>
+<table><tr><th>tipo</th><th>nexos</th><th>significado</th><th>ejemplo</th></tr>
+<tr><td>COPULATIVA</td><td>y, e, ni; junto con, además de</td><td>SUMA</td><td><i>Ni come ni deja comer.</i></td></tr>
+<tr><td>DISYUNTIVA</td><td>o, u, o bien</td><td>EXCLUSIÓN</td><td><i>¿Te quedas en casa o te unes a nosotros?</i></td></tr>
+<tr><td>DISTRIBUTIVA</td><td>bien… bien, ora… ora, ya… ya, unos… otros, aquí… allí</td><td>ALTERNANCIA</td><td><i>Unos días sonríe, otros llora.</i></td></tr>
+<tr><td>EXPLICATIVA</td><td>esto es, es decir, o sea</td><td>EXPLICACIÓN</td><td><i>Son jóvenes, o sea, no tienen experiencia.</i></td></tr></table>
+
+<h2>5. Oraciones bipolares</h2>
+<p>Dos cláusulas del <b>mismo nivel jerárquico</b> relacionadas por <b>interordinación</b>, con interdependencia lógico-semántica.</p>
+<ul>
+<li><b>Causales</b> (CAUSA y EFECTO): <i>porque, pues, puesto que, ya que, como, por + inf.</i> <b>Del enunciado</b>: causa de lo dicho (<i>Está cansado porque ha trabajado mucho</i>). <b>De la enunciación</b>: motivo de lo que dice el hablante (<i>Está cansado, porque tiene mala cara</i>).</li>
+<li><b>Condicionales</b> (CONDICIONANTE o prótasis y CONDICIONADO o apódosis): <i>si, como, a condición de que, siempre que, siempre y cuando, en caso de que, con tal (de) que, de + inf.</i> <b>Reales</b> (probables: <i>Si estudiaste, aprobarás</i>), <b>potenciales</b> (menos probables: <i>Si estudiases, aprobarías</i>), <b>irreales</b> (imposibles, pasado: <i>Si hubieras estudiado, habrías aprobado</i>).</li>
+<li><b>Concesivas</b> (OBJECIÓN y CONCESIÓN): la objeción es un obstáculo que <b>no impide</b> que la acción se realice. <i>aunque, a pesar de que, si bien, por más que, pese a que</i>. <i>Aunque</i> puede ser adversativo si equivale a <i>pero</i>: <i>Me saluda, aunque no me importa</i>.</li>
+<li><b>Adversativas</b> (TESIS y ANTÍTESIS): contraposición de dos ideas. <i>pero, mas, sino, sin embargo, no obstante, salvo</i>.</li>
+<li><b>Consecutivas</b> (ANTECEDENTE y CONSECUENTE): <i>por tanto, por consiguiente, así que, luego, en consecuencia, ergo, conque</i>. Las <b>de intensidad</b> llevan nexo correlativo <i>tan/tanto… que</i>; el cuantificador puede acompañar a un sustantivo, adjetivo, adverbio o verbo (<i>Llovió tanto que se inundaron las calles</i>: CC de cantidad). Si se elide, equivale a AT o CPRED: <i>La cosa está que arde</i>.</li>
+<li><b>Comparativas</b> (COMPARANDO y COMPARADO): de <b>igualdad</b> (<i>tan… como</i>), <b>superioridad</b> (<i>más… que</i>) e <b>inferioridad</b> (<i>menos… que</i>). El cuantificador puede modificar a un adjetivo, un adverbio o un sustantivo; es frecuente la elipsis del verbo: <i>Luis tiene menos libros que Pedro (tiene)</i>.</li>
+</ul>
+<figure class="tr"><div data-tree="b_causal"></div><figcaption>Causal</figcaption></figure>
+<figure class="tr"><div data-tree="b_cond"></div><figcaption>Condicional irreal</figcaption></figure>
+<figure class="tr"><div data-tree="b_conc"></div><figcaption>Concesiva</figcaption></figure>
+<figure class="tr"><div data-tree="b_adv"></div><figcaption>Adversativa</figcaption></figure>
+<figure class="tr"><div data-tree="b_cons"></div><figcaption>Consecutiva de intensidad</figcaption></figure>
+<figure class="tr"><div data-tree="b_comp"></div><figcaption>Comparativa de superioridad</figcaption></figure>
+<table><tr><th>tipo</th><th>polos</th><th>nexos principales</th></tr>
+<tr><td>CAUSAL</td><td>EFECTO · CAUSA</td><td>porque, pues, puesto que, ya que, como</td></tr>
+<tr><td>CONDICIONAL</td><td>CONDICIONANTE · CONDICIONADO</td><td>si, como, siempre que, con tal de que</td></tr>
+<tr><td>CONCESIVA</td><td>OBJECIÓN · CONCESIÓN</td><td>aunque, a pesar de que, si bien, por más que</td></tr>
+<tr><td>ADVERSATIVA</td><td>TESIS · ANTÍTESIS</td><td>pero, mas, sino, sin embargo, no obstante</td></tr>
+<tr><td>CONSECUTIVA</td><td>ANTECEDENTE · CONSECUENTE</td><td>por tanto, así que, luego, conque; tan/tanto… que</td></tr>
+<tr><td>COMPARATIVA</td><td>COMPARANDO · COMPARADO</td><td>tan… como, más/menos… que</td></tr></table>
+
+<script>/* ===== Motor de árboles sintácticos (SVG) =====
+   Nodo interno: {f:'SUJ', t:'f. nom.', c:[...], hl:1}
+   Hoja:         {f:'DET', cat:'art.', w:'La', id:'x'}
+   Triángulo:    {f:'MOD', t:'f. prep.', tri:'del individuo'}
+   Enlace nexo:  {f:'NEXO', link:'x'}   (línea hacia la hoja x)            */
+(function(){
+  const FS={f:15,t:12,cat:12,w:16};
+  const PADX=14, ROW=44, TOP=20;
+  let ctx=null;
+  function tw(txt,size,weight,style,fam){
+    if(!ctx){ctx=document.createElement('canvas').getContext('2d');}
+    ctx.font=(style||'normal')+' '+(weight||400)+' '+size+'px '+(fam||'Inter, Arial, sans-serif');
+    return ctx.measureText(txt||'').width;
+  }
+  function isLeaf(n){return !n.c;}
+  function depth(n){return isLeaf(n)?0:1+Math.max(...n.c.map(depth));}
+  function selfW(n,hand){
+    const fam=hand?'Kalam, cursive':null;
+    let w=0;
+    if(n.f) w=Math.max(w,tw(n.f,FS.f,700,null,fam));
+    if(n.t) w=Math.max(w,tw(n.t,FS.t,400,'italic',fam));
+    if(isLeaf(n)){
+      if(n.cat) w=Math.max(w,tw(n.cat,FS.cat,400,null,fam));
+      if(n.w) w=Math.max(w,tw(n.w,FS.w,600,'italic',fam));
+      if(n.tri) w=Math.max(w,tw(n.tri,FS.w,600,'italic',fam)+10);
+    }
+    return w+PADX;
+  }
+  function measure(n,hand){
+    n._sw=selfW(n,hand);
+    if(isLeaf(n)){n._w=Math.max(n._sw, n.link?34:0);return n._w;}
+    let s=0; n.c.forEach(ch=>s+=measure(ch,hand));
+    n._cw=s; n._w=Math.max(s,n._sw); return n._w;
+  }
+  function place(n,x0,d,ids){
+    n._d=d;
+    if(isLeaf(n)){n._x=x0+n._w/2; if(n.id) ids[n.id]=n; return;}
+    let x=x0+(n._w-n._cw)/2;
+    n.c.forEach(ch=>{place(ch,x,d+1,ids); x+=ch._w;});
+    n._x=(n.c[0]._x+n.c[n.c.length-1]._x)/2;
+  }
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  function render(spec,opts){
+    opts=opts||{};
+    const hand=!!opts.hand;
+    const root=JSON.parse(JSON.stringify(spec));
+    measure(root,hand);
+    const ids={}; place(root,0,0,ids);
+    const D=depth(root);
+    const yOf=d=>TOP+d*ROW;
+    const YB=yOf(D)+ROW+2;          // fila de categorías
+    const H=YB+FS.cat+FS.w+20;
+    const W=root._w;
+    const out=[], hls=[];
+    const labH=n=> n.t?FS.t+5:2;
+    function bounds(n){ // límites horizontales de un subárbol
+      if(isLeaf(n)) return [n._x-n._w/2+4,n._x+n._w/2-4];
+      let a=Infinity,b=-Infinity; n.c.forEach(c=>{const r=bounds(c);a=Math.min(a,r[0]);b=Math.max(b,r[1]);});
+      return [Math.min(a,n._x-n._sw/2),Math.max(b,n._x+n._sw/2)];
+    }
+    function nodeLabels(n,cls){
+      const y=yOf(n._d);
+      let s='';
+      if(n.f) s+=`<text class="tf ${cls}" x="${n._x}" y="${y}">${esc(n.f)}</text>`;
+      if(n.t) s+=`<text class="tt" x="${n._x}" y="${y+FS.t+3}">${esc(n.t)}</text>`;
+      return s;
+    }
+    function walk(n){
+      const y=yOf(n._d), d=n._d;
+      const anim=`style="animation-delay:${(d*0.12).toFixed(2)}s"`;
+      let g=`<g class="tn" ${anim}>`;
+      if(n.hl){const b=bounds(n);hls.push(`<rect class="thl" x="${b[0]-6}" y="${y-FS.f-4}" width="${b[1]-b[0]+12}" height="${H-(y-FS.f-4)-4}" rx="10"/>`);}
+      g+=nodeLabels(n, n._d===0&&!n.t?'troot':'');
+      const yb=y+labH(n)+4;
+      if(!isLeaf(n)){
+        n.c.forEach(ch=>{
+          const cy=yOf(ch._d)-FS.f;
+          if(isLeaf(ch)&&!ch.f&&!ch.link){ g+=`<line class="tl" x1="${n._x}" y1="${yb}" x2="${ch._x}" y2="${YB-FS.cat}"/>`; }
+          else g+=`<line class="tl" x1="${n._x}" y1="${yb}" x2="${ch._x}" y2="${cy}"/>`;
+        });
+      } else if(n.link){
+        const tgt=ids[n.link];
+        if(tgt) g+=`<line class="tl tlink" x1="${n._x}" y1="${yb}" x2="${tgt._x}" y2="${YB+FS.cat+4}"/>`;
+      } else if(n.tri){
+        const ww=tw(n.tri,FS.w,600,'italic')/2+6;
+        const ty=YB+FS.cat-2;
+        g+=`<path class="ttri" d="M${n._x} ${yb} L${n._x-ww} ${ty} L${n._x+ww} ${ty} Z"/>`;
+        g+=`<text class="tw" x="${n._x}" y="${YB+FS.cat+FS.w+4}">${esc(n.tri)}</text>`;
+      } else {
+        if(n.f) g+=`<line class="tl" x1="${n._x}" y1="${yb}" x2="${n._x}" y2="${YB-FS.cat}"/>`;
+        if(n.cat) g+=`<text class="tc" x="${n._x}" y="${YB}">${esc(n.cat)}</text>`;
+        g+=`<line class="tl ts" x1="${n._x}" y1="${YB+5}" x2="${n._x}" y2="${YB+FS.cat+4}"/>`;
+        g+=`<text class="tw" x="${n._x}" y="${YB+FS.cat+FS.w+4}">${esc(n.w)}</text>`;
+      }
+      g+='</g>';
+      out.push(g);
+      if(!isLeaf(n)) n.c.forEach(walk);
+    }
+    walk(root);
+    return `<svg class="tree${hand?' hand':''}" viewBox="-6 -4 ${W+12} ${H+6}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">${hls.join('')}${out.join('')}</svg>`;
+  }
+  window.SynTree={render};
+})();
+</script><script>const TREES={"ff_amigo": {"f": "f. nominal", "t": "", "c": [{"f": "DET", "cat": "det. pos.", "w": "Mi"}, {"f": "NOM", "cat": "sust.", "w": "amigo"}]}, "ff_desde": {"f": "f. preposicional", "t": "", "c": [{"f": "ENL", "cat": "prep.", "w": "Desde"}, {"f": "TÉRM", "cat": "adv.", "w": "allí"}]}, "ff_cerca": {"f": "f. adverbial", "t": "", "c": [{"f": "NÚC", "cat": "adv.", "w": "Cerca"}, {"f": "MOD", "t": "f. prep.", "c": [{"f": "ENL", "cat": "prep.", "w": "de"}, {"f": "TÉRM", "cat": "adv.", "w": "aquí"}]}]}, "ff_l1": {"f": "SUJ", "t": "f. nom.", "c": [{"f": "DET", "cat": "art.", "w": "El"}, {"f": "NOM", "cat": "sust.", "w": "lunes"}]}, "ff_l2": {"f": "CCT", "t": "f. nom.", "c": [{"f": "DET", "cat": "art.", "w": "el"}, {"f": "NOM", "cat": "sust.", "w": "lunes"}]}, "ff_l3": {"f": "CD", "t": "f. nom.", "c": [{"f": "DET", "cat": "art.", "w": "el"}, {"f": "NOM", "cat": "sust.", "w": "lunes"}]}, "f_nom": {"f": "f. nominal", "t": "", "c": [{"f": "DET", "cat": "det. dem.", "w": "Ese"}, {"f": "NOM", "t": "f. sust.", "c": [{"f": "NÚC", "cat": "sust.", "w": "tractor"}, {"f": "MOD", "cat": "adj.", "w": "amarillo"}]}]}, "f_sust": {"f": "f. sustantiva", "t": "", "c": [{"f": "NÚC", "t": "f. sust.", "c": [{"f": "NÚC", "cat": "sust.", "w": "Ojos"}, {"f": "MOD", "cat": "adj.", "w": "verdes"}]}, {"f": "MOD", "t": "f. prep.", "c": [{"f": "ENL", "cat": "prep.", "w": "de"}, {"f": "TÉRM", "t": "f. sust.", "c": [{"f": "NÚC", "cat": "sust.", "w": "mirada"}, {"f": "MOD", "cat": "adj.", "w": "serena"}]}]}]}, "f_adj": {"f": "f. adjetiva", "t": "", "c": [{"f": "NÚC", "cat": "adj.", "w": "Lleno"}, {"f": "MOD", "t": "f. prep.", "c": [{"f": "ENL", "cat": "prep.", "w": "de"}, {"f": "TÉRM", "cat": "sust.", "w": "agua"}]}]}, "f_adv": {"f": "f. adverbial", "t": "", "c": [{"f": "MOD", "cat": "adv.", "w": "Muy"}, {"f": "NÚC", "cat": "adv.", "w": "lejos"}]}, "f_prep": {"f": "f. preposicional", "t": "", "c": [{"f": "ENL", "cat": "prep.", "w": "con"}, {"f": "TÉRM", "t": "f. sust.", "c": [{"f": "NÚC", "cat": "sust.", "w": "final"}, {"f": "MOD", "cat": "adj.", "w": "feliz"}]}]}, "c_ardilla": {"f": "Cláusula", "t": "", "c": [{"f": "SUJ", "t": "f. nom.", "c": [{"f": "DET", "cat": "art.", "w": "La"}, {"f": "NOM", "cat": "sust.", "w": "ardilla"}]}, {"f": "PRED", "cat": "verbo", "w": "comía"}, {"f": "CD", "t": "f. sust.", "c": [{"f": "NÚC", "cat": "sust.", "w": "nueces"}, {"f": "MOD", "cat": "adj.", "w": "sabrosas"}]}]}, "c_muchacho": {"f": "Cláusula compleja", "t": "", "c": [{"f": "SUJ", "t": "f. nom.", "c": [{"f": "DET", "cat": "det. dem.", "w": "Ese"}, {"f": "NOM", "t": "f. sust.", "c": [{"f": "NÚC", "cat": "sust.", "w": "muchacho"}, {"f": "MOD", "t": "cláus. sub. adj.", "c": [{"f": "NEXO", "link": "q1"}, {"f": "SUJ", "cat": "pron. relat.", "w": "que", "id": "q1"}, {"f": "PRED", "cat": "verbo (pasiva)", "w": "ha sido detenido"}], "hl": 1}]}]}, {"f": "PRED", "cat": "verbo", "w": "huía"}, {"f": "CREG", "t": "f. prep.", "c": [{"f": "ENL", "cat": "prep.", "w": "de"}, {"f": "TÉRM", "t": "f. nom.", "c": [{"f": "DET", "cat": "art.", "w": "la"}, {"f": "NOM", "cat": "sust.", "w": "policía"}]}]}]}, "s_suj": {"f": "Cláusula compleja", "t": "", "c": [{"f": "CCL", "t": "f. prep.", "c": [{"f": "ENL", "cat": "prep.", "w": "En"}, {"f": "TÉRM", "t": "f. nom.", "c": [{"f": "DET", "cat": "det. pos.", "w": "nuestra"}, {"f": "NOM", "cat": "sust.", "w": "sociedad"}]}]}, {"f": "CCN", "cat": "adv.", "w": "no"}, {"f": "PRED", "cat": "verbo", "w": "se propicia"}, {"f": "SUJ", "t": "cláus. sub. sust.", "c": [{"f": "NEXO", "cat": "conj.", "w": "que"}, {"f": "SUJ", "t": "f. nom.", "c": [{"f": "DET", "cat": "art.", "w": "el"}, {"f": "NOM", "t": "f. sust.", "c": [{"f": "NÚC", "cat": "sust.", "w": "pensamiento"}, {"f": "MOD", "t": "f. prep.", "tri": "del individuo"}]}]}, {"f": "PRED", "cat": "verbo", "w": "fluya"}, {"f": "CPRED", "cat": "adj.", "w": "libre"}], "hl": 1}]}, "s_cd": {"f": "Cláusula compleja", "t": "", "c": [{"f": "SUJ", "cat": "pron.", "w": "Ella"}, {"f": "PRED", "cat": "verbo", "w": "dijo"}, {"f": "CD", "t": "cláus. sub. sust.", "c": [{"f": "NEXO", "cat": "conj.", "w": "que"}, {"f": "SUJ", "t": "f. nom.", "c": [{"f": "DET", "cat": "art.", "w": "el"}, {"f": "NOM", "t": "f. sust.", "c": [{"f": "NÚC", "cat": "sust.", "w": "pensamiento"}, {"f": "MOD", "t": "f. prep.", "tri": "del individuo"}]}]}, {"f": "PRED", "cat": "perífr. verbal", "w": "debe fluir"}, {"f": "CPRED", "cat": "adj.", "w": "libre"}], "hl": 1}]}, "s_at": {"f": "Cláusula compleja", "t": "", "c": [{"f": "SUJ", "t": "f. nom.", "c": [{"f": "DET", "cat": "det. pos.", "w": "Mi"}, {"f": "NOM", "cat": "sust.", "w": "propósito"}]}, {"f": "PRED", "cat": "verbo", "w": "es"}, {"f": "AT", "t": "cláus. sub. sust.", "c": [{"f": "NEXO", "cat": "conj.", "w": "que"}, {"f": "SUJ", "cat": "pron.", "w": "tú"}, {"f": "PRED", "cat": "perífr. verbal", "w": "puedas ser"}, {"f": "AT", "t": "constr. coordinada", "c": [{"f": "MIEMBRO 1", "cat": "adj.", "w": "libre"}, {"f": "NEXO", "cat": "conj.", "w": "y"}, {"f": "MIEMBRO 2", "cat": "adj.", "w": "feliz"}]}], "hl": 1}]}, "s_term": {"f": "Cláusula compleja", "t": "", "c": [{"f": "SUJ", "cat": "(elíptico)", "w": "(él / ella)"}, {"f": "PRED", "cat": "verbo", "w": "Se extrañó"}, {"f": "CREG", "t": "f. prep.", "c": [{"f": "ENL", "cat": "prep.", "w": "de"}, {"f": "TÉRM", "t": "cláus. sub. sust.", "c": [{"f": "NEXO", "cat": "conj.", "w": "que"}, {"f": "SUJ", "cat": "pron.", "w": "ella"}, {"f": "PRED", "cat": "verbo", "w": "hubiese desaparecido"}], "hl": 1}]}]}, "a_coche": {"f": "Cláusula compleja", "t": "", "c": [{"f": "SUJ", "t": "f. nom.", "c": [{"f": "DET", "cat": "art.", "w": "El"}, {"f": "NOM", "t": "f. sust.", "c": [{"f": "NÚC", "cat": "sust.", "w": "coche"}, {"f": "MOD", "t": "cláus. sub. adj.", "c": [{"f": "NEXO", "link": "c1"}, {"f": "CD", "cat": "pron. relat.", "w": "que", "id": "c1"}, {"f": "PRED", "cat": "verbo", "w": "compré"}, {"f": "SUJ", "cat": "(elíptico)", "w": "(yo)"}], "hl": 1}]}]}, {"f": "PRED", "cat": "verbo", "w": "es"}, {"f": "AT", "cat": "adj.", "w": "precioso"}]}, "a_morir": {"f": "Cláusula compleja", "t": "", "c": [{"f": "SUJ", "t": "f. nom.", "c": [{"f": "DET", "cat": "art.", "w": "Los"}, {"f": "NOM", "t": "cláus. sub. adj. sustantivada", "c": [{"f": "NEXO", "link": "m1"}, {"f": "SUJ", "cat": "pron. relat.", "w": "que", "id": "m1"}, {"f": "PRED", "cat": "perífr. verbal", "w": "van a morir"}], "hl": 1}]}, {"f": "CD", "cat": "pron.", "w": "te"}, {"f": "PRED", "cat": "verbo", "w": "saludan"}]}, "v_lugar": {"f": "Cláusula compleja", "t": "", "c": [{"f": "SUJ", "cat": "(elíptico)", "w": "(él / ella)"}, {"f": "CD", "cat": "pron.", "w": "Lo"}, {"f": "PRED", "cat": "verbo", "w": "encontró"}, {"f": "CCL", "t": "cláus. sub. adv. lugar", "c": [{"f": "NEXO", "link": "d1"}, {"f": "CCL", "cat": "adv.", "w": "donde", "id": "d1"}, {"f": "CD", "cat": "pron.", "w": "lo"}, {"f": "PRED", "cat": "verbo", "w": "habías dejado"}, {"f": "SUJ", "cat": "pron.", "w": "tú"}], "hl": 1}]}, "v_tiempo": {"f": "Cláusula compleja", "t": "", "c": [{"f": "CI", "cat": "pron.", "w": "Me"}, {"f": "PRED", "cat": "verbo", "w": "duele"}, {"f": "SUJ", "t": "f. nom.", "c": [{"f": "DET", "cat": "art.", "w": "la"}, {"f": "NOM", "cat": "sust.", "w": "garganta"}]}, {"f": "CCT", "t": "cláus. sub. adv. tiempo", "c": [{"f": "NEXO", "link": "w1"}, {"f": "CCT", "cat": "adv.", "w": "cuando", "id": "w1"}, {"f": "PRED", "cat": "verbo", "w": "hablo"}, {"f": "CCC", "cat": "adv.", "w": "demasiado"}, {"f": "SUJ", "cat": "(elíptico)", "w": "(yo)"}], "hl": 1}]}, "v_modo": {"f": "Cláusula compleja", "t": "", "c": [{"f": "SUJ", "cat": "sust.", "w": "Adolfo"}, {"f": "PRED", "cat": "verbo", "w": "disparó"}, {"f": "CI", "t": "f. prep.", "c": [{"f": "ENL", "cat": "prep.", "w": "a-"}, {"f": "TÉRM", "t": "f. nom.", "c": [{"f": "DET", "cat": "art.", "w": "-l"}, {"f": "NOM", "cat": "sust.", "w": "vehículo"}]}]}, {"f": "CCM", "t": "cláus. sub. adv. modo", "c": [{"f": "NEXO", "link": "o1"}, {"f": "CCM", "cat": "adv.", "w": "como", "id": "o1"}, {"f": "PRED", "cat": "verbo", "w": "había aprendido"}, {"f": "CCL", "t": "f. prep.", "tri": "en la academia"}], "hl": 1}]}, "v_cant": {"f": "Cláusula compleja", "t": "", "c": [{"f": "SUJ", "t": "f. nom.", "c": [{"f": "DET", "cat": "det. pos.", "w": "Mi"}, {"f": "NOM", "cat": "sust.", "w": "hermano"}]}, {"f": "PRED", "cat": "verbo", "w": "estudia"}, {"f": "CCC", "t": "cláus. sub. adv. cantidad", "c": [{"f": "NEXO", "link": "k1"}, {"f": "CCC", "cat": "adv.", "w": "cuanto", "id": "k1"}, {"f": "PRED", "cat": "verbo", "w": "puede"}], "hl": 1}]}, "v_final": {"f": "Cláusula compleja", "t": "", "c": [{"f": "SUJ", "t": "f. nom.", "c": [{"f": "DET", "cat": "det. pos.", "w": "Sus"}, {"f": "NOM", "cat": "sust.", "w": "padres"}]}, {"f": "CI", "cat": "pron.", "w": "le"}, {"f": "PRED", "cat": "verbo", "w": "dieron"}, {"f": "CD", "cat": "sust.", "w": "permiso"}, {"f": "CC FIN", "t": "f. prep.", "c": [{"f": "ENL", "cat": "prep.", "w": "para"}, {"f": "TÉRM", "t": "cláus. sub. adv. final", "c": [{"f": "NEXO", "cat": "conj.", "w": "que"}, {"f": "SUJ", "cat": "pron.", "w": "ella"}, {"f": "PRED", "cat": "verbo", "w": "viajase"}, {"f": "CC COMP", "cat": "pron.", "w": "contigo"}], "hl": 1}]}]}, "k_cop": {"f": "Oración coordinada copulativa", "t": "", "c": [{"f": "MIEMBRO 1", "t": "cláusula", "c": [{"f": "SUJ", "cat": "pron.", "w": "Tú"}, {"f": "PRED", "cat": "verbo", "w": "eliges"}, {"f": "CD", "t": "f. nom.", "c": [{"f": "DET", "cat": "art.", "w": "el"}, {"f": "NOM", "cat": "sust.", "w": "regalo"}]}]}, {"f": "NEXO", "cat": "conj.", "w": "y"}, {"f": "MIEMBRO 2", "t": "cláusula", "c": [{"f": "SUJ", "cat": "pron.", "w": "yo"}, {"f": "CD", "cat": "pron.", "w": "lo"}, {"f": "PRED", "cat": "verbo", "w": "compro"}]}]}, "k_dis": {"f": "Oración coordinada disyuntiva", "t": "", "c": [{"f": "MIEMBRO 1", "t": "cláusula", "c": [{"f": "SUJ", "cat": "(elíptico)", "w": "(tú)"}, {"f": "PRED", "cat": "verbo", "w": "Estudia"}, {"f": "CPRED", "cat": "adj.", "w": "concentrado"}]}, {"f": "NEXO", "cat": "conj.", "w": "o"}, {"f": "MIEMBRO 2", "t": "cláusula", "c": [{"f": "SUJ", "cat": "(elíptico)", "w": "(tú)"}, {"f": "PRED", "cat": "verbo", "w": "descansa"}, {"f": "CCT", "t": "f. prep.", "c": [{"f": "ENL", "cat": "prep.", "w": "durante"}, {"f": "TÉRM", "t": "f. nom.", "c": [{"f": "DET", "cat": "det. indef.", "w": "unos"}, {"f": "NOM", "cat": "sust.", "w": "minutos"}]}]}]}]}, "k_dist": {"f": "Oración coordinada distributiva", "t": "", "c": [{"f": "MIEMBRO 1", "t": "cláusula", "c": [{"f": "NEXO · SUJ", "cat": "pron. indef.", "w": "Unos"}, {"f": "PRED", "cat": "verbo", "w": "comen"}, {"f": "CD", "t": "f. nom.", "c": [{"f": "DET", "cat": "det. indef.", "w": "unas"}, {"f": "NOM", "cat": "sust.", "w": "patatas"}]}]}, {"f": "MIEMBRO 2", "t": "cláusula", "c": [{"f": "NEXO · SUJ", "cat": "pron. indef.", "w": "otros"}, {"f": "PRED", "cat": "verbo", "w": "comen"}, {"f": "CD", "t": "f. nom.", "c": [{"f": "DET", "cat": "det. indef.", "w": "unas"}, {"f": "NOM", "cat": "sust.", "w": "aceitunas"}]}]}]}, "k_yux": {"f": "Oración yuxtapuesta", "t": "", "c": [{"f": "MIEMBRO 1", "t": "cláusula", "c": [{"f": "SUJ", "cat": "(elíptico)", "w": "(él)"}, {"f": "CCN", "cat": "adv.", "w": "No"}, {"f": "PRED", "cat": "verbo", "w": "se ha caído"}, {"f": "CCM", "cat": "adv.", "w": "accidentalmente"}]}, {"f": "", "cat": "(pausa: coma)", "w": ","}, {"f": "MIEMBRO 2", "t": "cláusula", "c": [{"f": "CD", "cat": "pron.", "w": "lo"}, {"f": "PRED", "cat": "verbo", "w": "has empujado"}, {"f": "SUJ", "cat": "pron.", "w": "tú"}]}]}, "b_causal": {"f": "Oración bipolar causal", "t": "", "c": [{"f": "EFECTO", "t": "cláusula", "c": [{"f": "SUJ", "cat": "sust.", "w": "María"}, {"f": "PRED", "cat": "perífr. verbal", "w": "tiene que acabar"}, {"f": "CD", "t": "f. nom.", "c": [{"f": "DET", "cat": "art.", "w": "el"}, {"f": "NOM", "cat": "sust.", "w": "proyecto"}]}]}, {"f": "NEXO", "cat": "conj.", "w": "porque"}, {"f": "CAUSA", "t": "cláusula", "c": [{"f": "CCT", "cat": "adv.", "w": "pronto"}, {"f": "PRED", "cat": "verbo", "w": "solicitarán"}, {"f": "CD", "t": "f. nom.", "c": [{"f": "DET", "cat": "art.", "w": "la"}, {"f": "NOM", "cat": "sust.", "w": "información"}]}, {"f": "SUJ", "cat": "(elíptico)", "w": "(ellos)"}]}]}, "b_cond": {"f": "Oración bipolar condicional (irreal)", "t": "", "c": [{"f": "NEXO", "cat": "conj.", "w": "Si"}, {"f": "CONDICIONANTE", "t": "cláusula", "c": [{"f": "SUJ", "cat": "(elíptico)", "w": "(tú)"}, {"f": "CI", "cat": "pron.", "w": "se"}, {"f": "CD", "cat": "pron.", "w": "lo"}, {"f": "PRED", "cat": "verbo", "w": "hubieses explicado"}]}, {"f": "CONDICIONADO", "t": "cláusula", "c": [{"f": "SUJ", "cat": "pron.", "w": "ella"}, {"f": "CCN", "cat": "adv.", "w": "no"}, {"f": "PRED", "cat": "verbo", "w": "se habría enfadado"}, {"f": "CREG", "cat": "pron.", "w": "contigo"}]}]}, "b_conc": {"f": "Oración bipolar concesiva", "t": "", "c": [{"f": "NEXO", "cat": "conj.", "w": "Aunque"}, {"f": "OBJECIÓN", "t": "cláusula", "c": [{"f": "SUJ", "cat": "(elíptico)", "w": "(tú)"}, {"f": "CI", "cat": "pron.", "w": "se"}, {"f": "CD", "cat": "pron.", "w": "lo"}, {"f": "PRED", "cat": "verbo", "w": "hubieses explicado"}]}, {"f": "CONCESIÓN", "t": "cláusula", "c": [{"f": "SUJ", "cat": "pron.", "w": "ella"}, {"f": "PRED", "cat": "verbo", "w": "se habría enfadado"}, {"f": "CREG", "cat": "pron.", "w": "contigo"}]}]}, "b_adv": {"f": "Oración bipolar adversativa", "t": "", "c": [{"f": "TESIS", "t": "cláusula", "c": [{"f": "SUJ", "t": "f. nom.", "c": [{"f": "DET", "cat": "det. dem.", "w": "Este"}, {"f": "NOM", "cat": "sust.", "w": "actor"}]}, {"f": "PRED", "cat": "verbo", "w": "canta"}, {"f": "CCM", "t": "f. adv.", "c": [{"f": "MOD", "cat": "adv.", "w": "muy"}, {"f": "NÚC", "cat": "adv.", "w": "bien"}]}]}, {"f": "NEXO", "cat": "conj.", "w": "pero"}, {"f": "ANTÍTESIS", "t": "cláusula", "c": [{"f": "SUJ", "t": "f. nom.", "c": [{"f": "DET", "cat": "det. pos.", "w": "sus"}, {"f": "NOM", "cat": "sust.", "w": "interpretaciones"}]}, {"f": "PRED", "cat": "verbo", "w": "son"}, {"f": "AT", "t": "f. adj.", "c": [{"f": "MOD", "cat": "adv.", "w": "demasiado"}, {"f": "NÚC", "cat": "adj.", "w": "convencionales"}]}]}]}, "b_cons": {"f": "Oración bipolar consecutiva (de intensidad)", "t": "", "c": [{"f": "ANTECEDENTE", "t": "cláusula", "c": [{"f": "SUJ", "t": "f. nom.", "c": [{"f": "DET", "cat": "det. dem.", "w": "Esa"}, {"f": "NOM", "cat": "sust.", "w": "novela"}]}, {"f": "PRED", "cat": "verbo", "w": "es"}, {"f": "AT", "t": "f. adj.", "c": [{"f": "MOD", "cat": "adv.", "w": "tan"}, {"f": "NÚC", "cat": "adj.", "w": "interesante"}]}]}, {"f": "NEXO", "cat": "conj.", "w": "que"}, {"f": "CONSECUENTE", "t": "cláusula", "c": [{"f": "CD", "cat": "pron.", "w": "la"}, {"f": "PRED", "cat": "verbo", "w": "leí"}, {"f": "CCT", "t": "f. prep.", "c": [{"f": "ENL", "cat": "prep.", "w": "en"}, {"f": "TÉRM", "t": "f. nom.", "c": [{"f": "DET", "cat": "det. num.", "w": "un"}, {"f": "NOM", "cat": "sust.", "w": "día"}]}]}, {"f": "SUJ", "cat": "(elíptico)", "w": "(yo)"}]}]}, "b_comp": {"f": "Oración bipolar comparativa (de superioridad)", "t": "", "c": [{"f": "COMPARANDO", "t": "cláusula", "c": [{"f": "SUJ", "t": "f. nom.", "c": [{"f": "DET", "cat": "det. dem.", "w": "Esos"}, {"f": "NOM", "cat": "sust.", "w": "guías"}]}, {"f": "PRED", "cat": "verbo", "w": "inspiran"}, {"f": "CD", "t": "f. sust.", "c": [{"f": "MOD", "cat": "adv.", "w": "más"}, {"f": "NÚC", "cat": "sust.", "w": "confianza"}]}]}, {"f": "NEXO", "cat": "conj.", "w": "que"}, {"f": "COMPARADO", "t": "cláusula", "c": [{"f": "SUJ", "t": "f. nom.", "c": [{"f": "DET", "cat": "art.", "w": "los"}, {"f": "NOM", "cat": "adj. sustantivado", "w": "anteriores"}]}, {"f": "PRED", "cat": "(elíptico)", "w": "(inspiran)"}, {"f": "CD", "cat": "(elíptico)", "w": "(confianza)"}]}]}};
+function draw(){document.querySelectorAll('[data-tree]').forEach(e=>{e.innerHTML=SynTree.render(TREES[e.dataset.tree]);const sv=e.firstChild;const W=sv.viewBox.baseVal.width;sv.style.width=(W*0.78)+'px';});}
+draw(); if(document.fonts) document.fonts.ready.then(draw);</script><a id="volverPanel" href="../../index.html" title="Volver al panel de recursos" style="position:fixed;left:8px;bottom:8px;z-index:2147483647;font:600 13px/1 system-ui,Arial,sans-serif;padding:7px 10px;border-radius:999px;background:rgba(20,28,48,.72);color:#fff;text-decoration:none;opacity:.6;box-shadow:0 1px 4px rgba(0,0,0,.25)" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.6" onclick="var u=this.href,p=null;try{var m=u.split('?')[0].match(/([^\/]+)\/(index\.html)?$/);p=m&amp;&amp;localStorage.getItem('panel:'+m[1])}catch(e){}if(p)u=p;if((window.opener&amp;&amp;!window.opener.closed)||history.length===1){try{window.opener&amp;&amp;window.opener.focus();window.close()}catch(e){}setTimeout(function(){location.href=u},300);return false}if(p&amp;&amp;document.referrer&amp;&amp;document.referrer.split('#')[0]===p&amp;&amp;history.length&gt;1){history.back();return false}location.href=u;return false">⌂ Panel</a><style>@media print{#volverPanel{display:none!important}}</style>
+</body></html>
