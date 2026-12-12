@@ -163,13 +163,13 @@ window.RECURSOS=[
   ]
  },
  {
-  "n": "02. BACH",
+  "n": "02. 1º BACH",
   "c": [
    {
-    "n": "1º BACH LITERATURA",
+    "n": "LITERATURA",
     "c": [
      {
-      "n": "UNIDADES DIDÁCTICAS",
+      "n": "TEORÍA",
       "c": [
        {
         "t": "Unidad Cervantes y Quijote",
@@ -183,6 +183,103 @@ window.RECURSOS=[
      }
     ]
    },
+   {
+    "n": "LENGUA",
+    "c": [
+     {
+      "n": "GRAMÁTICA",
+      "c": [
+       {
+        "n": "ACTIVIDADES",
+        "c": [
+         {
+          "t": "Actividades análisis verbos",
+          "h": "02_BACH/1_Y_2_BACH_LENGUA/ACTIVIDADES/actividades_analisis_verbos.html"
+         },
+         {
+          "t": "Clase de palabra y función: que, quien, cuando…",
+          "h": "02_BACH/1_Y_2_BACH_LENGUA/ACTIVIDADES/actividades_que_quien_cuando_etc.html"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "n": "SINTAXIS",
+      "c": [
+       {
+        "n": "TEORÍA",
+        "c": [
+         {
+          "t": "Presentación sintaxis: de la frase a la oración",
+          "h": "02_BACH/1_BACH/LENGUA/SINTAXIS/presentacion_sintaxis_bachillerato.html"
+         },
+         {
+          "t": "Apuntes de sintaxis",
+          "h": "02_BACH/1_BACH/LENGUA/SINTAXIS/apuntes_sintaxis_bachillerato.html"
+         },
+         {
+          "t": "Presentación subordinadas adjetivas",
+          "h": "02_BACH/1_Y_2_BACH_LENGUA/PRESENTACIONES/presentacion_sub_adj.html"
+         },
+         {
+          "t": "Presentación oraciones compuestas",
+          "h": "02_BACH/1_Y_2_BACH_LENGUA/PRESENTACIONES/presentacion_oraciones_compuestas.html"
+         }
+        ]
+       },
+       {
+        "n": "ACTIVIDADES",
+        "c": [
+         {
+          "t": "Taller de árboles sintácticos",
+          "h": "02_BACH/1_BACH/LENGUA/SINTAXIS/taller_arboles_sintaxis.html"
+         },
+         {
+          "t": "Actividades funciones sintácticas frase y cláusula",
+          "h": "02_BACH/1_Y_2_BACH_LENGUA/ACTIVIDADES/actividades_funciones_sintacticas_frase_y_clausula.html"
+         },
+         {
+          "t": "Actividades unidades funciones sintácticas texto",
+          "h": "02_BACH/1_Y_2_BACH_LENGUA/ACTIVIDADES/actividades_unidades_funciones_sintacticas_texto.html"
+         },
+         {
+          "t": "Actividades cláusulas se",
+          "h": "02_BACH/1_Y_2_BACH_LENGUA/ACTIVIDADES/actividades_clausulas_se.html"
+         },
+         {
+          "t": "Actividades elaboración textos oraciones compuestas",
+          "h": "02_BACH/1_Y_2_BACH_LENGUA/ACTIVIDADES/actividades_elaboracion_textos_oraciones_compuestas.html"
+         },
+         {
+          "t": "Actividades elaboración textos oraciones compuestas e impersonales",
+          "h": "02_BACH/1_Y_2_BACH_LENGUA/ACTIVIDADES/actividades_elaboracion_textos_oraciones_compuestas_e_impersonales.html"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "n": "ORTOGRAFÍA",
+      "c": [
+       {
+        "n": "ACTIVIDADES",
+        "c": [
+         {
+          "t": "Actividades palabras escritura dudosa",
+          "h": "02_BACH/1_Y_2_BACH_LENGUA/ACTIVIDADES/actividades_palabras_escritura_dudosa.html"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": "02. BACH",
+  "c": [
    {
     "n": "1º Y 2º BACH LENGUA",
     "c": [
@@ -711,7 +808,7 @@ window.RECURSOS=[
   ]
  }
 ];
-window.NUEVOS=["04_PDC/prueba_mecanografia_pdc.html","03_FPB/ACTIVIDADES/ficha_practicas_de_lengua_2_pizarra.html","03_FPB/ACTIVIDADES/ficha_practicas_de_lengua_2.html","03_FPB/ACTIVIDADES/taller_resumen_garcia_marquez_fpb.html","01_ESO/1_Y_2/TAREAS/reto_ortografia_1_1eso.html","01_ESO/1_Y_2/ACTIVIDADES/reglas_ortograficas_1.html","04_PDC/ACTIVIDADES/boletin_02_repaso_pdc.html","04_PDC/APUNTES_EXAMENES/apuntes_examenes_segunda_parte.html","04_PDC/APUNTES_EXAMENES/modelo_examen_segundo_parcial_castellano_xeografia_3eso_pdc.html","04_PDC/APUNTES_EXAMENES/modelo_examen_segundo_parcial_galego_historia_3eso_pdc.html","01_ESO/1_Y_2/APUNTES_EXAMENES/apuntes_repaso_segundo_examen.html","01_ESO/1_Y_2/MODELOS_EXAMENES/modelo_examen_segundo_parcial_1a_evaluacion_1eso.html","01_ESO/1_Y_2/TAREAS/reto_narracion_resumen_ortografia_1eso.html","04_PDC/PRESENTACIONES/LENGUA_LITERATURA_CASTELLANAS/presentacion_literatura_siglo_de_oro.html","04_PDC/ACTIVIDADES/boletin_literatura_siglo_de_oro.html","01_ESO/1_Y_2/PRESENTACIONES/presentacion_descripcion.html","TUTORIA_CONVIVENCIA/tutoria_circulo_convivencia_1eso.html","04_PDC/PRESENTACIONES/LINGUA_LITERATURA_GALEGAS/presentacion_formacion_palabras.html","04_PDC/ACTIVIDADES/boletin_formacion_palabras.html","04_PDC/ACTIVIDADES/boletin_relaciones_semanticas.html","03_FPB/PRESENTACIONES/presentacion_diario_de_montana.html","03_FPB/ACTIVIDADES/ficha_kilian_jornet.html","03_FPB/ACTIVIDADES/ficha_practicas_de_lengua.html","01_ESO/1_Y_2/TAREAS/taller_resumen_garcia_marquez.html","04_PDC/ACTIVIDADES/boletin_galicia_idade_media_lirica_medieval.html","03_FPB/ESQUEMAS/esquemas_1a_evaluacion_fpb.html","01_ESO/1_Y_2/ESQUEMAS/esquemas_1a_evaluacion_segunda_parte_1eso.html","01_ESO/1_Y_2/ESQUEMAS/esquemas_1a_evaluacion_primera_parte_1eso.html","04_PDC/ESQUEMAS/esquemas_1a_evaluacion_segunda_parte.html","04_PDC/ESQUEMAS/esquemas_1a_evaluacion_primera_parte.html","04_PDC/PRESENTACIONES/LINGUA_LITERATURA_GALEGAS/presentacion_galicia_idade_media_lirica_medieval.html","04_PDC/PRESENTACIONES/HISTORIA/presentacion_arte_renacentista.html","04_PDC/PRESENTACIONES/LINGUA_LITERATURA_GALEGAS/presentacion_formacion_palabras.html","01_ESO/1_Y_2/PRESENTACIONES/presentacion_narracion.html","01_ESO/1_Y_2/OBRAS_LECTURA/prueba_lectura_por_que_tiene_que_ser_todo_tan_dificil.html","01_ESO/1_Y_2/PRESENTACIONES/presentacion_ortografia_1.html","01_ESO/1_Y_2/ACTIVIDADES/ficha_ortografia_1.html","03_FPB/ACTIVIDADES/ficha_lamborghini_2_guerra_mundial_carta_reclamacion.html","03_FPB/PRESENTACIONES/presentacion_tipos_de_texto.html","03_FPB/ACTIVIDADES/ficha_tipos_de_texto.html","03_FPB/ACTIVIDADES/ficha_coherencia_cohesion_adecuacion.html","03_FPB/ACTIVIDADES/ficha_comunicacion.html","03_FPB/ACTIVIDADES/ficha_primera_semana_taller.html","03_FPB/PRESENTACIONES/presentacion_primera_semana_en_el_taller.html","03_FPB/PRESENTACIONES/presentacion_la_comunicacion.html","01_ESO/1_Y_2/MODELOS_EXAMENES/modelo_examen_primer_parcial_1a_evaluacion_1eso.html","03_FPB/PRESENTACIONES/presentacion_mitos_y_orgullo.html","04_PDC/TAREAS/primer_parcial_1a_evaluacion_3eso_pdc.html","01_ESO/1_Y_2/TAREAS/practica_comunicacion_1eso.html","01_ESO/1_Y_2/PRESENTACIONES/presentacion_propiedades_textuales_cca.html","03_FPB/PRESENTACIONES/presentacion_venganza_tractorista.html","04_PDC/APUNTES_EXAMENES/apuntes_primeros_dos_examenes.html","01_ESO/1_Y_2/APUNTES_EXAMENES/apuntes_repaso_primer_examen.html","04_PDC/PRESENTACIONES/LENGUA_LITERATURA_CASTELLANAS/presentacion_relaciones_semanticas.html","01_ESO/1_Y_2/TAREAS/taller_resumen_earhart.html","01_ESO/1_Y_2/TAREAS/reto_comunicacion_1eso.html","01_ESO/1_Y_2/PRESENTACIONES/presentacion_comunicacion.html"];
+window.NUEVOS=["02_BACH/1_BACH/LENGUA/SINTAXIS/presentacion_sintaxis_bachillerato.html","02_BACH/1_BACH/LENGUA/SINTAXIS/apuntes_sintaxis_bachillerato.html","02_BACH/1_BACH/LENGUA/SINTAXIS/taller_arboles_sintaxis.html","04_PDC/prueba_mecanografia_pdc.html","03_FPB/ACTIVIDADES/ficha_practicas_de_lengua_2_pizarra.html","03_FPB/ACTIVIDADES/ficha_practicas_de_lengua_2.html","03_FPB/ACTIVIDADES/taller_resumen_garcia_marquez_fpb.html","01_ESO/1_Y_2/TAREAS/reto_ortografia_1_1eso.html","01_ESO/1_Y_2/ACTIVIDADES/reglas_ortograficas_1.html","04_PDC/ACTIVIDADES/boletin_02_repaso_pdc.html","04_PDC/APUNTES_EXAMENES/apuntes_examenes_segunda_parte.html","04_PDC/APUNTES_EXAMENES/modelo_examen_segundo_parcial_castellano_xeografia_3eso_pdc.html","04_PDC/APUNTES_EXAMENES/modelo_examen_segundo_parcial_galego_historia_3eso_pdc.html","01_ESO/1_Y_2/APUNTES_EXAMENES/apuntes_repaso_segundo_examen.html","01_ESO/1_Y_2/MODELOS_EXAMENES/modelo_examen_segundo_parcial_1a_evaluacion_1eso.html","01_ESO/1_Y_2/TAREAS/reto_narracion_resumen_ortografia_1eso.html","04_PDC/PRESENTACIONES/LENGUA_LITERATURA_CASTELLANAS/presentacion_literatura_siglo_de_oro.html","04_PDC/ACTIVIDADES/boletin_literatura_siglo_de_oro.html","01_ESO/1_Y_2/PRESENTACIONES/presentacion_descripcion.html","TUTORIA_CONVIVENCIA/tutoria_circulo_convivencia_1eso.html","04_PDC/PRESENTACIONES/LINGUA_LITERATURA_GALEGAS/presentacion_formacion_palabras.html","04_PDC/ACTIVIDADES/boletin_formacion_palabras.html","04_PDC/ACTIVIDADES/boletin_relaciones_semanticas.html","03_FPB/PRESENTACIONES/presentacion_diario_de_montana.html","03_FPB/ACTIVIDADES/ficha_kilian_jornet.html","03_FPB/ACTIVIDADES/ficha_practicas_de_lengua.html","01_ESO/1_Y_2/TAREAS/taller_resumen_garcia_marquez.html","04_PDC/ACTIVIDADES/boletin_galicia_idade_media_lirica_medieval.html","03_FPB/ESQUEMAS/esquemas_1a_evaluacion_fpb.html","01_ESO/1_Y_2/ESQUEMAS/esquemas_1a_evaluacion_segunda_parte_1eso.html","01_ESO/1_Y_2/ESQUEMAS/esquemas_1a_evaluacion_primera_parte_1eso.html","04_PDC/ESQUEMAS/esquemas_1a_evaluacion_segunda_parte.html","04_PDC/ESQUEMAS/esquemas_1a_evaluacion_primera_parte.html","04_PDC/PRESENTACIONES/LINGUA_LITERATURA_GALEGAS/presentacion_galicia_idade_media_lirica_medieval.html","04_PDC/PRESENTACIONES/HISTORIA/presentacion_arte_renacentista.html","04_PDC/PRESENTACIONES/LINGUA_LITERATURA_GALEGAS/presentacion_formacion_palabras.html","01_ESO/1_Y_2/PRESENTACIONES/presentacion_narracion.html","01_ESO/1_Y_2/OBRAS_LECTURA/prueba_lectura_por_que_tiene_que_ser_todo_tan_dificil.html","01_ESO/1_Y_2/PRESENTACIONES/presentacion_ortografia_1.html","01_ESO/1_Y_2/ACTIVIDADES/ficha_ortografia_1.html","03_FPB/ACTIVIDADES/ficha_lamborghini_2_guerra_mundial_carta_reclamacion.html","03_FPB/PRESENTACIONES/presentacion_tipos_de_texto.html","03_FPB/ACTIVIDADES/ficha_tipos_de_texto.html","03_FPB/ACTIVIDADES/ficha_coherencia_cohesion_adecuacion.html","03_FPB/ACTIVIDADES/ficha_comunicacion.html","03_FPB/ACTIVIDADES/ficha_primera_semana_taller.html","03_FPB/PRESENTACIONES/presentacion_primera_semana_en_el_taller.html","03_FPB/PRESENTACIONES/presentacion_la_comunicacion.html","01_ESO/1_Y_2/MODELOS_EXAMENES/modelo_examen_primer_parcial_1a_evaluacion_1eso.html","03_FPB/PRESENTACIONES/presentacion_mitos_y_orgullo.html","04_PDC/TAREAS/primer_parcial_1a_evaluacion_3eso_pdc.html","01_ESO/1_Y_2/TAREAS/practica_comunicacion_1eso.html","01_ESO/1_Y_2/PRESENTACIONES/presentacion_propiedades_textuales_cca.html","03_FPB/PRESENTACIONES/presentacion_venganza_tractorista.html","04_PDC/APUNTES_EXAMENES/apuntes_primeros_dos_examenes.html","01_ESO/1_Y_2/APUNTES_EXAMENES/apuntes_repaso_primer_examen.html","04_PDC/PRESENTACIONES/LENGUA_LITERATURA_CASTELLANAS/presentacion_relaciones_semanticas.html","01_ESO/1_Y_2/TAREAS/taller_resumen_earhart.html","01_ESO/1_Y_2/TAREAS/reto_comunicacion_1eso.html","01_ESO/1_Y_2/PRESENTACIONES/presentacion_comunicacion.html"];
 
 /* Recursos OCULTOS: no aparecen ni en la portada ni en la página del curso.
    Se puede ocultar un archivo concreto o una carpeta entera (terminada en «/»).

@@ -30,7 +30,14 @@ const CATS={
       '01_ESO/1_Y_2/PRESENTACIONES/presentacion_nando_lopez_libro.html','01_ESO/1_Y_2/OBRAS_LECTURA/prueba_lectura_por_que_tiene_que_ser_todo_tan_dificil.html',
       '01_ESO/1_Y_2/ESQUEMAS/esquemas_1a_evaluacion_primera_parte_1eso.html']},
      {titulo:'Segunda parte',sub:'Nuevas presentaciones, actividades y modelos de examen',icon:'🆕',resto:true}]}},
- '02. BACH':{name:'Bachillerato',icon:'🎓',col:'--c2',desc:'Unidades didácticas, actividades y presentaciones de Lengua y Literatura para Bachillerato.'},
+ '02. 1º BACH':{name:'1.º Bachillerato',icon:'📚',col:'--c2',carpeta:'02_BACH/1_BACH',desc:'Lengua Castellana y Literatura I: teoría y actividades de literatura y de lengua (gramática, sintaxis, semántica y ortografía).',
+   layout:{
+    /* Dos grandes bloques; dentro, subapartados fijos (los vacíos se muestran como «Próximamente») */
+    bloques:[
+     {titulo:'Literatura',icon:'📚',sub:'Teoría y actividades',subs:['Teoría','Actividades']},
+     {titulo:'Lengua',icon:'🔤',sub:'Gramática, sintaxis, semántica y ortografía',subs:['Gramática','Sintaxis','Semántica','Ortografía']}],
+    iconos:{'Teoría':'📖','Actividades':'✏️','Gramática':'🧩','Sintaxis':'🌳','Semántica':'💭','Ortografía':'✍️'}}},
+ '02. BACH':{name:'2.º Bachillerato',icon:'🎓',col:'--c2',desc:'Unidades didácticas de literatura de 2.º de Bachillerato y actividades y presentaciones de lengua (comunes a 1.º y 2.º).'},
  '03. FPB':{name:'FP Básica',icon:'🔧',col:'--c3',desc:'Actividades y talleres para FP Básica.',layout:{evaluacion:'1ª evaluación'}},
  '04. PDC':{name:'PDC · Diversificación',icon:'🧭',col:'--c4',desc:'Materiales del Ámbito Lingüístico y Social de 3.º ESO PDC: presentaciones, actividades y tutorías.',
    layout:{
@@ -61,6 +68,7 @@ const CATS={
  'TUTORÍA DE CONVIVENCIA':{name:'Tutoría de convivencia',icon:'🤝',col:'--c9',desc:'Presentaciones y dinámicas para la tutoría de convivencia de 1.º ESO: círculos de diálogo para conocernos y resolver conflictos.'}};
 const KEEP={BACH:'Bach.',PDC:'PDC',ESO:'ESO',LCL:'LCL',FPB:'FPB'};
 const nice=s=>s.split(' ').map((w,i)=>KEEP[w]||(i===0?w.charAt(0)+w.slice(1).toLowerCase():w.toLowerCase())).join(' ').replace(/\bY\b/g,'y');
+const catDir=c=>(CATS[c.n]&&CATS[c.n].carpeta)||folderOf(c);
 const folderOf=c=>{let h=null;(function f(n){if(h)return;if(n.h)h=n.h;else n.c.forEach(f)})(c);return h.split('/')[0]};
 function kind(h){const f=h.split('/').pop().toLowerCase();
  if(/^apuntes/.test(f))return['📒','Apuntes'];if(/^esquemas/.test(f))return['🗺️','Esquemas'];if(/^prueba_lectura/.test(f))return['📖','Prueba de lectura'];if(/^modelo_examen|^primer_parcial/.test(f))return['📝','Modelo de examen'];if(/presentacion/.test(f))return['🎞️','Presentación'];if(/^unidad/.test(f))return['📘','Unidad didáctica'];
@@ -117,7 +125,7 @@ function mcB(h){return (window.MODO_CLASE||{})[h]}
 function mcHref(h,t){const b=mcB(h);return b?ROOT+'modo_clase.html?p='+encodeURIComponent(h)+'&b='+encodeURIComponent(b)+'&t='+encodeURIComponent((t=>t.charAt(0).toUpperCase()+t.slice(1))((t||'').replace(/^Presentación\s+/i,'')))+'&m=p':ROOT+h}
 let OBLIG=[];
 function card(f,lab0,ctx){if(f.par)return parCard(f,ctx);let [ic,lab]=kind(f.h);const ob=OBLIG.includes(f.h);if(ob){ic='📋';lab='⭐ Obligatorio · Boletín de repaso'}if(mcB(f.h)){ic='🖥️';lab=lab+' · modo clase'}return `<a class="card${ob?' oblig':''}" href="${mcHref(f.h,f.t)}" target="_blank" rel="noopener" data-t="${(f.t+' '+lab+' '+ctx).toLowerCase().replace(/"/g,'')}">${NEW.includes(f.h)?'<span class="new">NUEVO</span>':''}<div class="ticon">${ic}</div><div><small>${lab}</small><b>${f.t}</b></div><span class="go">→</span></a>`}
-function groupHTML(g,ctx,ic){return `<div class="group${ic?' materia':''}"><h3>${ic?`<span class="mic">${ic}</span>`:''}${g.path.length?g.path.join(' › '):'General'}</h3><div class="grid">${g.files.slice().sort((x,y)=>OBLIG.includes(y.h)-OBLIG.includes(x.h)).map(f=>card(f,'',ctx+' '+g.path.join(' '))).join('')}</div></div>`}
+function groupHTML(g,ctx,ic){if(g.vacio)return `<div class="group vacio${ic?' materia':''}"><h3>${ic?`<span class="mic">${ic}</span>`:''}${g.path.join(' › ')}</h3><p class="pronto">Próximamente.</p></div>`;return `<div class="group${ic?' materia':''}"><h3>${ic?`<span class="mic">${ic}</span>`:''}${g.path.length?g.path.join(' › '):'General'}</h3><div class="grid">${g.files.slice().sort((x,y)=>OBLIG.includes(y.h)-OBLIG.includes(x.h)).map(f=>card(f,'',ctx+' '+g.path.join(' '))).join('')}</div></div>`}
 function stat(b,s){return `<div class="stat"><b>${b}</b><small>${s}</small></div>`}
 const app=document.getElementById('app');let html='';
 if(PAGE.mode==='course'){
@@ -131,8 +139,14 @@ if(PAGE.mode==='course'){
   else{const sel=gs.filter(g=>g.path[0]===d.carpeta);gs=gs.filter(g=>g.path[0]!==d.carpeta);const fs=[].concat(...sel.map(g=>g.files));if(!fs.length)return;
    top+=`<div class="feature f-${d.tipo}" id="d${k}"><div class="fhead"><span class="fic">${d.icon}</span><span><b>${d.titulo}</b><small>${d.sub||''}</small></span></div><div class="grid">${fs.map(f=>card(f,'',I.name+' '+d.titulo)).join('')}</div></div>`}
   topChips.push(`<a class="chip" style="--cc:var(${I.col})" href="#d${k}">${d.chip||d.titulo.split(' ')[0]}</a>`)});
- const PARTS=L.partes?L.partes.map(pt=>({pt,gs:[]})):null;
- if(PARTS){const rest=PARTS.find(x=>x.pt.resto)||PARTS[PARTS.length-1];
+ let PARTS=L.partes?L.partes.map(pt=>({pt,gs:[]})):null;
+ if(L.bloques){const IC=L.iconos||{};
+  PARTS=L.bloques.map((bq,k)=>{const mine=gs.filter(g=>g.path[0]===bq.titulo).map(g=>({path:g.path.slice(1),files:g.files}));const subs=bq.subs||[...new Set(mine.map(g=>g.path[0]))];const out=[];
+   subs.forEach(sb=>{const m=mine.filter(g=>g.path[0]===sb);m.forEach(g=>g.ic=IC[sb]||IC[g.path[g.path.length-1]]);if(m.length)out.push(...m);else out.push({path:[sb],files:[],vacio:true,ic:IC[sb]})});
+   mine.filter(g=>!subs.includes(g.path[0])).forEach(g=>{g.ic=IC[g.path[0]];out.push(g)});
+   return {pt:{titulo:bq.titulo,icon:bq.icon,sub:bq.sub},gs:out,k}});
+  gs=[].concat(...PARTS.map(x=>x.gs))}
+ else if(PARTS){const rest=PARTS.find(x=>x.pt.resto)||PARTS[PARTS.length-1];
   gs.forEach(g=>g.files.forEach(f=>{const d=PARTS.find(x=>x.pt.archivos&&x.pt.archivos.includes(f.h))||rest;let t=d.gs.find(y=>y.path.join('|')===g.path.join('|'));if(!t){t={path:g.path,files:[]};d.gs.push(t)}t.files.push(f)}));
   PARTS.forEach((x,k)=>{x.gs=ordenar(x.gs,L);x.k=k});
   /* a parte máis recente vai arriba; para ver a orde normal, poñer partesOrden:'normal' no layout */
@@ -143,7 +157,7 @@ if(PAGE.mode==='course'){
  document.documentElement.style.setProperty('--cc',`var(${I.col})`);document.title=I.name+' · Recursos de aula';
  html+=`<header class="coursehead"><div class="hero"><div>${ALUM?'':`<a class="back" href="${ROOT}index.html">← Todos los recursos</a><br>`}<span class="kicker">Recursos de aula · Lengua y Literatura</span><h1>${I.name}</h1><p class="lead">${I.desc}</p><div class="stats">${stat(count(cat),'recursos')}${stat(gs.length,gs.length===1?'apartado':'apartados')}</div></div>
  <div class="bigicon"><div class="disc"></div><div class="disc2"></div><span class="orb float" style="width:22px;height:22px;top:10%;right:16%"></span><span class="orb float2" style="width:14px;height:14px;bottom:14%;left:12%"></span><span class="orb float" style="width:10px;height:10px;top:30%;left:6%;background:#fff"></span><span class="emo float">${I.icon}</span></div></div>${WAVE}</header>`;
- const chipsG=PARTS?`<span class="chipgrupo" style="--cc:var(${I.col})"><a class="chipev" href="#ev">${L.evaluacion||'Evaluación'}</a>${PARTS.map(x=>x.gs.length?`<a class="chip chipparte${x.k+1}" style="--cc:var(${I.col})" href="#p${x.k}">${x.pt.icon||''} ${x.pt.titulo}</a>`:'').join('')}</span>`:gs.map((g,i)=>`<a class="chip" style="--cc:var(${I.col})" href="#g${i}">${g.path.length?g.path[g.path.length-1]:'General'}</a>`).join('');
+ const chipsG=PARTS?`<span class="chipgrupo" style="--cc:var(${I.col})">${L.evaluacion?`<a class="chipev" href="#ev">${L.evaluacion}</a>`:''}${PARTS.map(x=>x.gs.length?`<a class="chip chipparte${x.k+1}" style="--cc:var(${I.col})" href="#p${x.k}">${x.pt.icon||''} ${x.pt.titulo}</a>`:'').join('')}</span>`:gs.map((g,i)=>`<a class="chip" style="--cc:var(${I.col})" href="#g${i}">${g.path.length?g.path[g.path.length-1]:'General'}</a>`).join('');
  html+=`<div class="toolbar"><div class="searchrow"><label class="search">🔎<input id="q" type="search" placeholder="Buscar en ${I.name}…" autocomplete="off"></label><span id="count"></span></div><nav class="chips">${topChips.join('')}${chipsG}</nav></div>`;
  const gh=gs.map((g,i)=>groupHTML(g,I.name,g.ic).replace(/^<div class="group([^"]*)">/,`<div class="group$1" id="g${i}">`));
  const last=g=>g.path[g.path.length-1];
@@ -158,9 +172,9 @@ if(PAGE.mode==='course'){
  let total=DATA.reduce((a,c)=>a+count(c),0);
  html+=`<header><div class="hero"><div><span class="kicker">Lengua y Literatura · Materiales interactivos</span><h1>Recursos <span>de aula</span></h1><p class="lead">Presentaciones, actividades, unidades didácticas, talleres y juegos para trabajar en clase y repasar en casa. Elige tu curso o busca directamente lo que necesitas.</p><div class="stats">${stat(total,'recursos')}${stat(DATA.length,'apartados')}${stat('100&nbsp;%','interactivos')}</div></div>${HERO}</div>${WAVE}</header>`;
  html+=`<div class="toolbar"><div class="searchrow"><label class="search">🔎<input id="q" type="search" placeholder="Buscar un recurso: «sintaxis», «Turing», «bingo»…" autocomplete="off"></label><span id="count"></span></div></div>`;
- html+=`<main><div id="coursesBlock"><h2 class="sectiontitle">Elige tu curso o apartado</h2><div class="courses">${DATA.map(c=>{const I=info(c);const n=count(c);return `<a class="course" style="--cc:var(${I.col})" href="${folderOf(c)}/index.html"><span class="arrow">↗</span><span class="ci">${I.icon}</span><h3>${I.name}</h3><span>${n} recurso${n>1?'s':''}</span></a>`}).join('')}</div></div>
+ html+=`<main><div id="coursesBlock"><h2 class="sectiontitle">Elige tu curso o apartado</h2><div class="courses">${DATA.map(c=>{const I=info(c);const n=count(c);return `<a class="course" style="--cc:var(${I.col})" href="${catDir(c)}/index.html"><span class="arrow">↗</span><span class="ci">${I.icon}</span><h3>${I.name}</h3><span>${n} recurso${n>1?'s':''}</span></a>`}).join('')}</div></div>
  <h2 class="sectiontitle" id="allTitle">Todos los recursos</h2>`;
- DATA.forEach(c=>{const I=info(c);const gs=ordenar(groups(c,[],[]),I.layout||{});html+=`<section class="cat" style="--cc:var(${I.col})"><div class="cathead"><a class="caticon" href="${folderOf(c)}/index.html" style="text-decoration:none">${I.icon}</a><div><h2>${I.name}</h2><span class="n">${count(c)} recursos · <a href="${folderOf(c)}/index.html" style="color:var(--cc)">abrir página del apartado ↗</a></span></div></div>${gs.map(g=>groupHTML(g,I.name)).join('')}</section>`});
+ DATA.forEach(c=>{const I=info(c);const gs=ordenar(groups(c,[],[]),I.layout||{});html+=`<section class="cat" style="--cc:var(${I.col})"><div class="cathead"><a class="caticon" href="${catDir(c)}/index.html" style="text-decoration:none">${I.icon}</a><div><h2>${I.name}</h2><span class="n">${count(c)} recursos · <a href="${catDir(c)}/index.html" style="color:var(--cc)">abrir página del apartado ↗</a></span></div></div>${gs.map(g=>groupHTML(g,I.name)).join('')}</section>`});
  html+='</main>';
 }
 html+='<div class="empty" id="empty">No hay ningún recurso con esa búsqueda. 🙈</div><footer>Recursos de aula · Lengua Castellana y Literatura</footer>';
@@ -182,8 +196,8 @@ const q=document.getElementById('q'),cnt=document.getElementById('count');const 
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 function filter(){const v=norm(q.value.trim());let shown=0;
  document.querySelectorAll('.card').forEach(c=>{const ok=!v||norm(c.dataset.t).includes(v);c.classList.toggle('hide',!ok);if(ok)shown++});
- document.querySelectorAll('.group,div.feature,div.parte').forEach(g=>g.classList.toggle('hide',!g.querySelector('.card:not(.hide)')));
- document.querySelectorAll('section.cat').forEach(s=>s.classList.toggle('hide',!s.querySelector('.card:not(.hide)')));
+ document.querySelectorAll('.group,div.feature,div.parte').forEach(g=>g.classList.toggle('hide',g.classList.contains('vacio')?!!v:(!g.querySelector('.card:not(.hide)')&&!(g.classList.contains('parte')&&!v&&g.querySelector('.vacio')))));
+ document.querySelectorAll('section.cat').forEach(s=>s.classList.toggle('hide',!s.querySelector('.card:not(.hide)')&&!(!v&&s.querySelector('.vacio'))));
  const cb=document.getElementById('coursesBlock');if(cb)cb.classList.toggle('hide',!!v);
  document.getElementById('empty').style.display=shown?'none':'block';cnt.textContent=v?`${shown} resultado${shown===1?'':'s'}`:`${all} recursos`}
 q.addEventListener('input',filter);filter();
