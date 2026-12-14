@@ -8,7 +8,7 @@ const ROOT=PAGE.root||'';
 /* Modo alumnado: con ?alumnado en la dirección no aparece el enlace a «Todos los recursos» */
 const ALUM=/[?&]alumnado\b/.test(location.search);
 const CATS={
- '01. ESO':{name:'1.º ESO',icon:'🎒',col:'--c1',desc:'Presentaciones y actividades de Lengua Castellana y Literatura para 1.º de ESO.',
+ '01. ESO':{name:'1.º ESO · LCL',icon:'🎒',col:'--c1',desc:'Presentaciones y actividades de Lengua Castellana y Literatura para 1.º de ESO.',
    layout:{
     destacados:[
      {ventana:'01_ESO/1_Y_2/recordatorio_fechas_1eso.html',titulo:'Recordatorio de fechas',sub:'Exámenes, pruebas y plazos de la evaluación · pulsa para verlas',icon:'📅',tipo:'fechas',chip:'📅 Fechas'},
@@ -30,14 +30,14 @@ const CATS={
       '01_ESO/1_Y_2/PRESENTACIONES/presentacion_nando_lopez_libro.html','01_ESO/1_Y_2/OBRAS_LECTURA/prueba_lectura_por_que_tiene_que_ser_todo_tan_dificil.html',
       '01_ESO/1_Y_2/ESQUEMAS/esquemas_1a_evaluacion_primera_parte_1eso.html']},
      {titulo:'Segunda parte',sub:'Nuevas presentaciones, actividades y modelos de examen',icon:'🆕',resto:true}]}},
- '02. 1º BACH':{name:'1.º Bachillerato',icon:'📚',col:'--c2',carpeta:'02_BACH/1_BACH',desc:'Lengua Castellana y Literatura I: teoría y actividades de literatura y de lengua (gramática, sintaxis, semántica y ortografía).',
+ '02. 1º BACH':{name:'1.º Bachillerato · LCL',icon:'📚',col:'--c2',carpeta:'02_BACH/1_BACH',desc:'Lengua Castellana y Literatura I: teoría y actividades de literatura y de lengua (gramática, sintaxis, semántica y ortografía).',
    layout:{
     /* Dos grandes bloques; dentro, subapartados fijos (los vacíos se muestran como «Próximamente») */
     bloques:[
      {titulo:'Literatura',icon:'📚',sub:'Teoría y actividades',subs:['Teoría','Actividades']},
      {titulo:'Lengua',icon:'🔤',sub:'Gramática, sintaxis, semántica y ortografía',subs:['Gramática','Sintaxis','Semántica','Ortografía']}],
     iconos:{'Teoría':'📖','Actividades':'✏️','Gramática':'🧩','Sintaxis':'🌳','Semántica':'💭','Ortografía':'✍️'}}},
- '02. BACH':{name:'2.º Bachillerato',icon:'🎓',col:'--c2',desc:'Unidades didácticas de literatura de 2.º de Bachillerato y actividades y presentaciones de lengua (comunes a 1.º y 2.º).'},
+ '02. BACH':{name:'2.º Bachillerato · LCL',icon:'🎓',col:'--c2',desc:'Unidades didácticas de literatura de 2.º de Bachillerato y actividades y presentaciones de lengua (comunes a 1.º y 2.º).'},
  '03. FPB':{name:'FP Básica',icon:'🔧',col:'--c3',desc:'Actividades y talleres para FP Básica.',layout:{evaluacion:'1ª evaluación'}},
  '04. PDC':{name:'PDC · Diversificación',icon:'🧭',col:'--c4',desc:'Materiales del Ámbito Lingüístico y Social de 3.º ESO PDC: presentaciones, actividades y tutorías.',
    layout:{
