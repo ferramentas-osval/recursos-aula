@@ -30,14 +30,14 @@ const CATS={
       '01_ESO/1_Y_2/PRESENTACIONES/presentacion_nando_lopez_libro.html','01_ESO/1_Y_2/OBRAS_LECTURA/prueba_lectura_por_que_tiene_que_ser_todo_tan_dificil.html',
       '01_ESO/1_Y_2/ESQUEMAS/esquemas_1a_evaluacion_primera_parte_1eso.html']},
      {titulo:'Segunda parte',sub:'Nuevas presentaciones, actividades y modelos de examen',icon:'🆕',resto:true}]}},
- '02. 1º BACH':{name:'1.º Bachillerato',icon:'📚',col:'--c2',carpeta:'02_BACH/1_BACH',desc:'Lengua Castellana y Literatura I: teoría y actividades de literatura y de lengua (gramática, sintaxis, semántica y ortografía).',
+ '02. 1º BACH':{name:'1.º Bacharelato',icon:'📚',col:'--c2',carpeta:'02_BACH/1_BACH',desc:'Lengua Castellana y Literatura I: teoría y actividades de literatura y de lengua (gramática, sintaxis, semántica y ortografía).',
    layout:{
     /* Dos grandes bloques; dentro, subapartados fijos (los vacíos se muestran como «Próximamente») */
     bloques:[
      {titulo:'Literatura',icon:'📚',sub:'Teoría y actividades',subs:['Teoría','Actividades']},
      {titulo:'Lengua',icon:'🔤',sub:'Gramática, sintaxis, semántica y ortografía',subs:['Gramática','Sintaxis','Semántica','Ortografía']}],
     iconos:{'Teoría':'📖','Actividades':'✏️','Gramática':'🧩','Sintaxis':'🌳','Semántica':'💭','Ortografía':'✍️'}}},
- '02. BACH':{name:'2.º Bachillerato',icon:'🎓',col:'--c2',desc:'Unidades didácticas de literatura de 2.º de Bachillerato y actividades y presentaciones de lengua (comunes a 1.º y 2.º).'},
+ '02. BACH':{name:'2.º Bacharelato',icon:'🎓',col:'--c2',desc:'Unidades didácticas de literatura de 2.º de Bachillerato y actividades y presentaciones de lengua (comunes a 1.º y 2.º).'},
  '03. FPB':{name:'FP Básica',icon:'🔧',col:'--c3',desc:'Actividades y talleres para FP Básica.',layout:{evaluacion:'1ª evaluación'}},
  '04. PDC':{name:'PDC · Diversificación',icon:'🧭',col:'--c4',desc:'Materiales del Ámbito Lingüístico y Social de 3.º ESO PDC: presentaciones, actividades y tutorías.',
    layout:{
@@ -62,10 +62,10 @@ const CATS={
       '04_PDC/ESQUEMAS/esquemas_1a_evaluacion_primera_parte.html','04_PDC/ACTIVIDADES/boletin_01_repaso_pdc.html']},
      {titulo:'Segunda parte',sub:'Nuevas presentaciones, actividades y modelos de examen',icon:'🆕',resto:true}]}},
  'ACTIVIDADES LÚDICAS':{name:'Actividades lúdicas',icon:'🎲',col:'--c5',desc:'Bingos, banderas, pasatiempos, ruletas y juegos de vocabulario para aprender jugando.'},
- 'ACTIVIDADES PERSONAJES HISTÓRICOS':{name:'Personajes históricos',icon:'🕵️',col:'--c6',desc:'Expedientes interactivos para investigar la vida de grandes personajes de la historia.'},
- 'PROYECTOS COMPETENCIALES':{name:'Proyectos competenciales',icon:'📻',col:'--c7',desc:'Proyectos para aprender haciendo: radio, entrevistas y mucho más.'},
- 'TALLERES Y TÉCNICAS DE ESTUDIO':{name:'Talleres y técnicas de estudio',icon:'🧠',col:'--c8',desc:'Talleres de resumen, comentario y técnicas de estudio.'},
- 'TUTORÍA DE CONVIVENCIA':{name:'Tutoría de convivencia',icon:'🤝',col:'--c9',desc:'Presentaciones y dinámicas para la tutoría de convivencia de 1.º ESO: círculos de diálogo para conocernos y resolver conflictos.'}};
+ 'ACTIVIDADES PERSONAJES HISTÓRICOS':{name:'Personaxes históricos',icon:'🕵️',col:'--c6',desc:'Expedientes interactivos para investigar la vida de grandes personajes de la historia.'},
+ 'PROYECTOS COMPETENCIALES':{name:'Proxectos competenciais',icon:'📻',col:'--c7',desc:'Proyectos para aprender haciendo: radio, entrevistas y mucho más.'},
+ 'TALLERES Y TÉCNICAS DE ESTUDIO':{name:'Obradoiros e técnicas de estudo',icon:'🧠',col:'--c8',desc:'Talleres de resumen, comentario y técnicas de estudio.'},
+ 'TUTORÍA DE CONVIVENCIA':{name:'Titoría de convivencia',icon:'🤝',col:'--c9',desc:'Presentaciones y dinámicas para la tutoría de convivencia de 1.º ESO: círculos de diálogo para conocernos y resolver conflictos.'}};
 const KEEP={BACH:'Bach.',PDC:'PDC',ESO:'ESO',LCL:'LCL',FPB:'FPB'};
 const nice=s=>s.split(' ').map((w,i)=>KEEP[w]||(i===0?w.charAt(0)+w.slice(1).toLowerCase():w.toLowerCase())).join(' ').replace(/\bY\b/g,'y');
 const catDir=c=>(CATS[c.n]&&CATS[c.n].carpeta)||folderOf(c);
