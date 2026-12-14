@@ -64,7 +64,7 @@ const CATS={
  'ACTIVIDADES LÚDICAS':{name:'Actividades lúdicas',icon:'🎲',col:'--c5',desc:'Bingos, banderas, pasatiempos, ruletas y juegos de vocabulario para aprender jugando.'},
  'ACTIVIDADES PERSONAJES HISTÓRICOS':{name:'Personajes históricos',icon:'🕵️',col:'--c6',desc:'Expedientes interactivos para investigar la vida de grandes personajes de la historia.'},
  'PROYECTOS COMPETENCIALES':{name:'Proxectos competenciais',icon:'📻',col:'--c7',desc:'Proyectos para aprender haciendo: radio, entrevistas y mucho más.'},
- 'TALLERES Y TÉCNICAS DE ESTUDIO':{name:'Obradoiros e técnicas de estudo',icon:'🧠',col:'--c8',desc:'Talleres de resumen, comentario y técnicas de estudio.'},
+ 'TALLERES Y TÉCNICAS DE ESTUDIO':{name:'Talleres y técnicas de estudio',icon:'🧠',col:'--c8',desc:'Talleres de resumen, comentario y técnicas de estudio.'},
  'TUTORÍA DE CONVIVENCIA':{name:'Titoría de convivencia',icon:'🤝',col:'--c9',desc:'Presentaciones y dinámicas para la tutoría de convivencia de 1.º ESO: círculos de diálogo para conocernos y resolver conflictos.'}};
 const KEEP={BACH:'Bach.',PDC:'PDC',ESO:'ESO',LCL:'LCL',FPB:'FPB'};
 const nice=s=>s.split(' ').map((w,i)=>KEEP[w]||(i===0?w.charAt(0)+w.slice(1).toLowerCase():w.toLowerCase())).join(' ').replace(/\bY\b/g,'y');
