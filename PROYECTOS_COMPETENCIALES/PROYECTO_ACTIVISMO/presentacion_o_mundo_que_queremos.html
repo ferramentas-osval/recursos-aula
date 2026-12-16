@@ -61,7 +61,11 @@ body.cd-abierto .lockmsg{display:none}
 #odsPop p{margin:0 0 8px;text-align:justify;hyphens:auto}
 #odsPop .xer{font-size:.86em;color:#555;border-top:1px solid #e4e7eb;padding-top:8px;margin:0}
 #odsPop .lista{display:grid;grid-template-columns:repeat(9,1fr);gap:.25em;margin:.25em 0 .5em}
-#odsPop .lista span{color:#fff;font-weight:800;font-size:.78em;border-radius:.3em;text-align:center;padding:.25em 0}
+#odsPop .lista button{color:#fff;font:inherit;font-weight:800;font-size:.78em;border:none;border-radius:.3em;text-align:center;padding:.3em 0;cursor:pointer;transition:transform .15s}
+#odsPop .lista button:hover{transform:scale(1.12)}
+#odsPop .lista button.sel{outline:.18em solid #1d2b36;outline-offset:1px;transform:scale(1.12)}
+#odsPop .nome{background:#f1f4f8;border-radius:.45em;padding:.45em .65em;margin:0 0 .55em;font-size:.95em;text-align:justify;hyphens:auto}
+#odsPop .nome span{font-size:.9em}
 @media print{#odsPop{display:none!important}}
 /* afirmacións */
 .afs{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.4em}
@@ -142,7 +146,7 @@ body.cd-abierto .lockmsg{display:none}
   <h1>Dos <button class="odsinfo" data-o="0" type="button" title="Que son os ODS?">ODS</button> á acción: o mundo que queremos</h1>
   <p class="sub">Hai dous días descubrimos que significa ser activista. Hoxe imos máis alá: <b>que queremos cambiar na nosa contorna e como imos facelo?</b></p>
   <div class="fases">
-    <div class="fase f1"><b>① Encadre</b><span>4 minutos · De pé ou sentados</span></div>
+    <div class="fase f1"><b>① Encadre</b><span>4 minutos · Lembramos a sesión anterior</span></div>
     <div class="fase f2"><b>② Vídeo</b><span>8 minutos · Unha activista da nosa idade</span></div>
     <div class="fase f3"><b>③ Dinámica</b><span>32 minutos · O mundo que queremos</span></div>
     <div class="fase f4"><b>④ Peche</b><span>6 minutos · Folio asinado e próximo paso</span></div>
@@ -150,22 +154,19 @@ body.cd-abierto .lockmsg{display:none}
 </div></section>
 
 <!-- 2 ENCADRE -->
-<section class="slide" data-t="1 · Encadre: de pé ou sentados"><div class="inner">
+<section class="slide" data-t="1 · Encadre: lembramos a sesión con Eloi"><div class="inner">
   <div class="top"><span class="kick">① Encadre</span><span class="min">4′</span><div class="timer" data-s="240"></div></div>
-  <h2>Que é ser activista? De pé ou sentados</h2>
-  <div class="lenda"><span>🧍 De pé = estou de acordo</span><span>🪑 Sentado/a = non estou de acordo</span></div>
-  <ul class="afs">
-    <li><span class="l">A</span><span class="tx">Para ser activista hai que ir a manifestacións.</span>
-      <div class="sol" data-cd="0"></div></li>
-    <li><span class="l">B</span><span class="tx">Compartir unha historia en Instagram sobre unha causa xa é activismo.</span>
-      <div class="sol" data-cd="1"></div></li>
-    <li><span class="l">C</span><span class="tx">Con 16 anos somos demasiado novos para cambiar as cousas.</span>
-      <div class="sol" data-cd="2"></div></li>
-    <li><span class="l">D</span><span class="tx">O que pasa noutros países non ten nada que ver co noso instituto.</span>
-      <div class="sol" data-cd="3"></div></li>
-    <li><span class="l">E</span><span class="tx">Daríame vergoña que me chamasen «o/a activista» da clase.</span>
-      <div class="sol" data-cd="4"></div></li>
-  </ul>
+  <h2>Que nos quedou da sesión con Eloi?</h2>
+  <p>Ronda rápida: pensade 30 segundos e respondemos en voz alta 3 ou 4 persoas por pregunta.</p>
+  <div class="qs">
+    <div class="q"><span class="n">1</span><div class="c"><h3>💬 Unha palabra</h3><p>Que palabra asocias agora coa idea de ser activista?</p>
+      <div class="sol" data-cd="0"></div></div></div>
+    <div class="q"><span class="n">2</span><div class="c"><h3>💡 Unha idea</h3><p>Que idea da sesión con Eloi che quedou na cabeza?</p>
+      <div class="sol" data-cd="1"></div></div></div>
+    <div class="q"><span class="n">3</span><div class="c"><h3>❓ Unha sorpresa ou unha dúbida</h3><p>Que che sorprendeu, que non compartes ou que che gustaría saber?</p>
+      <div class="sol" data-cd="2"></div></div></div>
+  </div>
+  <p>🎬 <b>Agora, o vídeo:</b> mentres o ves, pensa que mellorarías ti na túa contorna.</p>
   <button class="btn" data-ver>👁 Ver solución</button>
 </div></section>
 
@@ -196,11 +197,11 @@ body.cd-abierto .lockmsg{display:none}
   <h2>Debate exprés</h2>
   <div class="qs">
     <div class="q"><span class="n">1</span><div class="c"><h3>Que causas defende Yael e por que se mobiliza?</h3>
-      <div class="sol" data-cd="5"></div></div></div>
+      <div class="sol" data-cd="3"></div></div></div>
     <div class="q"><span class="n">2</span><div class="c"><h3>Por que non debería darnos vergoña ser activistas ou ir a unha manifestación?</h3>
-      <div class="sol" data-cd="6"></div></div></div>
+      <div class="sol" data-cd="4"></div></div></div>
     <div class="q"><span class="n">3</span><div class="c"><h3>«A xente nova non é só o futuro: é o presente.» Estades de acordo?</h3>
-      <div class="sol" data-cd="7"></div></div></div>
+      <div class="sol" data-cd="5"></div></div></div>
   </div>
   <button class="btn" data-ver>👁 Ver solución</button>
 </div></section>
@@ -212,13 +213,13 @@ body.cd-abierto .lockmsg{display:none}
   <p style="font-size:.8em">👆 Pulsa en cada ODS para ver que significa.</p>
   <div class="acts">
     <div class="act a1"><span class="ic">🌱</span><h3>1 · Ambiental</h3><p>Coidar o planeta: clima, residuos, mar, monte e consumo responsable.</p><div class="ods"><button class="odsb o12" data-o="12" type="button">ODS 12</button><button class="odsb o13" data-o="13" type="button">ODS 13</button><button class="odsb o14" data-o="14" type="button">ODS 14</button><button class="odsb o15" data-o="15" type="button">ODS 15</button></div>
-      <div class="sol" data-cd="8"></div></div>
+      <div class="sol" data-cd="6"></div></div>
     <div class="act a2"><span class="ic">♀️</span><h3>2 · Feminismo</h3><p>Igualdade real entre mulleres e homes, sen machismo nin violencia.</p><div class="ods"><button class="odsb o5" data-o="5" type="button">ODS 5</button><button class="odsb o10" data-o="10" type="button">ODS 10</button></div>
-      <div class="sol" data-cd="9"></div></div>
+      <div class="sol" data-cd="7"></div></div>
     <div class="act a3"><span class="ic">🏳️‍🌈</span><h3>3 · LGTBIQ+</h3><p>Respecto a todas as orientacións e identidades, sen LGTBIfobia.</p><div class="ods"><button class="odsb o5" data-o="5" type="button">ODS 5</button><button class="odsb o10" data-o="10" type="button">ODS 10</button><button class="odsb o16" data-o="16" type="button">ODS 16</button></div>
-      <div class="sol" data-cd="10"></div></div>
+      <div class="sol" data-cd="8"></div></div>
     <div class="act a4"><span class="ic">✊🏾</span><h3>4 · Antirracismo</h3><p>Os mesmos dereitos para todas as persoas, veñan de onde veñan.</p><div class="ods"><button class="odsb o10" data-o="10" type="button">ODS 10</button><button class="odsb o16" data-o="16" type="button">ODS 16</button></div>
-      <div class="sol" data-cd="11"></div></div>
+      <div class="sol" data-cd="9"></div></div>
   </div>
   <button class="btn" data-ver>👁 Ver solución</button>
 </div></section>
@@ -251,11 +252,11 @@ body.cd-abierto .lockmsg{display:none}
   <h2>O mundo que queremos · Traballo en grupo</h2>
   <div class="qs">
     <div class="q"><span class="n">1</span><div class="c"><h3>Que queremos mellorar?</h3><p>Poñede un exemplo concreto na nosa contorna (instituto, vila ou redes sociais).</p>
-      <div class="sol" data-cd="12"></div></div></div>
+      <div class="sol" data-cd="10"></div></div></div>
     <div class="q"><span class="n">2</span><div class="c"><h3>Como mellorará todo se actuamos?</h3><p>Describide en dúas liñas como será a nosa contorna dentro de 5 anos.</p>
-      <div class="sol" data-cd="13"></div></div></div>
+      <div class="sol" data-cd="11"></div></div></div>
     <div class="q"><span class="n">3</span><div class="c"><h3>Que proposta lanzamos mañá?</h3><p>Pensade nunha mensaxe ou campaña concreta para o centro e a quen vai dirixida.</p>
-      <div class="sol" data-cd="14"></div></div></div>
+      <div class="sol" data-cd="12"></div></div></div>
   </div>
   <button class="btn" data-ver>👁 Ver solución</button>
 </div></section>
@@ -266,11 +267,11 @@ body.cd-abierto .lockmsg{display:none}
   <h2>🌱 Activismo ambiental</h2>
   <div class="qs">
     <div class="q"><span class="n">1</span><div class="c"><h3>Que queremos mellorar?</h3>
-      <div class="sol" data-cd="15"></div></div></div>
+      <div class="sol" data-cd="13"></div></div></div>
     <div class="q"><span class="n">2</span><div class="c"><h3>Como mellorará todo se actuamos?</h3>
-      <div class="sol" data-cd="16"></div></div></div>
+      <div class="sol" data-cd="14"></div></div></div>
     <div class="q"><span class="n">3</span><div class="c"><h3>Que proposta lanzamos mañá?</h3>
-      <div class="sol" data-cd="17"></div></div></div>
+      <div class="sol" data-cd="15"></div></div></div>
   </div>
   <button class="btn" data-ver>👁 Ver solución</button>
 </div></section>
@@ -281,11 +282,11 @@ body.cd-abierto .lockmsg{display:none}
   <h2>♀️ Feminismo</h2>
   <div class="qs">
     <div class="q"><span class="n">1</span><div class="c"><h3>Que queremos mellorar?</h3>
-      <div class="sol" data-cd="18"></div></div></div>
+      <div class="sol" data-cd="16"></div></div></div>
     <div class="q"><span class="n">2</span><div class="c"><h3>Como mellorará todo se actuamos?</h3>
-      <div class="sol" data-cd="19"></div></div></div>
+      <div class="sol" data-cd="17"></div></div></div>
     <div class="q"><span class="n">3</span><div class="c"><h3>Que proposta lanzamos mañá?</h3>
-      <div class="sol" data-cd="20"></div></div></div>
+      <div class="sol" data-cd="18"></div></div></div>
   </div>
   <button class="btn" data-ver>👁 Ver solución</button>
 </div></section>
@@ -296,11 +297,11 @@ body.cd-abierto .lockmsg{display:none}
   <h2>🏳️‍🌈 LGTBIQ+</h2>
   <div class="qs">
     <div class="q"><span class="n">1</span><div class="c"><h3>Que queremos mellorar?</h3>
-      <div class="sol" data-cd="21"></div></div></div>
+      <div class="sol" data-cd="19"></div></div></div>
     <div class="q"><span class="n">2</span><div class="c"><h3>Como mellorará todo se actuamos?</h3>
-      <div class="sol" data-cd="22"></div></div></div>
+      <div class="sol" data-cd="20"></div></div></div>
     <div class="q"><span class="n">3</span><div class="c"><h3>Que proposta lanzamos mañá?</h3>
-      <div class="sol" data-cd="23"></div></div></div>
+      <div class="sol" data-cd="21"></div></div></div>
   </div>
   <button class="btn" data-ver>👁 Ver solución</button>
 </div></section>
@@ -311,11 +312,11 @@ body.cd-abierto .lockmsg{display:none}
   <h2>✊🏾 Antirracismo</h2>
   <div class="qs">
     <div class="q"><span class="n">1</span><div class="c"><h3>Que queremos mellorar?</h3>
-      <div class="sol" data-cd="24"></div></div></div>
+      <div class="sol" data-cd="22"></div></div></div>
     <div class="q"><span class="n">2</span><div class="c"><h3>Como mellorará todo se actuamos?</h3>
-      <div class="sol" data-cd="25"></div></div></div>
+      <div class="sol" data-cd="23"></div></div></div>
     <div class="q"><span class="n">3</span><div class="c"><h3>Que proposta lanzamos mañá?</h3>
-      <div class="sol" data-cd="26"></div></div></div>
+      <div class="sol" data-cd="24"></div></div></div>
   </div>
   <button class="btn" data-ver>👁 Ver solución</button>
 </div></section>
@@ -338,7 +339,7 @@ body.cd-abierto .lockmsg{display:none}
       <p style="font-size:.85em">👏 Ao rematar: un aplauso e <b>unha pregunta</b> do público.</p>
     </div>
   </div>
-  <div class="sol" data-cd="27"></div>
+  <div class="sol" data-cd="25"></div>
   <button class="btn" data-ver>👁 Ver solución</button>
 </div></section>
 
@@ -359,7 +360,7 @@ body.cd-abierto .lockmsg{display:none}
   <div class="top"><span class="kick">Só profesorado</span></div>
   <h2>Guía rápida da sesión</h2>
   <p class="lockmsg">🔒 Esta diapositiva é só para o profesorado.</p>
-  <div class="sol sempre guia" data-cd="28"></div>
+  <div class="sol sempre guia" data-cd="26"></div>
 </div></section>
 
 <div id="odsPop" role="dialog"><div class="cab"><span class="nu"></span><span class="ti"></span><button type="button" aria-label="Pechar">✕</button></div><div class="co"></div></div>
@@ -375,12 +376,17 @@ body.cd-abierto .lockmsg{display:none}
    16:['Paz, xustiza e institucións sólidas','Sociedades pacíficas e inclusivas, sen violencia nin discriminación, onde todas as persoas teñen acceso á xustiza e son tratadas igual.']};
   var X='<p class="xer">🌍 Os ODS son <b>17 obxectivos</b> que aprobaron en 2015 os países da ONU para mellorar o mundo antes de 2030 (<b>Axenda 2030</b>).</p>';
   var G=['#E5243B','#DDA63A','#4C9F38','#C5192D','#FF3A21','#26BDE2','#FCC30B','#A21942','#FD6925','#DD1367','#FD9D24','#BF8B2E','#3F7E44','#0A97D9','#56C02B','#00689D','#19486A'];
+  var NOM=['Fin da pobreza','Fame cero','Saúde e benestar','Educación de calidade','Igualdade de xénero','Auga limpa e saneamento','Enerxía accesible e non contaminante','Traballo decente e crecemento económico','Industria, innovación e infraestrutura','Redución das desigualdades','Cidades e comunidades sostibles','Produción e consumo responsables','Acción polo clima','Vida submarina','Vida de ecosistemas terrestres','Paz, xustiza e institucións sólidas','Alianzas para lograr os obxectivos'];
   var pop=document.getElementById('odsPop'),ab=null;
+  pop.addEventListener('click',function(e){var b=e.target.closest('.lista button');if(!b)return;e.stopPropagation();var n=+b.getAttribute('data-n'),nm=pop.querySelector('.nome');
+    [].forEach.call(pop.querySelectorAll('.lista button'),function(x){x.classList.toggle('sel',x===b)});
+    nm.style.background=G[n-1];nm.style.color='#fff';nm.innerHTML='<b>ODS '+n+' · '+NOM[n-1]+'</b>'+(T[n]?'<br><span>'+T[n][1]+'</span>':'');
+    if(ab)sitio(ab)});
   function pon(o){
     var cab=pop.querySelector('.cab'),co=pop.querySelector('.co');
     if(o==='0'){cab.style.background='#1d4f91';pop.querySelector('.nu').textContent='🌍';pop.querySelector('.ti').textContent='Que son os ODS?';
-      var l='';for(var i=0;i<17;i++)l+='<span style="background:'+G[i]+'">'+(i+1)+'</span>';
-      co.innerHTML='<p><b>ODS</b> = <b>Obxectivos de Desenvolvemento Sostible</b>. Son 17 metas que aprobaron en 2015 os 193 países da ONU para conseguir antes de <b>2030</b> un mundo máis xusto e sen pobreza, e coidar o planeta (<b>Axenda 2030</b>).</p><div class="lista">'+l+'</div><p>Non son só tarefa dos gobernos: tamén poden actuar as empresas, os concellos, os institutos… <b>e ti</b>. Por iso falamos de pasar <b>dos ODS á acción</b>.</p>';
+      var l='';for(var i=0;i<17;i++)l+='<button type="button" data-n="'+(i+1)+'" title="ODS '+(i+1)+' · '+NOM[i]+'" style="background:'+G[i]+'">'+(i+1)+'</button>';
+      co.innerHTML='<p><b>ODS</b> = <b>Obxectivos de Desenvolvemento Sostible</b>. Son 17 metas que aprobaron en 2015 os 193 países da ONU para conseguir antes de <b>2030</b> un mundo máis xusto e sen pobreza, e coidar o planeta (<b>Axenda 2030</b>).</p><div class="lista">'+l+'</div><div class="nome">👆 Pulsa nun número para ver o nome do ODS.</div><p>Non son só tarefa dos gobernos: tamén poden actuar as empresas, os concellos, os institutos… <b>e ti</b>. Por iso falamos de pasar <b>dos ODS á acción</b>.</p>';
     }else{cab.style.background=C[o];pop.querySelector('.nu').textContent=o;pop.querySelector('.ti').textContent='ODS '+o+' · '+T[o][0];co.innerHTML='<p>'+T[o][1]+'</p>'+X}
   }
   function sitio(el){var r=el.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;var l=Math.max(12,Math.min(r.left+r.width/2-w/2,innerWidth-w-12));var t=r.bottom+8;if(t+h>innerHeight-12)t=Math.max(12,r.top-h-8);pop.style.left=l+'px';pop.style.top=t+'px'}
@@ -563,7 +569,7 @@ body.cd-abierto .lockmsg{display:none}
 </script>
 <!--irdiapo:fin-->
 
-<!--candado:inicio--><!--cifrar:div.sol--><script>window.CANDADO=Object.assign({id:"PROYECTOS_COMPETENCIALES/PROYECTO_ACTIVISMO/presentacion_o_mundo_que_queremos.html"},{ocultar:'[data-ver], .sol'});</script><script type="application/json" id="cdDatos">{"i": "4GugRRIsra/HgHoD", "n": 150000, "c": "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"}</script>
+<!--candado:inicio--><!--cifrar:div.sol--><script>window.CANDADO=Object.assign({id:"PROYECTOS_COMPETENCIALES/PROYECTO_ACTIVISMO/presentacion_o_mundo_que_queremos.html"},{ocultar:'[data-ver], .sol'});</script><script type="application/json" id="cdDatos">{"i": "GpniFbjS5qvBxfOj", "n": 150000, "c": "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"}</script>
 <!--candadoblq:inicio-->
 <style>
 #cdBtn{position:fixed;right:8px;bottom:8px;z-index:2147483600;width:30px;height:30px;padding:0;border:none;border-radius:50%;background:transparent;font-size:15px;line-height:30px;text-align:center;cursor:pointer;opacity:.25;transition:opacity .2s,background .2s}
