@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>presentacion_o_mundo_que_queremos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#1d4f91;--azul2:#e8f0fb;--tinta:#1d2b36;--hand:#1f4fbf;--amb:#2e8b57;--fem:#7b3fa0;--lgt:#d6336c;--ant:#c8641e;--ama:#f2c230}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#f6f3ec;color:var(--tinta);font-family:'Atkinson Hyperlegible',system-ui,Arial,sans-serif}
+.slide{position:fixed;inset:0;padding:3.4vh 6.2vw 58px;display:none;background:#f6f3ec}
+.slide.active{display:block}
+.inner{height:100%;overflow:hidden;display:flex;flex-direction:column;gap:.55em;font-size:24px;line-height:1.28}
+.slide.solon .inner{overflow-y:auto;padding-right:.3em}
+p,li{text-align:justify;hyphens:auto;margin:0}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;margin:0;line-height:1.08}
+h2{font-size:1.7em;color:var(--azul)}
+h3{font-size:1.12em}
+.top{display:flex;align-items:center;gap:.6em;flex-wrap:wrap}
+.kick{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:.72em;letter-spacing:.06em;text-transform:uppercase;background:var(--azul);color:#fff;padding:.25em .7em;border-radius:999px}
+.min{font-weight:700;font-size:.72em;background:var(--ama);color:#3b2d00;padding:.25em .65em;border-radius:999px}
+.box{background:#fff;border-radius:.6em;padding:.6em .85em;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.row{display:flex;gap:.8em;align-items:stretch}
+.grow{flex:1;min-width:0}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:.6em .9em}
+.btn{font:inherit;font-size:.78em;font-weight:700;border:none;border-radius:999px;padding:.4em .95em;cursor:pointer;background:var(--azul);color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.btn.sec{background:#d9ecff;color:var(--azul)}
+.btn:hover{filter:brightness(1.08)}
+[data-ver]{align-self:flex-start;background:#d9ecff;color:var(--azul)}
+.sol{display:none}
+.slide.solon .sol{display:block}
+body.cd-abierto .sol.sempre{display:block}
+body.cd-abierto .lockmsg{display:none}
+.sol{font-family:'Caveat',cursive;color:var(--hand);font-size:1.22em;line-height:1.12;border-left:.16em dashed var(--hand);padding:.05em 0 .05em .5em;margin:.25em 0 .1em;background:rgba(31,79,191,.05);border-radius:0 8px 8px 0}
+.sol p,.sol li{text-align:justify}
+.sol ul{margin:.1em 0;padding-left:1em}
+.sol b{color:#0b2f80}
+/* portada */
+.portada .inner{justify-content:center;gap:.9em}
+.portada h1{font-size:2.9em;color:var(--azul)}
+.portada .sub{font-size:1.05em}
+.fases{display:grid;grid-template-columns:repeat(4,1fr);gap:.6em}
+.fase{background:#fff;border-radius:.6em;padding:.55em .7em;border-top:.32em solid var(--azul);box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.fase b{font-family:'Bricolage Grotesque',sans-serif;font-size:1.25em;display:block}
+.fase span{font-size:.85em}
+.f1{border-color:var(--ama)}.f2{border-color:var(--lgt)}.f3{border-color:var(--amb)}.f4{border-color:var(--fem)}
+.ods{display:flex;gap:.35em;flex-wrap:wrap}
+.ods .odsb{font:inherit;font-weight:700;font-size:.8em;color:#fff;border:none;border-radius:.4em;padding:.12em .5em;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.ods .odsb:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.o5{background:#FF3A21}.o10{background:#DD1367}.o12{background:#BF8B2E}.o13{background:#3F7E44}.o14{background:#0A97D9}.o15{background:#56C02B}.o16{background:#00689D}
+.odsinfo{font:inherit;font-weight:700;border:none;background:none;color:inherit;cursor:pointer;padding:0;border-bottom:.08em dotted currentColor}
+.btninfo{font:inherit;font-size:.72em;font-weight:700;border:none;border-radius:999px;padding:.25em .7em;cursor:pointer;background:#e7f3ea;color:#1b6b3a}
+#odsPop{position:fixed;z-index:2147483500;display:none;width:min(max(440px,34vw),calc(100vw - 24px));background:#fff;color:#1d2b36;border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.32);font:500 clamp(16px,1.35vw,28px)/1.35 'Atkinson Hyperlegible',system-ui,sans-serif;overflow:hidden}
+#odsPop.on{display:block}
+#odsPop .cab{display:flex;align-items:center;gap:.55em;padding:.55em .7em;color:#fff;font:800 1.15em/1.15 'Bricolage Grotesque',system-ui,sans-serif}
+#odsPop .cab .nu{flex:none;width:2.1em;height:2.1em;border-radius:.4em;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:1em}
+#odsPop .cab button{margin-left:auto;flex:none;width:1.7em;height:1.7em;border-radius:50%;border:none;background:rgba(0,0,0,.25);color:#fff;font-size:.8em;cursor:pointer}
+#odsPop .co{padding:.6em .85em .7em}
+#odsPop p{margin:0 0 8px;text-align:justify;hyphens:auto}
+#odsPop .xer{font-size:.86em;color:#555;border-top:1px solid #e4e7eb;padding-top:8px;margin:0}
+#odsPop .lista{display:grid;grid-template-columns:repeat(9,1fr);gap:.25em;margin:.25em 0 .5em}
+#odsPop .lista span{color:#fff;font-weight:800;font-size:.78em;border-radius:.3em;text-align:center;padding:.25em 0}
+@media print{#odsPop{display:none!important}}
+/* afirmacións */
+.afs{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.4em}
+.afs>li{background:#fff;border-radius:.55em;padding:.4em .7em;box-shadow:0 2px 8px rgba(0,0,0,.06);cursor:pointer;border:.12em solid transparent;transition:background .2s,border-color .2s}
+.afs>li.foco{background:#fff6d6;border-color:var(--ama)}
+.afs .l{display:inline-block;min-width:1.6em;height:1.6em;line-height:1.6em;text-align:center;border-radius:50%;background:var(--azul);color:#fff;font-weight:700;margin-right:.45em;font-size:.85em}
+.afs .tx{font-weight:700}
+.lenda{display:flex;gap:1.2em;font-weight:700;font-size:.95em}
+/* vídeo */
+.vidrow{display:grid;grid-template-columns:2fr 1fr;gap:1em;flex:1;min-height:0}
+.vid{display:flex;flex-direction:column;gap:.4em;min-height:0}
+.vid iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:.5em;background:#000;max-height:72vh}
+.lupa{display:flex;flex-direction:column;gap:.5em}
+.lupa ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:.4em}
+.cred{font-size:.72em;color:#555}
+/* activismos */
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:.6em;flex:1;min-height:0}
+.act{background:#fff;border-radius:.7em;padding:.6em .75em;display:flex;flex-direction:column;gap:.35em;border-top:.35em solid;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.act .ic{font-size:1.9em;line-height:1}
+.act h3{font-size:1.15em}
+.a1{border-color:var(--amb)}.a1 h3{color:var(--amb)}
+.a2{border-color:var(--fem)}.a2 h3{color:var(--fem)}
+.a3{border-image:linear-gradient(90deg,#e53935,#fb8c00,#fdd835,#43a047,#1e88e5,#8e24aa) 1;border-top-width:.35em;border-top-style:solid}.a3 h3{color:var(--lgt)}
+.a4{border-color:var(--ant)}.a4 h3{color:var(--ant)}
+/* roles e sorteo */
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:.45em}
+.rol{background:#fff;border-radius:.55em;padding:.4em .6em;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.rol b{display:block}
+.sorteo{background:#fff;border-radius:.7em;padding:.6em;text-align:center;display:flex;flex-direction:column;gap:.45em;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.sorteo .res{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.5em;min-height:1.3em}
+/* preguntas */
+.qs{display:flex;flex-direction:column;gap:.5em}
+.q{display:flex;gap:.6em;align-items:flex-start;background:#fff;border-radius:.65em;padding:.55em .75em;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.q .n{flex:none;width:1.75em;height:1.75em;border-radius:50%;background:var(--azul);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-family:'Bricolage Grotesque',sans-serif}
+.q .c{flex:1;min-width:0}
+.q h3{color:var(--azul)}
+.exA .q .n{background:var(--amb)}.exA .q h3,.exA h2{color:var(--amb)}
+.exF .q .n{background:var(--fem)}.exF .q h3,.exF h2{color:var(--fem)}
+.exL .q .n{background:var(--lgt)}.exL .q h3,.exL h2{color:var(--lgt)}
+.exR .q .n{background:var(--ant)}.exR .q h3,.exR h2{color:var(--ant)}
+/* cronómetro */
+.timer{display:inline-flex;align-items:center;gap:.35em;background:var(--tinta);color:#fff;border-radius:999px;padding:.2em .3em .2em .8em;align-self:flex-start}
+.timer .t{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.35em;font-variant-numeric:tabular-nums;min-width:3.1em;text-align:center}
+.timer button{font:inherit;font-size:.8em;font-weight:700;border:none;border-radius:999px;padding:.3em .6em;cursor:pointer;background:rgba(255,255,255,.16);color:#fff}
+.timer button:hover{background:rgba(255,255,255,.3)}
+.timer.run{background:#1b6b3a}
+.timer.fin{background:#b00020;animation:lat .5s ease-in-out 6}
+@keyframes lat{50%{transform:scale(1.07)}}
+.grupos{display:flex;flex-wrap:wrap;gap:.4em}
+.grupos button{font:inherit;font-weight:700;border:.12em solid var(--azul);background:#fff;color:var(--azul);border-radius:.6em;padding:.35em .8em;cursor:pointer}
+.numg{font:inherit;font-weight:800;width:1.6em;height:1.6em;border-radius:50%;border:none;background:var(--azul2);color:var(--azul);cursor:pointer;line-height:1;padding:0}
+.numg:hover{background:var(--azul);color:#fff}
+.grupos button.feito{background:var(--azul);color:#fff}
+.grupos button.agora{background:var(--ama);border-color:#b68b00;color:#3b2d00}
+.formula{display:flex;flex-direction:column;gap:.3em}
+.formula p{background:#fff;border-radius:.5em;padding:.3em .6em;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.formula u{text-decoration:none;border-bottom:.12em dotted #8aa;padding:0 1.4em}
+.peche{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em}
+.peche .box{display:flex;flex-direction:column;gap:.3em}
+.peche .ic{font-size:1.8em}
+.lema{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:2em;text-align:center;color:var(--azul)}
+.lockmsg{font-size:1.1em;background:#fff;border-radius:.6em;padding:.8em 1em;text-align:center}
+.sol.guia{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:1em;color:var(--tinta);line-height:1.28}
+.guia li{margin-bottom:.2em}
+/* frechas laterais */
+.nav{position:fixed;top:50%;transform:translateY(-50%);z-index:50;width:3.6vw;min-width:34px;height:12vh;min-height:60px;border:none;border-radius:.6em;background:rgba(29,79,145,.13);color:var(--azul);font-size:2.4vw;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.nav:hover{background:rgba(29,79,145,.3)}
+#prev{left:.8vw}#next{right:.8vw}
+.nav[disabled]{opacity:.25;cursor:default}
+@media (max-width:900px){.nav{font-size:22px}}
+</style>
+</head>
+<body>
+
+<!-- 1 PORTADA -->
+<section class="slide portada active" data-t="Portada · Dos ODS á acción"><div class="inner">
+  <div class="top"><span class="kick">Activistas polo Mundo Que Queremos</span><span class="min">Sesión ponte · 50 minutos</span></div>
+  <h1>Dos <button class="odsinfo" data-o="0" type="button" title="Que son os ODS?">ODS</button> á acción: o mundo que queremos</h1>
+  <p class="sub">Hai dous días descubrimos que significa ser activista. Hoxe imos máis alá: <b>que queremos cambiar na nosa contorna e como imos facelo?</b></p>
+  <div class="fases">
+    <div class="fase f1"><b>① Encadre</b><span>4 minutos · De pé ou sentados</span></div>
+    <div class="fase f2"><b>② Vídeo</b><span>8 minutos · Unha activista da nosa idade</span></div>
+    <div class="fase f3"><b>③ Dinámica</b><span>32 minutos · O mundo que queremos</span></div>
+    <div class="fase f4"><b>④ Peche</b><span>6 minutos · Folio asinado e próximo paso</span></div>
+  </div>
+</div></section>
+
+<!-- 2 ENCADRE -->
+<section class="slide" data-t="1 · Encadre: de pé ou sentados"><div class="inner">
+  <div class="top"><span class="kick">① Encadre</span><span class="min">4′</span><div class="timer" data-s="240"></div></div>
+  <h2>Que é ser activista? De pé ou sentados</h2>
+  <div class="lenda"><span>🧍 De pé = estou de acordo</span><span>🪑 Sentado/a = non estou de acordo</span></div>
+  <ul class="afs">
+    <li><span class="l">A</span><span class="tx">Para ser activista hai que ir a manifestacións.</span>
+      <div class="sol" data-cd="0"></div></li>
+    <li><span class="l">B</span><span class="tx">Compartir unha historia en Instagram sobre unha causa xa é activismo.</span>
+      <div class="sol" data-cd="1"></div></li>
+    <li><span class="l">C</span><span class="tx">Con 16 anos somos demasiado novos para cambiar as cousas.</span>
+      <div class="sol" data-cd="2"></div></li>
+    <li><span class="l">D</span><span class="tx">O que pasa noutros países non ten nada que ver co noso instituto.</span>
+      <div class="sol" data-cd="3"></div></li>
+    <li><span class="l">E</span><span class="tx">Daríame vergoña que me chamasen «o/a activista» da clase.</span>
+      <div class="sol" data-cd="4"></div></li>
+  </ul>
+  <button class="btn" data-ver>👁 Ver solución</button>
+</div></section>
+
+<!-- 3 VÍDEO -->
+<section class="slide" data-t="2 · Proxección: Yael Crupnicoff"><div class="inner">
+  <div class="top"><span class="kick">② Proxección</span><span class="min">8′</span></div>
+  <div class="vidrow">
+    <div class="vid">
+      <iframe src="https://www.youtube-nocookie.com/embed/E5hQj2WmvMM?rel=0" title="¿Por qué los jóvenes de hoy son activistas? · Yael Crupnicoff · TEDxRíodelaPlata" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      <div class="row" style="align-items:center"><a class="btn sec" href="https://www.youtube.com/watch?v=E5hQj2WmvMM" target="_blank" rel="noopener" style="text-decoration:none">▶ Abrir en YouTube</a><span class="cred">Se o vídeo non se ve aquí, ábreo en YouTube.</span></div>
+    </div>
+    <div class="lupa">
+      <h2>🔎 Mira con lupa</h2>
+      <p class="cred">¿Por qué los jóvenes de hoy son activistas? · Yael Crupnicoff · TEDxRíodelaPlata · 7′45″</p>
+      <ol>
+        <li>Que causas defende Yael e por que se mobiliza?</li>
+        <li>Por que non debería darnos vergoña ser activistas?</li>
+        <li><b>E ti… que mellorarías na túa contorna?</b> (instituto, vila ou redes)</li>
+      </ol>
+      <p>✍️ Anota unha idea mentres miras. Servirache na dinámica.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 4 DEBATE EXPRÉS -->
+<section class="slide" data-t="Debate exprés despois do vídeo"><div class="inner">
+  <div class="top"><span class="kick">② Despois do vídeo</span><span class="min">Se dá tempo · 2′</span><div class="timer" data-s="120"></div></div>
+  <h2>Debate exprés</h2>
+  <div class="qs">
+    <div class="q"><span class="n">1</span><div class="c"><h3>Que causas defende Yael e por que se mobiliza?</h3>
+      <div class="sol" data-cd="5"></div></div></div>
+    <div class="q"><span class="n">2</span><div class="c"><h3>Por que non debería darnos vergoña ser activistas ou ir a unha manifestación?</h3>
+      <div class="sol" data-cd="6"></div></div></div>
+    <div class="q"><span class="n">3</span><div class="c"><h3>«A xente nova non é só o futuro: é o presente.» Estades de acordo?</h3>
+      <div class="sol" data-cd="7"></div></div></div>
+  </div>
+  <button class="btn" data-ver>👁 Ver solución</button>
+</div></section>
+
+<!-- 5 CATRO ACTIVISMOS -->
+<section class="slide" data-t="Os catro activismos e os ODS"><div class="inner">
+  <div class="top"><span class="kick">③ Dinámica</span><button class="btninfo" data-o="0" type="button">ℹ️ Que son os ODS?</button></div>
+  <h2>Os catro activismos do proxecto</h2>
+  <p style="font-size:.8em">👆 Pulsa en cada ODS para ver que significa.</p>
+  <div class="acts">
+    <div class="act a1"><span class="ic">🌱</span><h3>1 · Ambiental</h3><p>Coidar o planeta: clima, residuos, mar, monte e consumo responsable.</p><div class="ods"><button class="odsb o12" data-o="12" type="button">ODS 12</button><button class="odsb o13" data-o="13" type="button">ODS 13</button><button class="odsb o14" data-o="14" type="button">ODS 14</button><button class="odsb o15" data-o="15" type="button">ODS 15</button></div>
+      <div class="sol" data-cd="8"></div></div>
+    <div class="act a2"><span class="ic">♀️</span><h3>2 · Feminismo</h3><p>Igualdade real entre mulleres e homes, sen machismo nin violencia.</p><div class="ods"><button class="odsb o5" data-o="5" type="button">ODS 5</button><button class="odsb o10" data-o="10" type="button">ODS 10</button></div>
+      <div class="sol" data-cd="9"></div></div>
+    <div class="act a3"><span class="ic">🏳️‍🌈</span><h3>3 · LGTBIQ+</h3><p>Respecto a todas as orientacións e identidades, sen LGTBIfobia.</p><div class="ods"><button class="odsb o5" data-o="5" type="button">ODS 5</button><button class="odsb o10" data-o="10" type="button">ODS 10</button><button class="odsb o16" data-o="16" type="button">ODS 16</button></div>
+      <div class="sol" data-cd="10"></div></div>
+    <div class="act a4"><span class="ic">✊🏾</span><h3>4 · Antirracismo</h3><p>Os mesmos dereitos para todas as persoas, veñan de onde veñan.</p><div class="ods"><button class="odsb o10" data-o="10" type="button">ODS 10</button><button class="odsb o16" data-o="16" type="button">ODS 16</button></div>
+      <div class="sol" data-cd="11"></div></div>
+  </div>
+  <button class="btn" data-ver>👁 Ver solución</button>
+</div></section>
+
+<!-- 6 PASO 1 -->
+<section class="slide" data-t="Paso 1 · Grupos e elección"><div class="inner">
+  <div class="top"><span class="kick">③ Dinámica · Paso 1</span><span class="min">5′</span><div class="timer" data-s="300"></div></div>
+  <h2>Grupos e elección</h2>
+  <div class="row grow">
+    <div class="grow" style="display:flex;flex-direction:column;gap:.5em">
+      <p>👥 Grupos de 4 ou 5 persoas · 📄 un folio por grupo · ✅ elixide <b>1 ou 2 activismos</b> e escribide arriba os vosos nomes.</p>
+      <div class="roles">
+        <div class="rol"><b>🎤 Portavoz</b>Expón o traballo na posta en común.</div>
+        <div class="rol"><b>✍️ Secretario/a</b>Escribe as respostas no folio.</div>
+        <div class="rol"><b>⏱️ Garda do tempo</b>Avisa cando quedan 2 minutos.</div>
+        <div class="rol"><b>💡 Dinamizador/a</b>Coida que todo o grupo fale.</div>
+      </div>
+    </div>
+    <div class="sorteo" style="flex:0 0 34%">
+      <b>Non vos decidides?</b>
+      <div class="res" id="resSorteo">🎲</div>
+      <button class="btn" id="btnSorteo">🎲 Sortear activismo</button>
+    </div>
+  </div>
+</div></section>
+
+<!-- 7 PASO 2 -->
+<section class="slide" data-t="Paso 2 · O mundo que queremos"><div class="inner">
+  <div class="top"><span class="kick">③ Dinámica · Paso 2</span><span class="min">18′ · uns 6′ por pregunta</span><div class="timer" data-s="1080"></div></div>
+  <h2>O mundo que queremos · Traballo en grupo</h2>
+  <div class="qs">
+    <div class="q"><span class="n">1</span><div class="c"><h3>Que queremos mellorar?</h3><p>Poñede un exemplo concreto na nosa contorna (instituto, vila ou redes sociais).</p>
+      <div class="sol" data-cd="12"></div></div></div>
+    <div class="q"><span class="n">2</span><div class="c"><h3>Como mellorará todo se actuamos?</h3><p>Describide en dúas liñas como será a nosa contorna dentro de 5 anos.</p>
+      <div class="sol" data-cd="13"></div></div></div>
+    <div class="q"><span class="n">3</span><div class="c"><h3>Que proposta lanzamos mañá?</h3><p>Pensade nunha mensaxe ou campaña concreta para o centro e a quen vai dirixida.</p>
+      <div class="sol" data-cd="14"></div></div></div>
+  </div>
+  <button class="btn" data-ver>👁 Ver solución</button>
+</div></section>
+
+<!-- 8 EXEMPLO AMBIENTAL -->
+<section class="slide exA" data-t="Exemplo resolto · Ambiental"><div class="inner">
+  <div class="top"><span class="kick">Exemplo resolto</span><span class="min">Para desbloquear un grupo</span></div>
+  <h2>🌱 Activismo ambiental</h2>
+  <div class="qs">
+    <div class="q"><span class="n">1</span><div class="c"><h3>Que queremos mellorar?</h3>
+      <div class="sol" data-cd="15"></div></div></div>
+    <div class="q"><span class="n">2</span><div class="c"><h3>Como mellorará todo se actuamos?</h3>
+      <div class="sol" data-cd="16"></div></div></div>
+    <div class="q"><span class="n">3</span><div class="c"><h3>Que proposta lanzamos mañá?</h3>
+      <div class="sol" data-cd="17"></div></div></div>
+  </div>
+  <button class="btn" data-ver>👁 Ver solución</button>
+</div></section>
+
+<!-- 9 EXEMPLO FEMINISMO -->
+<section class="slide exF" data-t="Exemplo resolto · Feminismo"><div class="inner">
+  <div class="top"><span class="kick">Exemplo resolto</span><span class="min">Para desbloquear un grupo</span></div>
+  <h2>♀️ Feminismo</h2>
+  <div class="qs">
+    <div class="q"><span class="n">1</span><div class="c"><h3>Que queremos mellorar?</h3>
+      <div class="sol" data-cd="18"></div></div></div>
+    <div class="q"><span class="n">2</span><div class="c"><h3>Como mellorará todo se actuamos?</h3>
+      <div class="sol" data-cd="19"></div></div></div>
+    <div class="q"><span class="n">3</span><div class="c"><h3>Que proposta lanzamos mañá?</h3>
+      <div class="sol" data-cd="20"></div></div></div>
+  </div>
+  <button class="btn" data-ver>👁 Ver solución</button>
+</div></section>
+
+<!-- 10 EXEMPLO LGTBIQ+ -->
+<section class="slide exL" data-t="Exemplo resolto · LGTBIQ+"><div class="inner">
+  <div class="top"><span class="kick">Exemplo resolto</span><span class="min">Para desbloquear un grupo</span></div>
+  <h2>🏳️‍🌈 LGTBIQ+</h2>
+  <div class="qs">
+    <div class="q"><span class="n">1</span><div class="c"><h3>Que queremos mellorar?</h3>
+      <div class="sol" data-cd="21"></div></div></div>
+    <div class="q"><span class="n">2</span><div class="c"><h3>Como mellorará todo se actuamos?</h3>
+      <div class="sol" data-cd="22"></div></div></div>
+    <div class="q"><span class="n">3</span><div class="c"><h3>Que proposta lanzamos mañá?</h3>
+      <div class="sol" data-cd="23"></div></div></div>
+  </div>
+  <button class="btn" data-ver>👁 Ver solución</button>
+</div></section>
+
+<!-- 11 EXEMPLO ANTIRRACISMO -->
+<section class="slide exR" data-t="Exemplo resolto · Antirracismo"><div class="inner">
+  <div class="top"><span class="kick">Exemplo resolto</span><span class="min">Para desbloquear un grupo</span></div>
+  <h2>✊🏾 Antirracismo</h2>
+  <div class="qs">
+    <div class="q"><span class="n">1</span><div class="c"><h3>Que queremos mellorar?</h3>
+      <div class="sol" data-cd="24"></div></div></div>
+    <div class="q"><span class="n">2</span><div class="c"><h3>Como mellorará todo se actuamos?</h3>
+      <div class="sol" data-cd="25"></div></div></div>
+    <div class="q"><span class="n">3</span><div class="c"><h3>Que proposta lanzamos mañá?</h3>
+      <div class="sol" data-cd="26"></div></div></div>
+  </div>
+  <button class="btn" data-ver>👁 Ver solución</button>
+</div></section>
+
+<!-- 12 POSTA EN COMÚN -->
+<section class="slide" data-t="Paso 3 · Posta en común"><div class="inner">
+  <div class="top"><span class="kick">③ Dinámica · Paso 3</span><span class="min">9′ · 1′30″ por grupo</span><div class="timer" id="timerPorta" data-s="90"></div></div>
+  <h2>Posta en común: fala o/a portavoz</h2>
+  <div class="row">
+    <div class="formula grow">
+      <p>🎤 O noso grupo escolleu o activismo <u></u> porque <u></u>.</p>
+      <p>🔍 Queremos mellorar <u></u>.</p>
+      <p>🔭 Dentro de 5 anos, a nosa contorna <u></u>.</p>
+      <p>📣 Mañá lanzamos <u></u>, dirixida a <u></u>.</p>
+    </div>
+    <div class="box" style="flex:0 0 33%;display:flex;flex-direction:column;gap:.45em">
+      <div class="row" style="align-items:center;gap:.35em"><b class="grow">Quen fala agora?</b><button class="numg" id="gMenos" type="button" title="Quitar un grupo">−</button><button class="numg" id="gMais" type="button" title="Engadir un grupo">+</button></div>
+      <div class="grupos" id="grupos"><button>G1</button><button>G2</button><button>G3</button><button>G4</button><button>G5</button></div>
+      <button class="btn sec" id="btnOrde">🎲 Orde ao chou</button>
+      <p style="font-size:.85em">👏 Ao rematar: un aplauso e <b>unha pregunta</b> do público.</p>
+    </div>
+  </div>
+  <div class="sol" data-cd="27"></div>
+  <button class="btn" data-ver>👁 Ver solución</button>
+</div></section>
+
+<!-- 13 PECHE -->
+<section class="slide" data-t="4 · Peche"><div class="inner">
+  <div class="top"><span class="kick">④ Peche</span><span class="min">6′</span><div class="timer" data-s="360"></div></div>
+  <h2>Pechamos… e seguimos!</h2>
+  <div class="peche">
+    <div class="box"><span class="ic">📝</span><h3>Folio asinado</h3><p>Todas as persoas do grupo asinan o folio e o/a portavoz entrégao. É a base do noso proxecto.</p></div>
+    <div class="box"><span class="ic">🎟️</span><h3>Ticket de saída</h3><p>Ronda rápida: <b>unha palabra</b> que diga como vos sentides ante a idea de ser activistas.</p></div>
+    <div class="box"><span class="ic">💻</span><h3>Próxima parada</h3><p>Na aula virtual: <b>«Elixe o teu activismo!»</b>. Afondaremos nos catro activismos.</p></div>
+  </div>
+  <p class="lema">Pensa global, actúa local. 🌍</p>
+</div></section>
+
+<!-- 14 GUÍA DOCENTE -->
+<section class="slide" data-t="Guía rápida para o profesor"><div class="inner">
+  <div class="top"><span class="kick">Só profesorado</span></div>
+  <h2>Guía rápida da sesión</h2>
+  <p class="lockmsg">🔒 Esta diapositiva é só para o profesorado.</p>
+  <div class="sol sempre guia" data-cd="28"></div>
+</div></section>
+
+<div id="odsPop" role="dialog"><div class="cab"><span class="nu"></span><span class="ti"></span><button type="button" aria-label="Pechar">✕</button></div><div class="co"></div></div>
+<script>
+(function(){
+  var C={5:'#FF3A21',10:'#DD1367',12:'#BF8B2E',13:'#3F7E44',14:'#0A97D9',15:'#56C02B',16:'#00689D'};
+  var T={5:['Igualdade de xénero','Acabar coa discriminación e a violencia contra as mulleres e as nenas, e lograr que teñan as mesmas oportunidades ca os homes na escola, no traballo e na toma de decisións.'],
+   10:['Redución das desigualdades','Que ninguén quede atrás pola súa idade, sexo, orixe, cor da pel, relixión, orientación sexual ou diñeiro, nin dentro de cada país nin entre uns países e outros.'],
+   12:['Produción e consumo responsables','Usar mellor os recursos: xerar menos lixo, reutilizar e reciclar, non desperdiciar comida e mercar con cabeza.'],
+   13:['Acción polo clima','Actuar xa contra o cambio climático: reducir as emisións e prepararnos para as súas consecuencias (secas, temporais, lumes…).'],
+   14:['Vida submarina','Coidar mares e océanos: menos plásticos e verteduras, pesca sostible e protección das costas. Moi próximo a nós, na Guarda!'],
+   15:['Vida de ecosistemas terrestres','Protexer bosques, montes e animais, frear os lumes e a perda de biodiversidade.'],
+   16:['Paz, xustiza e institucións sólidas','Sociedades pacíficas e inclusivas, sen violencia nin discriminación, onde todas as persoas teñen acceso á xustiza e son tratadas igual.']};
+  var X='<p class="xer">🌍 Os ODS son <b>17 obxectivos</b> que aprobaron en 2015 os países da ONU para mellorar o mundo antes de 2030 (<b>Axenda 2030</b>).</p>';
+  var G=['#E5243B','#DDA63A','#4C9F38','#C5192D','#FF3A21','#26BDE2','#FCC30B','#A21942','#FD6925','#DD1367','#FD9D24','#BF8B2E','#3F7E44','#0A97D9','#56C02B','#00689D','#19486A'];
+  var pop=document.getElementById('odsPop'),ab=null;
+  function pon(o){
+    var cab=pop.querySelector('.cab'),co=pop.querySelector('.co');
+    if(o==='0'){cab.style.background='#1d4f91';pop.querySelector('.nu').textContent='🌍';pop.querySelector('.ti').textContent='Que son os ODS?';
+      var l='';for(var i=0;i<17;i++)l+='<span style="background:'+G[i]+'">'+(i+1)+'</span>';
+      co.innerHTML='<p><b>ODS</b> = <b>Obxectivos de Desenvolvemento Sostible</b>. Son 17 metas que aprobaron en 2015 os 193 países da ONU para conseguir antes de <b>2030</b> un mundo máis xusto e sen pobreza, e coidar o planeta (<b>Axenda 2030</b>).</p><div class="lista">'+l+'</div><p>Non son só tarefa dos gobernos: tamén poden actuar as empresas, os concellos, os institutos… <b>e ti</b>. Por iso falamos de pasar <b>dos ODS á acción</b>.</p>';
+    }else{cab.style.background=C[o];pop.querySelector('.nu').textContent=o;pop.querySelector('.ti').textContent='ODS '+o+' · '+T[o][0];co.innerHTML='<p>'+T[o][1]+'</p>'+X}
+  }
+  function sitio(el){var r=el.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;var l=Math.max(12,Math.min(r.left+r.width/2-w/2,innerWidth-w-12));var t=r.bottom+8;if(t+h>innerHeight-12)t=Math.max(12,r.top-h-8);pop.style.left=l+'px';pop.style.top=t+'px'}
+  function abrir(el){if(ab===el&&pop.classList.contains('on')){pechar();return}ab=el;pon(el.getAttribute('data-o'));pop.classList.add('on');sitio(el)}
+  function pechar(){pop.classList.remove('on');ab=null}
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-o]');if(b){e.stopPropagation();abrir(b);return}if(pop.classList.contains('on')&&!e.target.closest('#odsPop'))pechar()});
+  pop.querySelector('.cab button').onclick=pechar;
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')pechar();if(e.key==='ArrowRight'||e.key==='ArrowLeft'||e.key==='PageUp'||e.key==='PageDown')pechar()});
+  window.addEventListener('resize',function(){if(ab&&pop.classList.contains('on'))sitio(ab)});
+  ['touchstart','touchend'].forEach(function(t){pop.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
+})();
+</script>
+<button class="nav" id="prev" aria-label="Anterior">‹</button>
+<button class="nav" id="next" aria-label="Seguinte">›</button>
+
+<script>
+(function(){
+  var S=[].slice.call(document.querySelectorAll('.slide')),cur=0;
+  window.slides=S;
+  function fit(sl){
+    var inner=sl.querySelector('.inner');if(!inner)return;
+    var on=sl.classList.contains('solon');if(on)sl.classList.remove('solon');
+    var max=Math.min(innerWidth/34,innerHeight/20),lo=9,hi=max;
+    inner.style.fontSize=hi+'px';
+    if(inner.scrollHeight>inner.clientHeight+1||inner.scrollWidth>inner.clientWidth+1){
+      for(var k=0;k<14;k++){var m=(lo+hi)/2;inner.style.fontSize=m+'px';if(inner.scrollHeight>inner.clientHeight+1||inner.scrollWidth>inner.clientWidth+1)hi=m;else lo=m}
+      inner.style.fontSize=lo+'px';
+    }
+    if(on)sl.classList.add('solon');
+  }
+  function show(i){
+    i=Math.max(0,Math.min(S.length-1,i));
+    S.forEach(function(s,k){if(k!==i){s.classList.remove('active','solon');var b=s.querySelector('[data-ver]');if(b)b.textContent='👁 Ver solución';var n=s.querySelector('.inner');if(n)n.scrollTop=0}});
+    cur=i;S[i].classList.add('active');fit(S[i]);
+    document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===S.length-1;
+  }
+  window.goTo=function(i){show(i)};
+  Object.defineProperty(window,'cur',{get:function(){return cur}});
+  document.getElementById('prev').onclick=function(){show(cur-1)};
+  var _sh=show;show=function(i){var p=document.getElementById('odsPop');if(p)p.classList.remove('on');_sh(i)};
+  document.getElementById('next').onclick=function(){show(cur+1)};
+  document.addEventListener('keydown',function(e){
+    if(/INPUT|TEXTAREA/.test(e.target.tagName))return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'){show(cur+1);e.preventDefault()}
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){show(cur-1);e.preventDefault()}
+  });
+  var tx=null;
+  document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+  document.addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)show(cur+(d<0?1:-1));tx=null});
+  window.addEventListener('resize',function(){fit(S[cur])});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fit(S[cur])});
+  /* ver solución */
+  [].forEach.call(document.querySelectorAll('[data-ver]'),function(b){b.onclick=function(){var sl=b.closest('.slide');var on=sl.classList.toggle('solon');b.textContent=on?'🙈 Ocultar solución':'👁 Ver solución';if(!on)sl.querySelector('.inner').scrollTop=0}});
+  /* afirmacións */
+  [].forEach.call(document.querySelectorAll('.afs>li'),function(li){li.onclick=function(){var was=li.classList.contains('foco');[].forEach.call(li.parentNode.children,function(x){x.classList.remove('foco')});if(!was)li.classList.add('foco')}});
+  /* son */
+  var AC=null;function beep(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(function(t){var o=AC.createOscillator(),g=AC.createGain();o.frequency.value=880;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.0001,AC.currentTime+t);g.gain.exponentialRampToValueAtTime(.35,AC.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+t+.28);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+.3)})}catch(e){}}
+  /* cronómetros */
+  function fmt(s){s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+  function Timer(el){
+    var tot=+el.getAttribute('data-s'),left=tot,end=null,iv=null;
+    el.innerHTML='<span class="t"></span><button data-a="p" title="Iniciar ou parar">▶</button><button data-a="r" title="Reiniciar">↺</button><button data-a="m" title="Engadir un minuto">+1′</button>';
+    var t=el.querySelector('.t'),bp=el.querySelector('[data-a=p]');
+    function draw(){t.textContent=fmt(left)}
+    function tick(){left=(end-Date.now())/1000;if(left<=0){left=0;stop();el.classList.add('fin');beep()}draw()}
+    function start(){if(left<=0)return;el.classList.remove('fin');end=Date.now()+left*1000;iv=setInterval(tick,250);el.classList.add('run');bp.textContent='⏸'}
+    function stop(){clearInterval(iv);iv=null;el.classList.remove('run');bp.textContent='▶'}
+    function reset(s){stop();if(s)tot=s;left=tot;el.classList.remove('fin');draw()}
+    bp.onclick=function(){iv?stop():start()};
+    el.querySelector('[data-a=r]').onclick=function(){reset()};
+    el.querySelector('[data-a=m]').onclick=function(){left+=60;if(iv)end+=60000;el.classList.remove('fin');draw()};
+    draw();el._t={start:start,reset:reset};
+  }
+  [].forEach.call(document.querySelectorAll('.timer'),Timer);
+  /* sorteo de activismo */
+  var ACTS=['🌱 Ambiental','♀️ Feminismo','🏳️‍🌈 LGTBIQ+','✊🏾 Antirracismo'];
+  document.getElementById('btnSorteo').onclick=function(){
+    var r=document.getElementById('resSorteo'),n=0,fin=14+Math.floor(Math.random()*4),i=Math.floor(Math.random()*4);
+    (function go(){i=(i+1)%4;r.textContent=ACTS[i];if(++n<fin)setTimeout(go,60+n*14)})();
+  };
+  /* posta en común */
+  var gw=document.getElementById('grupos'),tp=document.getElementById('timerPorta');
+  gw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+    [].forEach.call(gw.children,function(x){if(x.classList.contains('agora')){x.classList.remove('agora');x.classList.add('feito')}});
+    b.classList.remove('feito');b.classList.add('agora');tp._t.reset(90);tp._t.start()});
+  function numG(){return gw.children.length}
+  document.getElementById('gMenos').onclick=function(){if(numG()<=2)return;var a=[].slice.call(gw.children).sort(function(x,y){return +y.textContent.slice(1)-+x.textContent.slice(1)});gw.removeChild(a[0]);window.dispatchEvent(new Event('resize'))};
+  document.getElementById('gMais').onclick=function(){if(numG()>=8)return;var mx=0;[].forEach.call(gw.children,function(x){mx=Math.max(mx,+x.textContent.slice(1))});var nb=document.createElement('button');nb.textContent='G'+(mx+1);gw.appendChild(nb);window.dispatchEvent(new Event('resize'))};
+  document.getElementById('btnOrde').onclick=function(){var a=[].slice.call(gw.children);for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}a.forEach(function(x){x.classList.remove('feito','agora');gw.appendChild(x)})};
+  show(0);
+})();
+</script>
+
+<a id="volverPanel" href="../../PROYECTOS_COMPETENCIALES/index.html" title="Volver ao panel de recursos" style="position:fixed;left:8px;bottom:8px;z-index:2147483647;font:600 13px/1 system-ui,Arial,sans-serif;padding:7px 10px;border-radius:999px;background:rgba(20,28,48,.72);color:#fff;text-decoration:none;opacity:.6;box-shadow:0 1px 4px rgba(0,0,0,.25)" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.6" onclick="var u=this.href,p=null;try{var m=u.split('?')[0].match(/([^\/]+)\/(index\.html)?$/);p=m&amp;&amp;localStorage.getItem('panel:'+m[1])}catch(e){}if(p)u=p;if((window.opener&amp;&amp;!window.opener.closed)||history.length===1){try{window.opener&amp;&amp;window.opener.focus();window.close()}catch(e){}setTimeout(function(){location.href=u},300);return false}if(p&amp;&amp;document.referrer&amp;&amp;document.referrer.split('#')[0]===p&amp;&amp;history.length&gt;1){history.back();return false}location.href=u;return false">⌂ Panel</a><style>@media print{#volverPanel{display:none!important}}</style>
+<style>#girar{position:fixed;inset:0;z-index:2147483000;background:#1d3557;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:5vw;padding:8vw;text-align:center;font:500 5vw/1.3 system-ui,Arial,sans-serif}#girar .movilico{font-size:20vw;display:inline-block;animation:girar-gira 2s ease-in-out infinite}@keyframes girar-gira{0%,25%{transform:rotate(0)}50%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}#girar b{color:#f4a261}#girar p{margin:0;max-width:none;text-align:center}#girar button{border:none;border-radius:10vw;padding:3.5vw 7vw;font:inherit;font-weight:800;cursor:pointer}#girar .si{background:#e76f51;color:#fff}#girar .no{background:transparent;color:#cfd8e3;text-decoration:underline;font-size:4vw;font-weight:500}@media (orientation:portrait) and (max-width:900px){body:not(.vertical-ok) #girar{display:flex}}</style><div id="girar"><div class="movilico">📱</div><p><b>Xira o móbil</b> para ver a presentación en horizontal.</p><button class="si" id="girar-si">Ver en horizontal</button><button class="no" id="girar-no">Seguir en vertical</button></div><script>(function(){var si=document.getElementById('girar-si'),no=document.getElementById('girar-no');si.onclick=async function(){try{await document.documentElement.requestFullscreen();}catch(e){}try{await screen.orientation.lock('landscape');}catch(e){document.querySelector('#girar p').innerHTML='O teu móbil non permite xirala só: <b>xírao coa man</b> (e quita o bloqueo de rotación se o tes activado).';}};no.onclick=function(){document.body.classList.add('vertical-ok');};})();</script>
+<!--irdiapo:inicio-->
+<style>
+#irdBtn{position:fixed;left:84px;bottom:8px;z-index:2147483600;font:600 13px/1 system-ui,Arial,sans-serif;padding:7px 11px;border-radius:999px;background:rgba(20,28,48,.72);color:#fff;border:none;cursor:pointer;opacity:.6;box-shadow:0 1px 4px rgba(0,0,0,.25);font-variant-numeric:tabular-nums;min-width:52px}
+#irdBtn:hover,#irdBtn.on{opacity:1}
+#irdOv{position:fixed;inset:0;z-index:2147483601;background:transparent;display:none}
+#irdOv.on{display:block}
+#irdBox{position:fixed;left:8px;bottom:44px;width:min(330px,calc(100vw - 16px));max-height:min(62vh,520px);display:flex;flex-direction:column;background:#fff;color:#1d2b36;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.35);font:500 14px/1.25 system-ui,Arial,sans-serif;overflow:hidden}
+#irdHead{display:flex;align-items:center;gap:6px;padding:10px 10px 8px 12px;border-bottom:1px solid #e4e7eb;flex:none}
+#irdHead label{font-weight:700;white-space:nowrap}
+#irdIn{width:4.2em;font:inherit;padding:5px 6px;border:2px solid #1d2b36;border-radius:8px;text-align:center}
+#irdGo{font:inherit;font-weight:700;border:none;border-radius:8px;padding:6px 11px;background:#2e9a4b;color:#fff;cursor:pointer}
+#irdX{margin-left:auto;flex:none;width:28px;height:28px;border-radius:50%;border:none;background:#1d2b36;color:#fff;font-size:14px;cursor:pointer;line-height:1}
+#irdGrid{overflow:auto;padding:6px;display:flex;flex-direction:column;gap:3px}
+#irdGrid button{display:flex;gap:8px;align-items:center;text-align:left;border:1.5px solid transparent;background:#f4f6f8;border-radius:8px;padding:5px 7px;cursor:pointer;font:inherit;color:#1d2b36;width:100%}
+#irdGrid button b{flex:none;min-width:1.9em;height:1.9em;border-radius:50%;background:#1d2b36;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.9em}
+#irdGrid button span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#irdGrid button.cur{border-color:#f2c230;background:#fdf4d6}
+#irdGrid button:hover{border-color:#2f7fb5;background:#eaf3fa}
+@media print{#irdBtn,#irdOv{display:none!important}}
+</style>
+<button id="irdBtn" type="button"><span id="irdLbl"></span></button>
+<div id="irdOv"><div id="irdBox" role="dialog"><div id="irdHead"><label for="irdIn" id="irdTxt"></label><input id="irdIn" type="number" min="1"><button id="irdGo" type="button"></button><button id="irdX" type="button">✕</button></div><div id="irdGrid"></div></div></div>
+<script>
+(function(){
+  var GL=/^gl/i.test(document.documentElement.lang||'');
+  var T=GL?{tip:'Ir a unha diapositiva',lab:'Diapositiva',go:'Ir',x:'Pechar',d:'Diapositiva '}:{tip:'Ir a una diapositiva',lab:'Diapositiva',go:'Ir',x:'Cerrar',d:'Diapositiva '};
+  var G=function(n){if(n.indexOf('__')===0)return window[n];try{return (0,eval)('typeof '+n+'!=="undefined"?'+n+':undefined')}catch(e){return undefined}};
+  var SEL='.slide, .diapo, [data-slide], #stage > section';
+  function domSlides(){
+    var all=[].slice.call(document.querySelectorAll(SEL)).filter(function(e){return !e.closest('#irdOv')});
+    return all.filter(function(e){var p=e.parentElement&&e.parentElement.closest(SEL);return !p&&!e.classList.contains('extra')});
+  }
+  function vis(e){var cb=/\b(on|active|activa|current|actual|visible|show)\b/.test(e.className)?1e9:0;var s=getComputedStyle(e);if(s.display==='none'||s.visibility==='hidden')return cb;var r=e.getBoundingClientRect();if(r.width<2||r.height<2)return 0;
+    var ix=Math.max(0,Math.min(r.right,innerWidth)-Math.max(r.left,0)),iy=Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0));
+    return ix*iy*(parseFloat(s.opacity)||0)+cb}
+  function arr(){var a=['slides','S','diapos','DIAPOSITIVAS','SLIDES'];for(var i=0;i<a.length;i++){var v=G(a[i]);if(Array.isArray(v)&&v.length>1)return v}return null}
+  function idxVar(){var a=['cur','actual','current','idx','index'];for(var i=0;i<a.length;i++){var v=G(a[i]);if(typeof v==='number')return v}return null}
+  function state(){
+    var d=domSlides();
+    if(d.length>1){var best=-1,bv=0;d.forEach(function(e,i){var v=vis(e);if(v>bv){bv=v;best=i}});return {n:d.length,i:best,els:d}}
+    var a=arr(),c=idxVar();if(a&&c!==null)return {n:a.length,i:c,list:a};
+    return null;
+  }
+  function title(st,i){
+    if(st.els){var e=st.els[i],h=e.querySelector('h1,h2,h3,.titulo,.title');var t='';if(h){var c=h.cloneNode(true);[].forEach.call(c.querySelectorAll('.tag,.num,.pax,.badge,.chip,.pill'),function(x){x.remove()});[].forEach.call(c.querySelectorAll('br'),function(x){x.replaceWith(' ')});t=c.textContent;if(t.trim().length<3)t=h.textContent}else t=e.textContent||'';return t.replace(/\s+/g,' ').trim().slice(0,80)}
+    var o=st.list[i];if(o&&typeof o==='object'){var t2=o.title||o.t||o.titulo||o.tit||o.h||o.word||o.palabra;if(typeof t2==='string')return t2.replace(/<[^>]+>/g,'').slice(0,80)}
+    return '';
+  }
+  function key(k,c){var ev=new KeyboardEvent('keydown',{key:k,code:k,keyCode:c,which:c,bubbles:true,cancelable:true});document.body.dispatchEvent(ev)}
+  var busy=false;
+  function goTo(t){
+    var st=state();if(!st||busy)return;t=Math.max(0,Math.min(st.n-1,t));
+    var fs=['__go','__mostrar','__show','__goTo','__ir','goTo','go','ir','show','mostrar','irA','goToSlide','showSlide'];for(var k=0;k<fs.length;k++){var fn=G(fs[k]);if(typeof fn==='function'&&fn.length<=2){try{fn(t)}catch(e){}var s1=state();if(s1&&s1.i===t){upd();return}}}
+    busy=true;
+    var t0=Date.now(),stuck=0,last=st.i,wait=0;
+    (function loop(){
+      var s=state();if(!s||s.i===t||Date.now()-t0>15000){busy=false;upd();return}
+      if(s.i<0&&++wait<12){setTimeout(loop,60);return}
+      if(s.i===last)stuck++;else{stuck=0;last=s.i}
+      if(stuck===4){var fs2=['goTo','go','ir','show','mostrar'];for(var k=0;k<fs2.length;k++){var f2=G(fs2[k]);if(typeof f2==='function'){try{f2(t)}catch(e){}var s4=state();if(s4&&s4.i===t){busy=false;upd();return}}}}
+      var n=0;while(n<80){var s2=state();if(!s2||s2.i===t||(s2.i<0&&wait<12))break;if(s2.i<t)key('ArrowRight',39);else key('ArrowLeft',37);n++;var s3=state();if(s3&&s3.i===s2.i&&n>40)break}
+      setTimeout(loop,stuck>2?250:30);
+    })();
+  }
+  var ov=document.getElementById('irdOv'),box=document.getElementById('irdBox'),grid=document.getElementById('irdGrid'),inp=document.getElementById('irdIn'),lbl=document.getElementById('irdLbl'),btn=document.getElementById('irdBtn');
+  btn.title=T.tip;document.getElementById('irdTxt').textContent=T.lab;document.getElementById('irdGo').textContent=T.go;document.getElementById('irdX').setAttribute('aria-label',T.x);document.getElementById('irdX').title=T.x;
+  function upd(){var st=state();if(!st){btn.style.display='none';return}btn.style.display='';var t=(st.i+1)+' / '+st.n;if(lbl.textContent!==t)lbl.textContent=t}
+  function place(){var r=btn.getBoundingClientRect();var l=Math.max(8,Math.min(r.left,innerWidth-box.offsetWidth-8));box.style.left=l+'px';box.style.bottom=Math.max(8,innerHeight-r.top+6)+'px'}
+  function open(){var st=state();if(!st)return;grid.innerHTML='';var cur=null;
+    for(var i=0;i<st.n;i++){(function(i){var b=document.createElement('button');b.type='button';if(i===st.i){b.className='cur';cur=b}b.innerHTML='<b>'+(i+1)+'</b><span></span>';var tt=title(st,i)||T.d+(i+1);b.querySelector('span').textContent=tt;b.title=(i+1)+'. '+tt;b.onclick=function(){close();setTimeout(function(){goTo(i)},30)};grid.appendChild(b)})(i)}
+    inp.max=st.n;inp.value='';ov.classList.add('on');btn.classList.add('on');place();if(cur)cur.scrollIntoView({block:'center'});setTimeout(function(){inp.focus()},50);}
+  function close(){ov.classList.remove('on');btn.classList.remove('on')}
+  btn.onclick=function(e){e.stopPropagation();if(ov.classList.contains('on'))close();else open()};
+  document.getElementById('irdX').onclick=close;
+  ov.addEventListener('click',function(e){if(e.target===ov)close()});
+  function goIn(){var v=parseInt(inp.value,10);if(v>0){close();setTimeout(function(){goTo(v-1)},30)}}
+  document.getElementById('irdGo').onclick=goIn;
+  window.addEventListener('keydown',function(e){if(!ov.classList.contains('on'))return;e.stopImmediatePropagation();if(e.key==='Escape')close();if(e.key==='Enter'&&e.target===inp)goIn()},true);
+  window.addEventListener('resize',function(){if(ov.classList.contains('on'))place()});
+  ['click','touchstart','touchend','mousedown','pointerdown','wheel'].forEach(function(t){ov.addEventListener(t,function(e){e.stopPropagation()},{passive:t==='wheel'||t==='touchstart'})});
+  btn.addEventListener('touchstart',function(e){e.stopPropagation()},{passive:true});btn.addEventListener('touchend',function(e){e.stopPropagation()});
+  window.irADiapositiva=function(n){goTo(n-1)};
+  setInterval(upd,400);setTimeout(upd,300);
+})();
+</script>
+<!--irdiapo:fin-->
+
+<!--candado:inicio--><!--cifrar:div.sol--><script>window.CANDADO=Object.assign({id:"PROYECTOS_COMPETENCIALES/PROYECTO_ACTIVISMO/presentacion_o_mundo_que_queremos.html"},{ocultar:'[data-ver], .sol'});</script><script type="application/json" id="cdDatos">{"i": "4GugRRIsra/HgHoD", "n": 150000, "c": "kwSVGvKs1Avtiu+QqIDz8cNYBP4z/qDHuYdZ433yF7Fxi7v5C3jSceRspWPvmVhGEBoy+ONubsq+gdKvWAyVb2wQaJwMErJzdKcVvDlz0JGrekYs+YGlJmK9C46vNr33Bv61eWB53FEfIou/LrdnKC/Yb6V4x1v9PswuPrftFuuf4RdMbWI/xJt8i7YAr2yl1hYOh17TJjXn8ksHow1WsoXgQykikHV6yzcrJG9Mj4vPk0Ew02SEtm0fxTmflyBEL6fvaGmkok9vi/oYPWVPAx7n7UW8VhIxWAF22sib+YQg+v+Rabnr030LboVYjC66fzULFntEh5BPbriV4ix1QtoFW0NEFEDyR4sIlYYBTN3g7ZXPIjUjzN4stLkv4Mp5G0QZrw11/ZBMInc5RslWXGrTX1Cz+LQBYiia/1HKrv/IS0rgK8ao0xyAfBProgLwXDwWnlx6gh6rO4ZIU2ihLk0B5+pud3sZkmaRxuN6dZkAmm/UgGZkq9D3eTbCrZRMlmEP2FDH1yOphYVdcTFPJrVa2OGE1mITWNCLFEWYzvrnId/I/JtnIUaE3vs9H+L1bjRAVxg19qgOFLa7ovXTLvDOzi/MS1U8YoWzq4NABWORf9Mp3shrdG9HU6i16oTu3dcA7mfJ0YqUVRWlaifkQzmfkSeKcElNDxKpN+S9Sp36Qq1nxIi3GBsvRv7tieRCo8LYuWMO07T9htShGvmzDHqg2TcjzI6+C4RWIrg/+RlA6WvrPt1Vgh6hrrljTUYT1a1B5cIgVQHrZcFQ1a+B4hX3uq6sp4MLg+GJIafWWZm6Sw+e/1L9HnuZE2yKKrm5XFlmiSJP6nEZ5ev84zRlJvGQ5whsMCuPglSuvOZ4kE+hMLxVqmYR8vz9EQRIihkPa20HNkOZdin+uMPW1TuGx1rD0IYHcjyu2H38jus1YayFy4H1864m4C5nGnKFP3sxPCC9y+s7R7eN1zcuDIB2DkPJ6jxAf+p4Hx/OZ8+yK/EdXk6O7kfhK5bgAIYzzpu5mWymV8VRPy+o1drOoiGH/4q63ZeQLvqqeeQE4y+L3gagfMVBYmaupf78XRF2UyUoQZoVpAAv7CxCCSwyggP0OzgMkkN0Lv815r1V/beNRzunEacd/5d2bPfFzDd0nfL47zLrFqs7241bvoyMNN91IuTFT1lk9Klxdalv6cPBBCbjh3zxgIGrmHd5Y9kQhtnRjeuM93xwWThZsRuUaPcd2TVbHT4VA7XWqCcmrSq4bRz+y36EOVzlnPa3zFb5IJSf+8xY5t7NQKc3w1yupSsQaRmJ86vbiRnHz2NkeDkzksOOZ2P2x2Squojqaqe9dw0Xf1bmwa+LodHv+Bq5Srwynbj60PzjkGohjR/iuB/XorOzWw7aJfcPaQuO13VbXT1OvIC8ZqJQqH/6Z8L1+3fC82ER4VYWzVkrdRRuKPe6iNzMEd9mfpuPlrfwA31sPfyQRQtG39RIwEB43Ht92DyI3YpvwpNh7Abbh+Ef2oNJKiSwETdxCcuArdVWZJ9fe0rteE1a6l6qW3uiXTP90BFkGJIBVqoQxCbYUfAxyRidrgkyCCNdHekAX5R0T+o65O39PDCdfb/jzeH4HFsnPRjhyptlhvqo1baE/n4QMDr8HjizBiDp8R9w/asS/w2qkTVJBexp0jA6mOM7x7NZ3uQnvm0+D0WmH/m0A+z+xPVEiUDj0GEidy51dux1mv3YrCCCWurOrr5i9O3GC2fDePu2MaZraSNdJjgYqZaoV5LOYanrMlfA5Ly9QWqhfYb9e4WrU6zosHgOXbKKr+nDfBoiFRIq+HeCsfW0ofNirDY+YFTWNIcwd7XMczpd7Ygs+PeICukGgWJnr290J9TKya546C7mwClfFDcK/JlneS1OSTqqjeChd+EB9hgt3gwySDO+Z4UsnWGQSqnJnSvu2JWoDGKRM9D7tfsyUPVFrzVR6yLF9zTBlDLXwPl5dMTEWRqxMIhl2fJokn2iZ1G4cIe3rtgKvLTY5u1xxqQP0QUJRbJn18Fu0prY3C9zWQqOSnn2RJw6vaCJcgFgxdWD2E2QDVVYv97MB87VOGBvS/2e5tdj/K90rExopyH9ZIPgzA6LZusHmRUj7MEicx2cXRkvAZG5Asod47WZfpKEmlT7UhH/ZrM20vmcySnhADTntMMPx/bO1EKBR5BdEyMgNwmoEx59DGD+w96maXDYmWyagpC/v265cEWB6SdTnUsSAG2q5eJXWI7TgPWlS+DPzMGOnn0mXOlIXwy8HvfiuPiU/BapxmaSWrr6u0dOufFkxcNACqgOyqhdY0ufDIQoGEqfbUagFyLpSTX6MQfUMdkgIBGVw8tQFqzEtlY8vkgIaxCbKfpgO2uX+hDMkDGMuX151ohE8x7UYEWasiF/+th6runEcCKeOTetZOf08FQaeQbIS5kDNa1p5TjCFNEOb6FcmgDCKVu2rWd5Ir9CvEppU5WTSFdK05wPHfWREsxuX20uj4PNd8GPRxIgZ8ridJKZjT82GjiRtmshaZi0mXEFZjLOq3NfZK06hKxsgbD57ZnsdGNPscyaq7WCZHz9cFW9qAnv2/04ZpDrr6qcbgA4X2KqxahguimD+dQprR+pimoWqX0Dzk7S+rfSX2aXJGX9qaFEY/cUneeHv4/NyX51pXW8lI7BEENe6GQs1mKoYKYEc0jJDXUNm5+Cy9fRuG1waY2agBZsAvO9JAIv7ySAAuvZxh/PwiK0NrJlCXgNESJCwdV652uKZOJt61zbK5PRB4jWjhvPw+AQzW558OZbGHyWYfHWoELNPN5pmLtoc6rOqoODDkU5lAaTzhCGN1FNVwvTIlBKaQfw7bToApQFpuqi1HNmZ60qxFM0pJ/v2WTu0RzCairMMdWHHDhyBkvHK9YmAyA2gBf7wnHTTZVZ+P2cAcm7jbVEWJCSZOxV0kVavFzDOel5DDgJu0PW6U8SpHbJMOZMOtaQfa5qRCeF+b4Sf2P0t6GWuJ2lB68XCCDYEdGXNH/Qjk6PogzYNoMRAr+ZOw1jJESMs9PJJf+BbX40m365Zx3LsMmY6Dh/dPsdR1oIJqpfcLze9f1CHKXfyDO40RCXAST7chKXAM262tdpUvHBjrHVJbBLSGP69USaAeBBvW5w8Q3Vc+PgHQAHWCPfxuJEioUjFqQ0oMWOcPsEVbH3JUUGahYvg4syw6MJV49qOelpVVLHfVKPHAYd1yPkwRUdBNwQ0HMTdVzQ7zq1YydKPyB6T7RVfvboIpHZ/2whaCg/jSq5p/7MI7C/dl6pP94g72wiLiZJqIHv2b8IGYELkw1mlKsIlLB/FJkYYbl5Kmwtb6dv4QT+GUKR25HmWotDliQTzgxoFZ06McBSIhQ1mmGI0HSUhceB5v4qxcgd2VP/vLbUnJ3U+vcnMqNGlvIjs5NedvF4Cem1OKMS026aV2oOdoX1X9Iaf4tnVQbIPoMO0s06yWP19xSBSKdvV3j5IZBt8YS7NRVELcaeNtBM0Yami2nu/CWLurOqhg62LD15h25kLghpYUKcaYdqh4SrhN2gu/7dKdn5ZqWn43lxcGI7K227z4IDeksGXRBv1Q/6uyt99YcqRiCsqRovD1WB6weybPI4Bzbh5PoePetvNc4BrmSm3fgBkiwx9c2RkB3uSrx1C83NPRdUWwK95/3Jqti10Y9Do6zbh1ZqUTBhEFX6H4L4AES4Z5kq74wpQfblioLWr9dSgbzoNloeo+jrY5qc8xiNR2y9zBFmXDINTPclejwACOCa+OxLg1X4/fYgPtk30rXXCff/XXZDFcVosl+4Spj8fBGRSvq6l9zEQWlAeIB0i7ZZMMOGzbsiaixQaVuW6KR9OritCtEAIK3G7/lcAhsKDYJ+f6KVqfqkTJpn7SCnKyIpCt82ALfqLXs29mMzcS1fz3VdNpN3+tY/wJSU/lA8gTEjTk3C6362qaVSMCUHwbpb+5D9ld7lPloAZRb9oQSJQ+ECQFk3EaacpSdOFf2N8/p36hF5ofNfwgEltwR8UB9z6/PchjcV/OsCluWCio3akAZpOBHBV76fcPECIDZPx6cQNslo0O5BZKBTDa0CPiJNFhJ+NpMfplMvIY4byQv+pW+pLgYzcr/zswuaBEd9Xt70OGhNcDTmAp5gPOIWYjIlA8fIaoXhh5iPM5dnsNnlsvijAcxlEJFyQtLamI4uMa7v6MjzJ7QLRcMOnpOLkqDHLGxJLuvqeoMJ/sfN3Efde0CJM72fDDX2bImQkBmRJ1gOO+RNyBZho0W7n1r4702jwryJ9C0yKOfSMpC5yytmGE7Ce4sVF/J65Toou9FEuZqdXtgWuNEcmRwhXe73H6drXbQ6rIV4lFE/sKTE4tHIOaAqbgIFm73zsBth9F6wMAKbITacczzaX8ra3padmZh+uj+KIkDB69l/6//PzJPzmOC8P1D6y7uHwvzVGM09nGyezmibXF4UlIvaR4HpelFvgE+cL2PClIE3ItrddiC3lnO6fFBMVcqvQdkZ3NFPAuC6lvELS/NaeT5K8iLrtdWgCtzSUAWoZ2QS1aN3f2PF7HeIQ1Km5wH6tMf2g/ywA0o8aFlY5/3YGoT0MQa6hdi4S+T4AE8hX3at8k/BHNYHHVwnUJrHr7VGjE39R+wI8OKPdweIXSc8uxR72fVLrVVCtZjyHeSGa8ZEZvUIqZ0GKkGCXCUvxPNzOhLeBtvWqNyDZ1LBeGUn8SLjfBdl4Jo4hmrIw+yWYmGvkmWCFjdcoIg3e5ZNXuhwd0uFuQqZDEd2ukByqGIbRV09gC7LgdzDImANofer3xQUYapOfmOXCp6xsV7ruPRgbG7UvnaQPXbZY1xe4u20xUBXlV5aBqJZfvUGy8OP2TnfIdUvuTawqo0c8ZgxE9Qdh7XVGCoeLHpcu1kzJG5QlxfOZ1wcBtnIITddfXi5vFwIKELCHE/NRuhsoBD1i2bu2mRDDvIgJGUM6SzTwCBihgpd93Ue5dc1WT3MLvVNsvTtvmelevQpjgQEwWezOwNnDWzcE8LJ+0iNX3ooc7B5tYM9A7pRSwYENysz5hYYoohFC6MbEOAlk+cfnjG0DRD4tjRrJL4C7petlf27V4KokKEG05l06yYv6OF4B5dNgi5pNO2dye0iBSGVpiiIhagHvcf59vrVTrTCeks7VmVSvX9bODWZzetPYPbqkM8+7L0KKm0FG5oFzwCc08AsX4F+8l9Ofi2B5IdFet2L7NdLEi0NI0jrOwK1gAJtoHKxOA9m+RfuN1X1zXzv5/vHbY8K5AFFnnUKbabtvk85fxn/YAGy90g7jeZdU1k2N7d15RFEr/y222PIxxLVa1Nhe0Di8vABO477Demr6TQDYmU91lkO1Xq2EQjhbn39VxjMUaaLZSJSkEnArUn9PRtxHqh20JQcYl4226/S0dooXQg4AfBOrE9d7XdU45mE50MoppFeFgcL3DJ5vf8AF6CKn/XEm9jIc6bcL7xudGd4ksV0U1iPnYeuemYw6DbLfLazV7rwOnqph9hvY6MYRl5X2PFoe7ukTDTP84DbkqEXFX8pzh9SUGC3pUzi39iseVdEsjUBVCEfQx1cAITqxIzhEnebUK/mfB3roZtjv6mArgWLRMp5yQUNxlMYYLkDJuN4I+Kofl2NxfRo9VYHJ9rYdR9eJEIzZKaEm+9klB64ABq894y6c0lNurgBWXvauj2FfX3DQaR44fJsKVSbLBfFFSkSk5owONP+lWy+B/gsSjJcYOJMQY6m6lWJBnu3kcYYrn8a7mHxDtWybC0l/DRdl9uPXlLus3xvXrpNnBMQw3yYItXgC8xdjG8u6HCzobkIISoigOjrq1huTHub2EVEzXKUFRYEvdVmuGoeuR6qupB54gSJV74Qar9KcUPAQg5UP5VyxVc8ZDhtcJuuN+eJNhCKAOMc1CocV724Otrfp3MVKOnK0IQfom+URAUEDv+yAKvIn/ssfnyBk++TL4ddc2OjZeYrd8g+IGwTF72LyhKSoiBh78k1YWcmwqLbX4z43Y90y+mzE1d/Wakt158bGg6JWf/Ed4Ggp81iPYftWnar90St6jyIWqWYyN5bXa45F6zkQng0LjognyH8m0hbPzvbtWXBBFNPsw7hrJTDWiCJtI0eYClHR+DhNYRJBnQvHzlcc+Ey88RUDCqWAa/t0X0sUhrM84VE2x4qklgApaZot8h+3V6arCItnt8Tzv7VDxGvucN0p2WTbQVuWAfT9KKfkDqtT9zzMHZ+HuRrcyQKTEaQapSdptvZ6AP4qn0uzyxtELEDbVfaY5VUGhMpUCn+0gksnZmRAa6LYObCoz/u5RTG+aX/fj6R5i+xXjQ3MmqEz1bXybmPOZ8OtKOePTc+oxGl3TT53DKWNJTVaG5sPRqNFsY14cs3p8uBs9qXqV40/lFQskyP9qKUfBQQr+85to/34naDIh36aHZCGu6AF/01h7OGqnncc/e5XiXuKvqfzMktYpAGp/SUSn7aFx6t0PGbssr5t7XZKdxz5lppD3MGsSw88N/dkxZZ7AjvH64uf9LhzRNtcEFOMepT3JTv1Ay6GABEV1zIrqdoQ269J7C3ezaO+0qSzTMyUR6qjDIc47m5fn3nWHEUAHnL2yGss/9NKVs6wqQBZvddQNZokG12jTRWbUDRW3mJ3sxDlZqNvBx0cry0kcqjF8OYnR2w1qj5nXUcZlmJ+abEfXeccbjlJ2AyTWOe7gy83yhCqHgO2Qw0FqHqY7VypSyRS6554BkOHdEtSjd1/4lfhA+upUvKz3beg9Ux6Lw1UDbCPiQX4TyQD81LeOPzyABDNvGZIxLZJ0FyRw0Jcr39QYAd66O/NS3fC3k7NjsBV14EpYC5ZthvFoOmyJ5nBD4ZrEyxe/XwssM954jNAl5GXeZZDHwb+94jlVyQJGyzv/FVl9zZVd9g4GlmHeABnD+mwiLWPflIR5U3vxfQ/izrMEPGhEVfphi5TPX65vHQ0w75yMDwYDSHiPxy39sFvHNz2WrARy+QcJBYjzLTiZ8bqUZ2dkv/sUHN+DBdLYAjEuRHbfIpAF9NooXtXcwwLpIPj2P8fnmOgVmyR6zQ0LTuDoqRoP54A0YsVpmupqFsdCiiSSCl5m9l8FwZ/4xIrRqKzY7pkr5LPFTupLfLa0H6NBcgTYanNUA6vu/nRLjGM275uFK6PdysFMtUwlKakK33tMt+UoWnwJ2KoXTX/RnAESWm12LGSWJBFdGHcvJz0RHGeKBry8k3RIzCVALshymhElsj9BGjTN7f5OUeIfM585XqjDxZfnqappinN2vmT2cniNUyXfuxZBRKm0l47so8h0hiZz62QPdc9phAIe5w8S1Sxq8pjiV+p2a8+ZJZKOkPWPjw1WgHVxzEmiX483jJ0hfz9oEI8OEfDBrPZyozxT+4QTi6RtbxH3OU/7kk1aa/5pIADSdpB2lzCcn2iGzQCQzVvls5ALQNZZXPY3qzDgiJpRtM78BrJjQE3PYJiMUnGWTodWAi4f/pFXmpO8gi3AvpHg0O7Otvs1TWM5m+FlI8Hzq6te5bloJ3ih5Fkf7hYOcLb0zJ1uSkYuXxMFR7IEcqfCHzvP3g8nyiuhIotEh7IanD25OAe91Hl43cBD0CzF4GBDyy2hFsNdLH7vPlOhL/Ytsnqvl+AqkhNWGTumKXOHEgAHV4qABHm8Xs+UZoMTlbdaCp7B+wtAY3oA7kpGh3xhVd8JYvcT7NANAqbZjngcCi8P+gTjab7oXwQl4M7T67Kulxx+2LCYFvvEf9sQYNAvqL9L15f7e9z67zyN/aN22T/wZ9yW6WlJOeHGFUILkLeBn34j6hs5dHx0SSKg6RocQUfTRIOPbw2+zIC/X3HWlJjtf9pcSPlWqiXySDM0yUWtoUGUhK2pfFpRhotNXfzTz3JroLfcb0dmYDm4CBUIqoIJXrM7ZYXtjCgybKdhingpnqurzFVWhAQcuU0Tfg4Cho9XkTQ5g4pChCxw5UBn5YB9591sAJTyCYH++rtwT4RfaG3N39VeJzRUGHSqUAx8l1tLJ6aXkWMogxaBBLB/+Wk2FXJx13DMekbwARyZeubJodQleMGXRgAxZn5FzlKVgfMzfEXMLjyho5O8E0OyIWjzxnMBdOILoY6A+gpVn3D8jmdOR4IPfU1x7Eq/EdTRG7wJ1j7blQBRufX0DM5tgjMOdfDrf+KNJnvXDG94oOCoE="}</script>
+<!--candadoblq:inicio-->
+<style>
+#cdBtn{position:fixed;right:8px;bottom:8px;z-index:2147483600;width:30px;height:30px;padding:0;border:none;border-radius:50%;background:transparent;font-size:15px;line-height:30px;text-align:center;cursor:pointer;opacity:.25;transition:opacity .2s,background .2s}
+#cdBtn:hover{opacity:.9}
+#cdBtn.on{opacity:1;background:#2e7d32;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+#cdBtn.lib{opacity:.25;background:transparent;box-shadow:none}
+#cdBtn.lib:hover{opacity:.9}
+#cdLibBtn{position:fixed;right:44px;bottom:8px;z-index:2147483600;height:30px;padding:0 10px;border:none;border-radius:999px;background:#1d4f91;color:#fff;font:600 12px/30px system-ui,Arial,sans-serif;cursor:pointer;opacity:.85;box-shadow:0 2px 8px rgba(0,0,0,.25);display:none;white-space:nowrap}
+#cdLibBtn:hover{opacity:1}
+#cdLibBtn.on{display:block}
+#cdPop,#cdLibPop{position:fixed;right:8px;bottom:44px;z-index:2147483601;display:none;background:#fff;color:#222;border:1px solid #c9c9c9;border-radius:10px;padding:8px 10px;box-shadow:0 6px 20px rgba(0,0,0,.25);font:14px/1.3 system-ui,Arial,sans-serif;text-align:left}
+#cdPop.on,#cdLibPop.on{display:block}
+#cdLibPop{max-width:min(300px,calc(100vw - 16px))}
+#cdLibPop p{margin:0 0 8px}
+#cdPop label{display:block;font-weight:700;margin-bottom:5px}
+#cdPop .f,#cdLibPop .f{display:flex;gap:4px;align-items:center}
+#cdIn{width:8.5em;font:inherit;padding:5px 7px;border:1px solid #999;border-radius:6px;color:#222;background:#fff}
+#cdOjo,#cdOk,#cdLibSi,#cdLibNo{font:inherit;border:1px solid #999;background:#fff;color:#222;border-radius:6px;padding:5px 8px;cursor:pointer;line-height:1.1}
+#cdOk,#cdLibSi{background:#2e7d32;border-color:#2e7d32;color:#fff;font-weight:700}
+#cdLibSi.oc{background:#b00020;border-color:#b00020}
+#cdMsg,#cdLibMsg{color:#b00020;min-height:1em;font-size:12px;margin-top:4px}
+#cdLibMsg.ok{color:#2e7d32}
+#cdAviso{position:fixed;right:8px;bottom:46px;z-index:2147483602;background:#2e7d32;color:#fff;font:600 13px/1 system-ui,Arial,sans-serif;padding:8px 12px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;pointer-events:none}
+#cdAviso.on{opacity:1;transform:none}
+[data-cd]:empty{display:none!important}
+@media print{#cdBtn,#cdPop,#cdAviso,#cdLibBtn,#cdLibPop{display:none!important}}
+</style>
+<button id="cdBtn" type="button">🔒</button>
+<button id="cdLibBtn" type="button"></button>
+<div id="cdPop" role="dialog"><label for="cdIn" id="cdLab"></label><div class="f"><input id="cdIn" type="password" autocomplete="off"><button id="cdOjo" type="button">👁</button><button id="cdOk" type="button"></button></div><div id="cdMsg"></div></div>
+<div id="cdLibPop" role="dialog"><p id="cdLibTxt"></p><div class="f"><button id="cdLibSi" type="button"></button><button id="cdLibNo" type="button"></button></div><div id="cdLibMsg"></div></div>
+<div id="cdAviso"></div>
+<script>
+(function(){
+  var C=window.CANDADO||{},GL=/^gl/i.test(document.documentElement.lang||'');
+  var T=GL?{lab:'Código do profesor',ok:'Abrir',err:'Código incorrecto',av:'Solucións desbloqueadas',t1:'Solucións (profesor)',t2:'Volver bloquear',ojo:'Mostrar ou ocultar',
+             lib:'🌐 Liberar para todos',oc:'🌐 Ocultar para todos',qlib:'Liberar as solucións deste recurso para todo o alumnado?',qoc:'Volver ocultar as solucións ao alumnado?',si:'Liberar',sio:'Ocultar',no:'Cancelar',env:'Enviando…',hecho:'✔ Feito. O alumnado verao nuns minutos.',fallo:'Non se puido: '}
+           :{lab:'Código del profesor',ok:'Abrir',err:'Código incorrecto',av:'Soluciones desbloqueadas',t1:'Soluciones (profesor)',t2:'Volver a bloquear',ojo:'Mostrar u ocultar',
+             lib:'🌐 Liberar para todos',oc:'🌐 Ocultar para todos',qlib:'¿Liberar las soluciones de este recurso para todo el alumnado?',qoc:'¿Volver a ocultar las soluciones al alumnado?',si:'Liberar',sio:'Ocultar',no:'Cancelar',env:'Enviando…',hecho:'✔ Hecho. El alumnado lo verá en unos minutos.',fallo:'No se ha podido: '};
+  var $=function(i){return document.getElementById(i)};
+  var B=document.body,btn=$('cdBtn'),pop=$('cdPop'),inp=$('cdIn'),msg=$('cdMsg'),av=$('cdAviso'),lb=$('cdLibBtn'),lp=$('cdLibPop'),lm=$('cdLibMsg');
+  $('cdLab').textContent=T.lab;$('cdOk').textContent=T.ok;$('cdOjo').title=T.ojo;$('cdLibNo').textContent=T.no;
+  if(C.ocultar){var st=document.createElement('style');st.textContent=C.ocultar.split(',').map(function(s){return 'body:not(.cd-abierto) '+s.trim()}).join(',')+'{display:none!important}'+(C.invisible?C.invisible.split(',').map(function(s){return 'body:not(.cd-abierto) '+s.trim()}).join(',')+'{visibility:hidden!important}':'');document.head.appendChild(st)}
+  if(C.css){var s2=document.createElement('style');s2.textContent=C.css;document.head.appendChild(s2)}
+  var D=null;try{var dj=$('cdDatos');if(dj)D=JSON.parse(dj.textContent)}catch(e){}
+  var N=(D&&D.n)||150000,TE=new TextEncoder(),b64=function(x){return Uint8Array.from(atob(x),function(c){return c.charCodeAt(0)})};
+  function derivar(code,exp){return crypto.subtle.importKey('raw',TE.encode(code),'PBKDF2',false,['deriveKey']).then(function(km){return crypto.subtle.deriveKey({name:'PBKDF2',salt:TE.encode('recursos-aula:'+C.id),iterations:N,hash:'SHA-256'},km,{name:'AES-GCM',length:256},!!exp,['decrypt'])})}
+  function opn(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:b64(D.i)},k,b64(D.c)).then(function(p){return JSON.parse(new TextDecoder().decode(p))})}
+  function porClave(raw){return crypto.subtle.importKey('raw',b64(raw),'AES-GCM',false,['decrypt']).then(opn)}
+  function claveB64(code){return derivar(code,true).then(function(k){return crypto.subtle.exportKey('raw',k)}).then(function(r){return btoa(String.fromCharCode.apply(null,new Uint8Array(r)))})}
+  var abierto=false,lib=false,prof=null,SOL=null,URL_LIB=null;
+  function poner(arr){SOL=arr;[].forEach.call(document.querySelectorAll('[data-cd]'),function(e){var k=+e.getAttribute('data-cd');if(arr&&arr[k]!=null)e.innerHTML=arr[k]});[].forEach.call(document.querySelectorAll('[data-cda]'),function(e){var v=e.getAttribute('data-cda').split(':');if(arr&&arr[+v[0]]!=null)e.setAttribute(v[1],arr[+v[0]])})}
+  function quitar(){[].forEach.call(document.querySelectorAll('[data-cd]'),function(e){e.innerHTML=''});[].forEach.call(document.querySelectorAll('[data-cda]'),function(e){e.removeAttribute(e.getAttribute('data-cda').split(':')[1])})}
+  function pinta(){btn.textContent=abierto?'🔓':'🔒';btn.classList.toggle('on',abierto&&!lib);btn.classList.toggle('lib',lib);btn.title=lib?T.t1:(abierto?T.t2:T.t1);
+    lb.textContent=lib?T.oc:T.lib;lb.classList.toggle('on',!!(prof&&URL_LIB))}
+  function estado(a,aviso){abierto=a;B.classList.toggle('cd-abierto',a);pinta();
+    if(aviso){av.textContent='🔓 '+T.av;av.classList.add('on');clearTimeout(av._t);av._t=setTimeout(function(){av.classList.remove('on')},2200)}
+    try{if(typeof C.alCambiar==='function')C.alCambiar(a)}catch(e){}}
+  function comprobar(code){
+    if(typeof C.abrir==='function')return Promise.resolve(C.abrir(code));
+    if(D)return derivar(code).then(opn).then(poner);
+    return Promise.reject(new Error('sin datos'));
+  }
+  function abrir(code,aviso){return comprobar(code).then(function(){prof=code;try{sessionStorage.setItem('cd:'+C.id,code)}catch(e){}estado(true,aviso&&!lib)})}
+  function cerrar(){try{sessionStorage.removeItem('cd:'+C.id)}catch(e){}prof=null;cerrarLib();if(typeof C.cerrar==='function'){try{C.cerrar()}catch(e){}}else quitar();estado(false)}
+  function cerrarPop(){pop.classList.remove('on');inp.value='';inp.type='password';msg.textContent=''}
+  function cerrarLib(){lp.classList.remove('on');lm.textContent='';lm.className=''}
+  function intentar(){var v=inp.value.trim();if(!v)return;msg.textContent='…';abrir(v,true).then(cerrarPop,function(){msg.textContent=T.err;inp.select()})}
+  btn.onclick=function(e){e.stopPropagation();cerrarLib();
+    if(lib&&prof)return;
+    if(abierto&&!lib){cerrar();return}
+    if(pop.classList.toggle('on')){msg.textContent='';setTimeout(function(){inp.focus()},30)}};
+  lb.onclick=function(e){e.stopPropagation();cerrarPop();av.classList.remove('on');if(lp.classList.toggle('on')){$('cdLibTxt').textContent=lib?T.qoc:T.qlib;var si=$('cdLibSi');si.textContent=lib?T.sio:T.si;si.classList.toggle('oc',lib);si.disabled=false;lm.textContent='';lm.className=''}};
+  $('cdLibNo').onclick=cerrarLib;
+  $('cdLibSi').onclick=function(){
+    var si=this,acc=lib?'ocultar':'liberar';si.disabled=true;lm.className='';lm.textContent=T.env;
+    (acc==='liberar'?claveB64(prof):Promise.resolve('')).then(function(k){
+      return fetch(URL_LIB,{method:'POST',body:JSON.stringify({accion:acc,id:C.id,clave:k,codigo:prof})}).then(function(r){return r.json()});
+    }).then(function(r){
+      if(!r||!r.ok)throw new Error(r&&r.error||'?');
+      lib=(acc==='liberar');lm.className='ok';lm.textContent=T.hecho;pinta();setTimeout(cerrarLib,3500);
+    }).catch(function(err){si.disabled=false;lm.className='';lm.textContent=T.fallo+(err&&err.message||err)});
+  };
+  $('cdOk').onclick=intentar;
+  $('cdOjo').onclick=function(){inp.type=inp.type==='password'?'text':'password';inp.focus()};
+  inp.addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Enter')intentar();if(e.key==='Escape')cerrarPop()});
+  ['keyup','keypress'].forEach(function(t){inp.addEventListener(t,function(e){e.stopPropagation()})});
+  document.addEventListener('click',function(e){if(!e.target.closest('#cdPop,#cdBtn,#cdLibPop,#cdLibBtn')){if(pop.classList.contains('on'))cerrarPop();if(lp.classList.contains('on'))cerrarLib()}},true);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lp.classList.contains('on'))cerrarLib()});
+  [pop,btn,lb,lp].forEach(function(el){['click','mousedown','pointerdown','touchstart','touchend'].forEach(function(t){el.addEventListener(t,function(e){e.stopPropagation()},{passive:t.indexOf('touch')===0})})});
+  window.Candado={abierto:function(){return abierto},liberado:function(){return lib},soluciones:function(){return SOL}};
+  /* sesión: si el profesor ya lo abrió en esta pestaña */
+  try{var sp=sessionStorage.getItem('cd:'+C.id);if(sp)abrir(sp,false).catch(function(){})}catch(e){}
+  /* configuración común y soluciones liberadas para todos (GitHub) */
+  if(C.id){
+    var BASE='https://ferramentas-osval.github.io/recursos-aula/assets/';
+    fetch(BASE+'candado_config.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.liberar_url){URL_LIB=j.liberar_url;pinta()}}).catch(function(){});
+    fetch(BASE+'soluciones_liberadas.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var k=j[C.id];if(!k)return;
+      var fin=function(){lib=true;estado(true)};
+      if(typeof C.liberado==='function'){Promise.resolve(C.liberado(k)).then(fin).catch(function(){})}
+      else if(D&&D.c&&k.length>8){porClave(k).then(function(a){poner(a);fin()}).catch(function(){})}
+      else fin();
+    }).catch(function(){});
+  }
+})();
+</script>
+<!--candadoblq:fin-->
+<!--candado:fin-->
+</body>
+</html>
