@@ -338,7 +338,11 @@ td input[type=number]{width:4.6rem}
 <section class="slide" id="registro">
   <div class="etiqueta">Registro de la clase</div>
   <h2>Resultados de hoy</h2>
-  <div class="tabla-wrap">
+  <div id="caja-lista" style="display:none">
+    <p>Escribe o pega un nombre por línea. La lista se guarda solo en este ordenador y también sirve para «Retos de repaso».</p>
+    <textarea id="texto-lista" rows="9" placeholder="Un nombre por línea…" spellcheck="false" style="width:100%;font:inherit;padding:.7rem 1rem;border:2px solid var(--tinta);border-radius:14px"></textarea>
+  </div>
+  <div class="tabla-wrap" id="caja-tabla">
     <table>
       <thead><tr>
         <th>Alumno</th>
@@ -354,6 +358,8 @@ td input[type=number]{width:4.6rem}
     </table>
   </div>
   <div class="botones" style="margin-top:1rem">
+    <button class="btn claro" id="editarLista">✏️ Lista de la clase</button>
+    <button class="btn claro" id="borrarLista" style="display:none;color:var(--rojo);border-color:var(--rojo)">🗑️ Borrar lista</button>
     <button class="btn verde" id="descargar">Descargar datos (hoja de cálculo)</button>
     <button class="btn claro" id="borrar" style="color:var(--rojo);border-color:var(--rojo)">Borrar todos los datos</button>
   </div>
@@ -435,13 +441,17 @@ document.querySelectorAll('[data-mem]').forEach(b=>{
 });
 
 /* ---------- Datos ---------- */
-const alumnos=['Alumno 1','Alumno 2','Alumno 3','Alumno 4','Alumno 5','Alumno 6','Alumno 7','Alumno 8','Alumno 9'];
+let alumnos=[];
+const CLAVE_LISTA='lista_clase_pdc';
 const CLAVE='tutoria_pdc_experimentos_cerebro_v2';
 let datos={},votos={},revelados={};
 function cargar(){try{const g=JSON.parse(localStorage.getItem(CLAVE))||{};datos=g.datos||{};votos=g.votos||{};revelados=g.revelados||{};}catch(e){}}
 function guardar(){try{localStorage.setItem(CLAVE,JSON.stringify({datos,votos,revelados}));}catch(e){document.getElementById('aviso').textContent='No se han podido guardar los datos en este navegador. Descárgalos antes de cerrar la página.';}}
 cargar();
-alumnos.forEach(a=>datos[a]=datos[a]||{});
+/* La lista de nombres no está en el archivo: se escribe en «Registro» y se guarda solo en este navegador */
+function leerLista(t){return[...new Set(t.split(/[\n;]/).map(x=>x.trim()).filter(Boolean))];}
+function ponerLista(l){alumnos=l;alumnos.forEach(a=>datos[a]=datos[a]||{});}
+(()=>{let t=null;try{t=localStorage.getItem(CLAVE_LISTA);}catch(e){}ponerLista(t!==null?leerLista(t):Object.keys(datos));})();
 
 /* ---------- Noticia o bulo ---------- */
 const titulares=[
@@ -485,8 +495,9 @@ function aciertosBulos(a){let ac=0,n=0;titulares.forEach((x,i)=>{const v=(votos[
 const campos=[{k:'inst',tipo:'op',ops:[['si','Sí'],['no','No']]},{k:'gor',tipo:'op',ops:[['si','Sí'],['no','No']]},{k:'mA',tipo:'num',d:1},{k:'mB',tipo:'num',d:1},{k:'pA',tipo:'num'},{k:'pB',tipo:'num'}];
 function pintarTabla(){
   const tb=document.getElementById('tabla-cuerpo');tb.innerHTML='';
+  if(!alumnos.length)tb.innerHTML='<tr><td colspan="8">Aún no hay nombres: pulsa «✏️ Lista de la clase».</td></tr>';
   alumnos.forEach(a=>{
-    const tr=document.createElement('tr');tr.innerHTML='<td class="nombre">'+a+'</td>';
+    const tr=document.createElement('tr');const tn=document.createElement('td');tn.className='nombre';tn.textContent=a;tr.appendChild(tn);
     campos.forEach(c=>{
       const td=document.createElement('td');
       if(c.tipo==='num'){
@@ -520,6 +531,19 @@ document.getElementById('borrar').onclick=()=>{
     datos={};votos={};revelados={};alumnos.forEach(a=>datos[a]={});guardar();pintarTabla();pintarBulo();}
 };
 pintarTabla();
+const ELista=document.getElementById('editarLista'),BLista=document.getElementById('borrarLista'),TLista=document.getElementById('texto-lista');
+function verLista(v){document.getElementById('caja-lista').style.display=v?'':'none';document.getElementById('caja-tabla').style.display=v?'none':'';BLista.style.display=v?'':'none';ELista.textContent=v?'✔ Hecho':'✏️ Lista de la clase';}
+TLista.onkeydown=e=>e.stopPropagation();
+ELista.onclick=()=>{
+  if(document.getElementById('caja-lista').style.display==='none'){TLista.value=alumnos.join('\n');verLista(true);TLista.focus();return;}
+  const l=leerLista(TLista.value);try{localStorage.setItem(CLAVE_LISTA,l.join('\n'));}catch(e){}
+  ponerLista(l);guardar();verLista(false);pintarTabla();pintarBulo();
+};
+BLista.onclick=()=>{
+  if(!confirm('¿Borrar de este ordenador la lista de la clase y los resultados de esta tutoría? No se puede deshacer.'))return;
+  try{localStorage.removeItem(CLAVE_LISTA);localStorage.removeItem(CLAVE);}catch(e){}
+  datos={};votos={};revelados={};alumnos=[];TLista.value='';verLista(false);pintarTabla();pintarBulo();
+};
 
 /* ---------- Resultados ---------- */
 function media(k,filtro){const v=alumnos.filter(a=>!filtro||filtro(datos[a])).map(a=>parseFloat(datos[a][k])).filter(x=>!isNaN(x));return v.length?v.reduce((s,x)=>s+x,0)/v.length:null;}
@@ -536,8 +560,8 @@ function pintarResultados(){
   barras(document.getElementById('g-mem'),[{l:'Sueltas',v:media('pA')},{l:'Organizadas',v:media('pB'),b:1}],'',15);
   const n=k=>alumnos.filter(a=>datos[a][k]==='si').length,hay=k=>alumnos.some(a=>datos[a][k]);
   barras(document.getElementById('g-sino'),[
-    {l:'Leyeron todo',v:hay('inst')?n('inst'):null,txt:n('inst')+' de 9'},
-    {l:'Se dieron cuenta',v:hay('gor')?n('gor'):null,txt:n('gor')+' de 9',b:1}],'',9);
+    {l:'Leyeron todo',v:hay('inst')?n('inst'):null,txt:n('inst')+' de '+alumnos.length},
+    {l:'Se dieron cuenta',v:hay('gor')?n('gor'):null,txt:n('gor')+' de '+alumnos.length,b:1}],'',alumnos.length);
 }
 ir(0);
 </script>

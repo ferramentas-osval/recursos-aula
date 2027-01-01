@@ -131,18 +131,13 @@ details.ru summary{cursor:pointer;font-weight:600;text-align:left}
   <div class="tarjeta">
     <div class="fila-nombre">
       <h2 style="margin:0">👤 Tu nombre:</h2>
-      <select id="selNombre">
-        <option value="">— Elige —</option>
-        <option>Alumno 1</option><option>Alumno 2</option><option>Alumno 3</option><option>Alumno 4</option><option>Alumno 5</option><option>Alumno 6</option><option>Alumno 7</option><option>Alumno 8</option><option>Alumno 9</option>
-        <option value="__otro">Otro…</option>
-      </select>
-      <input type="text" id="otroNombre" placeholder="Escribe tu nombre" style="display:none">
+      <input type="text" id="otroNombre" placeholder="Escribe tu nombre" maxlength="40" autocomplete="off" spellcheck="false">
       <div style="margin-left:auto;display:flex;gap:10px;flex-wrap:wrap" class="no-print">
         <button class="btn" id="btnCalentar">▶ Empezar el calentamiento</button>
         <button class="btn sec" id="btnSaltar">Ir directo a la prueba</button>
       </div>
     </div>
-    <div class="aviso" id="avisoNombre" style="display:none">⚠️ Primero elige o escribe tu nombre.</div>
+    <div class="aviso" id="avisoNombre" style="display:none">⚠️ Primero escribe tu nombre.</div>
     <div style="display:none">
       <input type="radio" name="modoErr" value="edclub" checked><input type="radio" name="modoErr" value="libre">
     </div>
@@ -308,7 +303,7 @@ details.ru summary{cursor:pointer;font-weight:600;text-align:left}
       <div class="tarjeta" style="background:var(--fondo)">
         <h2>📘 Guía rápida</h2>
         <ul>
-          <li>Abre el archivo en cada ordenador. Cada alumno elige su nombre y lee la pantalla inicial (unos 3 min).</li>
+          <li>Abre el archivo en cada ordenador. Cada alumno escribe su nombre (siempre igual) y lee la pantalla inicial (unos 3 min).</li>
           <li>Calentamiento sin tiempo (cada uno decide cuándo pasa) + prueba de <span class="durTxt">3 minutos</span>. En total, unos 10–15 minutos.</li>
           <li>Mientras escriben, pasea por el aula y anota la técnica: si miran el teclado, los dedos y la postura.</li>
           <li>Al terminar, abre este panel en el ordenador de cada alumno y marca su técnica: la nota se completa al momento.</li>
@@ -361,8 +356,8 @@ aplicarCfg();
 function mostrar(id){document.querySelectorAll(".pantalla").forEach(p=>p.classList.toggle("activa",p.id===id));window.scrollTo(0,0)}
 
 /* ---------- Nombre ---------- */
-$("selNombre").addEventListener("change",()=>{$("otroNombre").style.display = $("selNombre").value==="__otro"?"inline-block":"none";$("avisoNombre").style.display="none"});
-function nombre(){const v=$("selNombre").value;if(v==="__otro")return $("otroNombre").value.trim();return v}
+$("otroNombre").addEventListener("input",()=>{$("avisoNombre").style.display="none"});
+function nombre(){return $("otroNombre").value.trim().replace(/\s+/g," ")}
 
 /* ---------- Teclado y dedos ---------- */
 const FILAS = [["º","1","2","3","4","5","6","7","8","9","0","'","¡"],["q","w","e","r","t","y","u","i","o","p","`","+"],["a","s","d","f","g","h","j","k","l","ñ","´","ç"],["<","z","x","c","v","b","n","m",",",".","-"],[" "]];
@@ -657,7 +652,7 @@ document.querySelectorAll(".opciones-tec input[type=radio]").forEach(i=>i.addEve
 }));
 $("btnNuevo").onclick=()=>{
   if(actual&&!notas(actual).evaluada&&!confirm("Todavía no has puntuado la técnica de este alumno. ¿Empezar otra prueba igualmente?"))return;
-  actual=null;run=null;sesion=null;clearInterval(tick);$("selNombre").value="";$("otroNombre").value="";$("otroNombre").style.display="none";
+  actual=null;run=null;sesion=null;clearInterval(tick);$("otroNombre").value="";
   prepararTec();cerrarPanel();mostrar("pIntro");
 };
 $("selDur").onchange=()=>{cfg.dur=parseInt($("selDur").value);LS.set("meca_cfg",cfg);aplicarCfg()};
