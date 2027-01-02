@@ -32,19 +32,22 @@ const CATS={
      {titulo:'Segunda parte',sub:'Nuevas presentaciones, actividades y modelos de examen',icon:'🆕',resto:true}]}},
  '02. 1º BACH':{name:'1.º Bachillerato · LCL',icon:'📚',col:'--c2',carpeta:'02_BACH/1_BACH',desc:'Lengua Castellana y Literatura I: teoría y actividades de literatura y de lengua (gramática, sintaxis, semántica y ortografía).',
    layout:{
+    destacados:[{h:'02_BACH/linea_tiempo_literatura_castellana_bachillerato.html',titulo:'Línea del tiempo de la literatura',sub:'De Grecia y Roma a hoy · lírica, narrativa y teatro · se imprime por hojas',icon:'🕰️',tipo:'horario',chip:'🕰️ Línea del tiempo'}],
     /* Dos grandes bloques; dentro, subapartados fijos (los vacíos se muestran como «Próximamente») */
     bloques:[
      {titulo:'Literatura',icon:'📚',sub:'Teoría y actividades',subs:['Teoría','Actividades']},
      {titulo:'Lengua',icon:'🔤',sub:'Gramática, sintaxis, semántica y ortografía',subs:['Gramática','Sintaxis','Semántica','Ortografía']}],
     iconos:{'Teoría':'📖','Actividades':'✏️','Gramática':'🧩','Sintaxis':'🌳','Semántica':'💭','Ortografía':'✍️'}}},
- '02. BACH':{name:'2.º Bachillerato · LCL',icon:'🎓',col:'--c2',desc:'Unidades didácticas de literatura de 2.º de Bachillerato y actividades y presentaciones de lengua (comunes a 1.º y 2.º).'},
+ '02. BACH':{name:'2.º Bachillerato · LCL',icon:'🎓',col:'--c2',desc:'Unidades didácticas de literatura de 2.º de Bachillerato y actividades y presentaciones de lengua (comunes a 1.º y 2.º).',
+   layout:{destacados:[{h:'02_BACH/linea_tiempo_literatura_castellana_bachillerato.html',titulo:'Línea del tiempo de la literatura',sub:'De Grecia y Roma a hoy · lírica, narrativa y teatro · se imprime por hojas',icon:'🕰️',tipo:'horario',chip:'🕰️ Línea del tiempo'}]}},
  '03. FPB':{name:'FP Básica',icon:'🔧',col:'--c3',desc:'Actividades y talleres para FP Básica.',layout:{evaluacion:'1ª evaluación'}},
  '04. PDC':{name:'PDC · Diversificación',icon:'🧭',col:'--c4',desc:'Materiales del Ámbito Lingüístico y Social de 3.º ESO PDC: presentaciones, actividades y tutorías.',
    layout:{
     destacados:[
      {h:'04_PDC/reparticion_ambito_linguistico_social_3eso_pdc.html',titulo:'Horario ámbito lingüístico y social',sub:'Materias por días y horas · 3.º ESO PDC',icon:'🗓️',tipo:'horario'},
      {h:'04_PDC/prueba_mecanografia_pdc.html',titulo:'Prueba de mecanografía',sub:'Calentamiento + prueba de 3 minutos · 2 intentos, cuenta el mejor',icon:'⌨️',tipo:'horario',chip:'⌨️ Mecanografía'},
-     {carpeta:'Tutorías',titulo:'Tutoría',sub:'Vídeos, charlas, técnicas de estudio y juegos',icon:'💬',tipo:'tutoria'}],
+     {h:'04_PDC/linea_tiempo_historia_arte_literatura.html',titulo:'Línea del tiempo',sub:'Historia, arte y literatura · de la Prehistoria a hoy · se imprime por hojas',icon:'🕰️',tipo:'horario',chip:'🕰️ Línea del tiempo'},
+     {carpeta:'Tutorías',titulo:'Tutoría',sub:'Vídeos, charlas, técnicas de estudio y juegos',icon:'💬',tipo:'tutoria',alFinal:true}],
     quitar:['Presentaciones'],
     materias:{'Lengua y literatura castellanas':'📖','Lingua e literatura galegas':'📗','Xeografía':'🌍','Historia':'🏛️','Actividades':'✏️','Apuntes y modelos de exámenes':'📒','Esquemas':'🗺️'},
     /* recursos obrigatorios: tarxeta destacada e primeira dentro do seu apartado (Actividades) */
@@ -71,7 +74,7 @@ const nice=s=>s.split(' ').map((w,i)=>KEEP[w]||(i===0?w.charAt(0)+w.slice(1).toL
 const catDir=c=>(CATS[c.n]&&CATS[c.n].carpeta)||folderOf(c);
 const folderOf=c=>{let h=null;(function f(n){if(h)return;if(n.h)h=n.h;else n.c.forEach(f)})(c);return h.split('/')[0]};
 function kind(h){const f=h.split('/').pop().toLowerCase();
- if(/^apuntes/.test(f))return['📒','Apuntes'];if(/^esquemas/.test(f))return['🗺️','Esquemas'];if(/^prueba_lectura/.test(f))return['📖','Prueba de lectura'];if(/^modelo_examen|^primer_parcial/.test(f))return['📝','Modelo de examen'];if(/presentacion/.test(f))return['🎞️','Presentación'];if(/^unidad/.test(f))return['📘','Unidad didáctica'];
+ if(/^linea_tiempo/.test(f))return['🕰️','Línea del tiempo'];if(/^apuntes/.test(f))return['📒','Apuntes'];if(/^esquemas/.test(f))return['🗺️','Esquemas'];if(/^prueba_lectura/.test(f))return['📖','Prueba de lectura'];if(/^modelo_examen|^primer_parcial/.test(f))return['📝','Modelo de examen'];if(/presentacion/.test(f))return['🎞️','Presentación'];if(/^unidad/.test(f))return['📘','Unidad didáctica'];
  if(/taller|prompt|promts|epl2r/.test(f))return['🛠️','Taller'];if(/bingo|atlas|bandera|pasaporte|pasatiempo|ruleta|vocabulario/.test(f))return['🎲','Juego'];
  if(/expediente/.test(f))return['🕵️','Expediente'];if(/tutoria/.test(f))return['💬','Tutoría'];
  if(/actividad|ejercicio|reto|soluciones|sujeto/.test(f))return['✏️','Actividad'];return['📄','Recurso']}
@@ -130,15 +133,15 @@ function stat(b,s){return `<div class="stat"><b>${b}</b><small>${s}</small></div
 const app=document.getElementById('app');let html='';
 if(PAGE.mode==='course'){
  const cat=DATA.find(c=>c.n===PAGE.key)||{n:PAGE.key,c:[]};const I=info(cat);let gs=groups(cat,[],[]);
- const L=I.layout||{};OBLIG=L.obligatorios||[];let top='',topChips=[];
- // destacados: horario (un recurso) y tutoría (una carpeta) arriba del todo
+ const L=I.layout||{};OBLIG=L.obligatorios||[];let top='',pie='',topChips=[],finChips=[];
+ // destacados: recursos o carpetas arriba del todo; con alFinal:true, la carpeta va al final de la página (Tutoría de PDC)
  (L.destacados||[]).forEach((d,k)=>{
   if(d.ventana){top+=`<button type="button" class="feature f-fechas" id="d${k}" data-ventana="${ROOT+d.ventana}" data-titulo="${d.titulo}"><span class="fic">${d.icon}</span><span><b>${d.titulo}</b><small class="fsub">${d.sub||''}</small></span><span class="fgo">Ver fechas ▾</span></button>`}
   else if(d.h){let f=null;gs.forEach(g=>{const i=g.files.findIndex(x=>x.h===d.h);if(i>-1){f=g.files.splice(i,1)[0]}});gs=gs.filter(g=>g.files.length);
    if(!f)return;top+=`<a class="feature f-${d.tipo}${d.grande?' f-grande':''}" id="d${k}" href="${ROOT+f.h}" target="_blank" rel="noopener"><span class="fic">${d.icon}</span><span><b>${d.titulo}</b><small>${d.sub||''}</small></span><span class="fgo">Abrir →</span></a>`}
   else{const sel=gs.filter(g=>g.path[0]===d.carpeta);gs=gs.filter(g=>g.path[0]!==d.carpeta);const fs=[].concat(...sel.map(g=>g.files));if(!fs.length)return;
-   top+=`<div class="feature f-${d.tipo}" id="d${k}"><div class="fhead"><span class="fic">${d.icon}</span><span><b>${d.titulo}</b><small>${d.sub||''}</small></span></div><div class="grid">${fs.map(f=>card(f,'',I.name+' '+d.titulo)).join('')}</div></div>`}
-  topChips.push(`<a class="chip" style="--cc:var(${I.col})" href="#d${k}">${d.chip||d.titulo.split(' ')[0]}</a>`)});
+   const bl=`<div class="feature f-${d.tipo}" id="d${k}"><div class="fhead"><span class="fic">${d.icon}</span><span><b>${d.titulo}</b><small>${d.sub||''}</small></span></div><div class="grid">${fs.map(f=>card(f,'',I.name+' '+d.titulo)).join('')}</div></div>`;if(d.alFinal)pie+=bl;else top+=bl}
+  (d.alFinal?finChips:topChips).push(`<a class="chip" style="--cc:var(${I.col})" href="#d${k}">${d.chip||d.titulo.split(' ')[0]}</a>`)});
  let PARTS=L.partes?L.partes.map(pt=>({pt,gs:[]})):null;
  if(L.bloques){const IC=L.iconos||{};
   PARTS=L.bloques.map((bq,k)=>{const mine=gs.filter(g=>g.path[0]===bq.titulo).map(g=>({path:g.path.slice(1),files:g.files}));const subs=bq.subs||[...new Set(mine.map(g=>g.path[0]))];const out=[];
@@ -158,7 +161,7 @@ if(PAGE.mode==='course'){
  html+=`<header class="coursehead"><div class="hero"><div>${ALUM?'':`<a class="back" href="${ROOT}index.html">← Todos os recursos</a><br>`}<span class="kicker">Recursos de aula · Lengua y Literatura</span><h1>${I.name}</h1><p class="lead">${I.desc}</p><div class="stats">${stat(count(cat),'recursos')}${stat(gs.length,gs.length===1?'apartado':'apartados')}</div></div>
  <div class="bigicon"><div class="disc"></div><div class="disc2"></div><span class="orb float" style="width:22px;height:22px;top:10%;right:16%"></span><span class="orb float2" style="width:14px;height:14px;bottom:14%;left:12%"></span><span class="orb float" style="width:10px;height:10px;top:30%;left:6%;background:#fff"></span><span class="emo float">${I.icon}</span></div></div>${WAVE}</header>`;
  const chipsG=PARTS?`<span class="chipgrupo" style="--cc:var(${I.col})">${L.evaluacion?`<a class="chipev" href="#ev">${L.evaluacion}</a>`:''}${PARTS.map(x=>x.gs.length?`<a class="chip chipparte${x.k+1}" style="--cc:var(${I.col})" href="#p${x.k}">${x.pt.icon||''} ${x.pt.titulo}</a>`:'').join('')}</span>`:gs.map((g,i)=>`<a class="chip" style="--cc:var(${I.col})" href="#g${i}">${g.path.length?g.path[g.path.length-1]:'General'}</a>`).join('');
- html+=`<div class="toolbar"><div class="searchrow"><label class="search">🔎<input id="q" type="search" placeholder="Buscar en ${I.name}…" autocomplete="off"></label><span id="count"></span></div><nav class="chips">${topChips.join('')}${chipsG}</nav></div>`;
+ html+=`<div class="toolbar"><div class="searchrow"><label class="search">🔎<input id="q" type="search" placeholder="Buscar en ${I.name}…" autocomplete="off"></label><span id="count"></span></div><nav class="chips">${topChips.join('')}${chipsG}${finChips.join('')}</nav></div>`;
  const gh=gs.map((g,i)=>groupHTML(g,I.name,g.ic).replace(/^<div class="group([^"]*)">/,`<div class="group$1" id="g${i}">`));
  const last=g=>g.path[g.path.length-1];
  function bodyOf(a,b){let o='';for(let i=a;i<b;i++){const par=(L.juntos||[]).find(p=>p[0]===last(gs[i]));
@@ -167,7 +170,7 @@ if(PAGE.mode==='course'){
  if(PARTS){let a=0;PARTS.forEach(x=>{const b=a+x.gs.length;if(b>a)body+=`<div class="parte parte${x.k+1}" id="p${x.k}"><div class="partetag"><span class="pic">${x.pt.icon||''}</span><span><b>${x.pt.titulo}</b>${x.pt.sub?`<small>${x.pt.sub}</small>`:''}</span></div>${bodyOf(a,b)}</div>`;a=b})}
  else body=bodyOf(0,gs.length);
  if(L.evaluacion)body=`<div class="eval" id="ev"><h2 class="evaltag">${L.evaluacion}</h2>${body}</div>`;
- html+=`<main><section class="cat" style="--cc:var(${I.col})">${top}${body}</section></main>`;
+ html+=`<main><section class="cat" style="--cc:var(${I.col})">${top}${body}${pie}</section></main>`;
 }else{
  let total=DATA.reduce((a,c)=>a+count(c),0);
  html+=`<header><div class="hero"><div><span class="kicker">Materiais interactivos</span><h1>Recursos <span>de aula</span></h1><p class="lead">Presentacións, actividades, unidades didácticas, obradoiros e xogos para traballar na clase e repasar na casa. Escolle o teu curso ou busca directamente o que necesitas.</p><div class="stats">${stat(total,'recursos')}${stat(DATA.length,'apartados')}${stat('100&nbsp;%','interactivos')}</div></div>${HERO}</div>${WAVE}</header>`;

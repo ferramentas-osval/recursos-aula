@@ -48,7 +48,7 @@ assets/recursos_datos.js       ← LISTADO de recursos, novedades y ocultos
 **Organizar un curso por temas** (`layout` dentro de su entrada en `CATS`)
 - `apartados`: bloques con título, icono y lista de archivos concretos.
 - `quitar`: niveles de carpeta que no se muestran en los títulos.
-- `destacados` y `materias`: usados en PDC (horario y tutoría arriba, materias con icono y orden propio).
+- `destacados` y `materias`: usados en PDC (horario, mecanografía y línea del tiempo arriba; materias con icono y orden propio) y en Bachillerato (línea del tiempo). Una carpeta destacada con `alFinal:true` va al final de la página, debajo de las evaluaciones (Tutoría de PDC), y su botón, al final de la barra.
 - `obligatorios`: lista de rutas que se muestran como tarjeta destacada («⭐ Obligatorio»), la primera y a todo el ancho dentro de su apartado (en PDC, los boletines de repaso 01 y 02 dentro de Actividades de cada parte).
 - `partes`: divide la evaluación en partes (usado en PDC y en 1.º ESO). La primera parte lleva la lista cerrada de archivos ya examinados (`archivos`); la parte con `resto:true` recoge automáticamente todo lo demás, así que **los recursos nuevos de PDC y de 1.º ESO van solos a la segunda parte** (en 1.º ESO, dentro de sus apartados de siempre: hay que seguir añadiendo la ruta al apartado que toque). Al empezar una parte nueva, se pasan a la lista cerrada los archivos de la anterior. En el panel, **la parte más reciente se muestra arriba** (también sus botones); con `partesOrden:'normal'` se mostrarían en orden.
 
@@ -189,3 +189,9 @@ Solo las fichas (no las presentaciones) llevan arriba un botón para imprimirlas
 - Carpeta `TUTORIA_CONVIVENCIA/`, último apartado de la portada (🤝, color `--c9`). Primer recurso: `tutoria_circulo_convivencia_1eso.html` (presentación del tutor de convivencia y círculo de diálogo).
 - **Mando con el móvil (📱, tecla M):** la presentación muestra un QR; el móvil abre la misma página con `#mando=<canal>` y funciona como mando (flechas, «Descubrir»/«Escribir»/«Tirar el dado» y notas del profesor). Los mensajes van por ntfy.sh (canal aleatorio guardado en el navegador). Solo funciona desde GitHub Pages, no desde el archivo descargado.
 - Notas del profesor por diapositiva en `data-nota` (tecla N o 📝).
+
+## Líneas del tiempo
+
+- PDC: `04_PDC/linea_tiempo_historia_arte_literatura.html` (historia, arte, literatura castellana y gallega, 12 hojas). Bachillerato, 1.º y 2.º: `02_BACH/linea_tiempo_literatura_castellana_bachillerato.html` (literatura castellana, 14 hojas). Las dos son destacados de su panel, fuera de las evaluaciones, y no llevan candado. Se editan directamente en el HTML.
+- Los datos están en `window.TRAMOS` (cada tarjeta: `x` año, `f` fecha que se lee, `t` título, `d` texto corto, `img` o `ico`). `window.ESTAMOS_AQUI` marca con 📍 el tramo por el que va la clase. `pend:true` muestra «🚧 Lo completaremos cuando lleguemos».
+- Se completan cuando el profesor lo pida: añadir tarjetas, quitar `pend` si el tramo ya está completo y mover `ESTAMOS_AQUI`. Comprobar que ninguna tarjeta se corta y que cada tramo sale en una sola hoja.
